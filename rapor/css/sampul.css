@@ -1,0 +1,23 @@
+/* Gaya untuk halaman masuk, Biodata Siswa, Cetak Sampul, dan identitas sekolah */
+header a.pt{color:#cfe3e3;padding:6px 10px;text-decoration:none;border-radius:4px;white-space:nowrap}
+header a.pt:hover,header a.pt:focus-visible{background:#ffffff1f;color:#fff}
+[hidden]{display:none!important}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.masuk{max-width:380px;margin:40px auto;padding:20px}.masuk h3{font-size:19px;margin-bottom:14px}.masuk label{display:block;font-weight:600;margin-bottom:4px}.masuk input{width:100%;padding:9px 10px}.masuk .btn{width:100%;padding:10px}
+.lihat{position:relative;display:block}.lihat input{padding-right:108px}.lihat button{position:absolute;right:4px;top:4px;bottom:4px;border:0;background:#eef2f4;border-radius:4px;padding:0 10px;cursor:pointer;color:var(--ac)}
+.mx{background:#fde8e6;border:1px solid #e4a49d;color:#8c241b;border-radius:6px;padding:8px 10px;margin-bottom:10px}
+.kecil{font-size:12.5px;color:#4f6470}
+#sesiw{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;background:#fff4d6;border:1px solid #c28a00;border-radius:8px;padding:10px 14px;max-width:92vw;box-shadow:0 6px 24px #0003}#sesiw button{margin-left:8px;background:var(--ac);color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.spf label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:13px;margin-bottom:10px;min-width:0}.spf label input,.spf label select{font-weight:400;font-size:14px;width:100%;padding:7px 8px}.spf label.cb{flex-direction:row;align-items:center;gap:8px;font-weight:400}.spf label.cb input{width:auto}
+.spf.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.spf .s2,.spf .spg{grid-column:1/-1}.spg{font-weight:700;color:var(--ac);border-top:1px solid var(--ln);padding-top:10px;margin:4px 0 8px}
+#dlg .bx.lebar{max-width:760px}#dlg form.bx .dls{padding-top:6px}
+.splogo{display:flex;gap:12px;align-items:center;margin-bottom:10px}.splogo .bar{margin:6px 0 0}.splogo label.btn{display:inline-block}.kt2{width:76px;height:76px;flex:none;border:1px dashed #9fb0b8;border-radius:8px;display:grid;place-items:center;font-size:11px;color:#59707c;text-align:center;overflow:hidden;background:#f6f8f9}.kt2 img{max-width:100%;max-height:100%}
+.spw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:12px;align-items:start}.spp{position:sticky;top:10px}
+.spc{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.spc input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--ac)}.spc span{flex:1;min-width:0}.spc small{color:#59707c;display:block}.spl .spc>small{flex:none}
+.spl{max-height:320px;overflow:auto;border:1px solid var(--ln);border-radius:6px}.spl .spc{padding:7px 10px;border-bottom:1px solid #eef2f4}
+.spk{background:var(--bg);border-radius:6px;padding:0;display:flex;justify-content:center}.spk canvas{background:#fff;box-shadow:0 1px 6px #0003;display:block;max-width:100%}
+.spa{position:sticky;bottom:0;background:#fff;border:1px solid var(--ln);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -2px 12px #0001;margin-bottom:12px;z-index:3}.spa b{display:block;font-size:17px}.spa span{font-size:12.5px;color:#4f6470}.spa .btn{padding:10px 18px}
+.lkb.hijau{background:#e4f5ea;border-color:#7cc593}
+@media(max-width:900px){.spw{grid-template-columns:minmax(0,1fr)}.spp{position:static}}
+@media(max-width:760px){header:not(.mo) a.pt{margin-left:0}.spf.dua{grid-template-columns:minmax(0,1fr)}.masuk{margin:16px auto}}
+input[type=file]{max-width:100%}.spa .btn{white-space:nowrap}
