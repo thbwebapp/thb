@@ -72,7 +72,8 @@ def buat():
         m.tulang('gantungan_' + sn, 'lengan', UJ[sn])
         m.tulang('beban_' + sn, 'gantungan_' + sn, (UJ[sn][0], YP - .016, 0))
     # alas kayu (balok membulat), undakan, pelat kuningan kecil
-    m.tambah(kotak((0, .0155, .0752), (.062, .0145, .0040), .0016), 'akar', 'kuningan', k=.001, lentur=.01)
+    for z in (-.0156, .0156): m.tambah(elips((0, .4085, z), .0072), 'akar', 'kuningan', k=.0005, lentur=.01)      # ujung garpu poros
+    m.pasang(Balok(B, 'kuningan', (0, .00825, .0752), (.062, .0145, .0040), .0018, .0014), 'akar')
     m.pasang(Balok(B, 'kayu', (0, 0, 0), (.27, .031, .15), .018, .009), 'akar')
     m.pasang(Balok(B, 'kayu2', (0, .029, 0), (.172, .022, .1), .015, .008), 'akar')
     # tiang bubut kuningan
@@ -81,7 +82,6 @@ def buat():
                                     (.0098, .248), (.0094, .300), (.0092, .340), (.0100, .350), (.0148, .356), (.0156, .362), (.0132, .368), (.0070, .373), (0., .3745)], 'kuningan', n=3), sisi=28), 'akar')
     g = [V(0, .409, .0156)] + [V(0, .390 - .0156 * np.sin(a), .0156 * np.cos(a)) for a in np.linspace(0, np.pi, 15)] + [V(0, .409, -.0156)]
     gp = Kawat(B, 'kuningan', .0056, sisi=14); gp.tambah_jalur(g); m.pasang(gp, 'akar')      # garpu penyangga poros
-    for z in (-.0156, .0156): m.pasang(bola(.0072, (0, .4085, z), 'kuningan'), 'akar')
     m.pasang(papan_skala(), 'akar'); m.pasang(GarisSkala(B), 'akar')
     for o in lengan(): m.pasang(o, 'lengan')
     for sn in SISI:
@@ -225,5 +225,5 @@ def miring(D=7.0):
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     m = buat()
-    print(tulis_glb(os.path.join(out, 'neraca.glb'), m, [('Diam', 4.0, diam, True), menimbang(), miring()], res=.0005, segitiga=1600,
+    print(tulis_glb(os.path.join(out, 'neraca.glb'), m, [('Diam', 4.0, diam, True), menimbang(), miring()], res=.0009, segitiga=700,
                     info={'nama': 'Neraca Dua Lengan', 'versi': '2.0', 'kategori': 'benda'}))
