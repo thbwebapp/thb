@@ -2,7 +2,7 @@
    Fungsi dipakai lewat window.SE. Variabel S, SV, db, T, E, $ berasal dari index.html. */
 (function () {
 'use strict';
-const DIAM = 30 * 60e3, MAKS = 8 * 3600e3, INGAT = 60e3, VERSI = 'v2.0.0';
+const DIAM = 30 * 60e3, MAKS = 8 * 3600e3, INGAT = 60e3, VERSI = 'v2.1.0';
 const baca = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
 const tulis = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };
 const sBaca = k => { try { return sessionStorage.getItem(k) } catch (e) { return null } };

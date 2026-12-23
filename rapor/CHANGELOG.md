@@ -1,5 +1,13 @@
 # Catatan perubahan · Rapor SD
 
+## v2.1.0 (24 Desember 2026)
+**Rencana penilaian untuk Mandarin dan Inggris**
+- Pelajaran 4 bagian kini bisa memakai rencana penilaian di menu Nilai. Reading, Listening, Writing, dan Speaking masing-masing punya 1 sampai 10 kolom, dengan nama dan tautan capaian sendiri.
+- Deskripsi terisi otomatis dari nilai capaian dan tetap bisa diubah manual, sama seperti pelajaran lain.
+- Cetakan rapor Inggris/Mandarin tidak berubah: tetap hanya berisi nilai. Rumus nilai akhir juga tetap sama.
+- Pelajaran yang belum memakai rencana tetap 10 kolom per bagian. Nilai yang sudah ada tidak bergeser; kolom yang berisi nilai tidak bisa dihapus atau dipindah, dan nilai di luar kolom rencana diberi peringatan.
+- Impor nilai dari file memberi tahu bila ada kolom nilai yang tidak dikenali, bukan melewatinya diam-diam.
+
 ## v2.0.0 (24 Desember 2026)
 Aplikasi Rapor pindah ke Portal THB dan menyatu dengan aplikasi Cetak Sampul. Dasarnya versi terakhir di repo `games/raporthb` (23 Desember 2026, Tahap 2 bagian 5). Database tetap sama, jadi nilai, siswa, dan akun guru tidak perlu diisi ulang.
 
