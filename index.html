@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THB · Ruang Aplikasi Belajar</title>
-<meta name="portal-version" content="1.1.0">
+<meta name="portal-version" content="1.3.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ footer i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 
   <p class="empty" id="empty" hidden>Tidak ada aplikasi yang cocok.</p>
 </main>
 <footer><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yellow)"></i>
-  &nbsp;Menu bertambah otomatis setiap ada folder aplikasi baru · Portal v1.2.0</footer>
+  &nbsp;Menu bertambah otomatis setiap ada folder aplikasi baru · Portal v1.3.0</footer>
 
 <script>
 /* ===== Pengaturan =====
@@ -83,7 +83,7 @@ footer i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 
    {"nama":"Nama Aplikasi","ikon":"🎨","warna":"merah","kategori":"Game","deskripsi":"..."}  */
 // Pemilik repo dibaca dari alamat situs (namaakun.github.io), jadi portal tetap jalan bila repo pindah akun lagi.
 const OWNER = /\.github\.io$/.test(location.hostname) ? location.hostname.split('.')[0] : 'thbwebapp', REPO = 'thb', BRANCH = 'main';
-const HIDE = ['nusablok-apk'];  // folder yang tidak dijadikan menu
+const HIDE = ['nusablok-apk', 'sampul'];  // folder yang tidak dijadikan menu (sampul sudah menyatu dengan rapor)
 
 const C = {merah:'#e63946', biru:'#1d4ed8', kuning:'#e0a800'};
 const I = { // ikon garis sederhana (24x24)
@@ -106,7 +106,7 @@ const I = { // ikon garis sederhana (24x24)
 };
 const META = {
   'bank-soal':{nama:'Bank Soal SD',ikon:'soal',warna:'biru',kategori:'Alat Guru',deskripsi:'Susun dan cetak soal ujian kelas 1–6.'},
-  'sampul':{nama:'Cetak Rapor SD',ikon:'rapor',warna:'merah',kategori:'Alat Guru',deskripsi:'Sampul, identitas sekolah dan siswa, siap cetak.'},
+  'rapor':{nama:'Rapor SD',ikon:'rapor',warna:'merah',kategori:'Alat Guru',deskripsi:'Nilai, deskripsi, absensi, cetak rapor, leger, sampul, dan identitas siswa.'},
   'spasial':{nama:'Spasial',ikon:'kubus',warna:'kuning',kategori:'Pelajaran',deskripsi:'Tumpukan kubus 3D: gambar tampak depan, samping, atas.'},
   'belajar-3d':{nama:'Belajar 3D',ikon:'kubus',warna:'biru',kategori:'Pelajaran',deskripsi:'Bangun ruang, rangka, pernapasan, peta dunia dalam 3D.'},
   '3Dmodel':{nama:'Koleksi Model 3D',ikon:'model',warna:'merah',kategori:'Alat Guru',deskripsi:'Pratinjau model 3D lengkap dengan animasi.'},
@@ -144,7 +144,7 @@ async function load(){
   let folders;
   try{ folders = await listFolders(); }
   catch(e){
-    try{ folders = JSON.parse(localStorage.getItem(CACHE)); }catch(_){}
+    try{ folders = JSON.parse(localStorage.getItem(CACHE)).filter(f=>!HIDE.includes(f.dir)); }catch(_){}
     if(!folders) folders = ORDER.map(d=>({dir:d}));
   }
   const known = JSON.parse(localStorageGet('thb-portal-known')||'null');

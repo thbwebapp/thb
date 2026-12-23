@@ -1,0 +1,149 @@
+rules_version = '2';
+// Aturan keamanan Firestore untuk Aplikasi Rapor (rapor v2.0.0).
+// Cara pasang: Firebase Console > project raporthb > Firestore Database > Rules,
+// hapus semua isi lama, tempel seluruh isi berkas ini, lalu klik Publish.
+// Isi lama bisa dikembalikan dari daftar riwayat di sisi kiri halaman Rules.
+//
+// Intinya: akun yang belum diberi hak oleh admin tidak bisa membaca data apa pun.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function saya() {
+      return get(/databases/$(db)/documents/users/$(request.auth.uid)).data;
+    }
+    function punyaAkun() {
+      return request.auth != null && exists(/databases/$(db)/documents/users/$(request.auth.uid));
+    }
+    function admin() {
+      return punyaAkun() && saya().get('admin', false) == true;
+    }
+    function hanyaLihat() {
+      return !admin() && (saya().get('kepsek', false) == true || saya().get('koor', '') in ['inggris', 'mandarin']);
+    }
+    function kepsek() {
+      return punyaAkun() && saya().get('kepsek', false) == true;
+    }
+    // terdaftar = sudah diberi minimal satu hak oleh admin
+    function terdaftar() {
+      return punyaAkun() && (saya().get('admin', false) == true
+        || saya().get('kepsek', false) == true
+        || saya().get('koor', '') in ['inggris', 'mandarin']
+        || saya().get('wali', []).size() > 0
+        || saya().get('gm', []).size() > 0);
+    }
+    function pengisi() {
+      return terdaftar() && !hanyaLihat();
+    }
+    function waliKelas(kelas) {
+      return pengisi() && kelas in saya().get('wali', []);
+    }
+    function emailSaya() {
+      return request.auth.token.email.lower();
+    }
+    function tanpaHak(d) {
+      return d.get('admin', false) == false && d.get('kepsek', false) == false && d.get('koor', '') == ''
+        && d.get('wali', []).size() == 0 && d.get('gm', []).size() == 0 && d.get('gk', []).size() == 0;
+    }
+    function undangan() {
+      return get(/databases/$(db)/documents/undangan/$(emailSaya())).data;
+    }
+    function sesuaiUndangan(d) {
+      return exists(/databases/$(db)/documents/undangan/$(emailSaya()))
+        && d.get('admin', false) == undangan().get('admin', false)
+        && d.get('kepsek', false) == undangan().get('kepsek', false)
+        && d.get('koor', '') == undangan().get('koor', '')
+        && d.get('wali', []) == undangan().get('wali', [])
+        && d.get('gm', []) == undangan().get('gm', [])
+        && d.get('gk', []) == undangan().get('gk', []);
+    }
+
+    // Akun dan hak akses: hanya admin yang mengubah hak.
+    match /users/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || terdaftar());
+      allow list: if terdaftar();
+      allow create: if admin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.get('email', '') == request.auth.token.email
+            && (tanpaHak(request.resource.data) || sesuaiUndangan(request.resource.data)));
+      allow update, delete: if admin();
+    }
+    match /undangan/{email} {
+      allow get: if request.auth != null && (emailSaya() == email || admin());
+      allow delete: if request.auth != null && (emailSaya() == email || admin());
+      allow list, create, update: if admin();
+    }
+
+    // Data sekolah: dibaca semua staf terdaftar, diubah admin.
+    match /pengaturan/{id} {
+      allow read: if terdaftar();
+      allow write: if admin();
+    }
+    match /kelas/{id} {
+      allow read: if terdaftar();
+      allow write: if admin();
+    }
+    match /siswa/{id} {
+      allow read: if terdaftar();
+      allow write: if admin();
+    }
+    match /ekskul/{id} {
+      allow read: if terdaftar();
+      allow write: if admin();
+    }
+    // Pelajaran: guru boleh mengisi capaian dan rencana penilaian, bukan nama dan urutannya.
+    match /mapel/{id} {
+      allow read: if terdaftar();
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (pengisi() && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['nama', 'urut', 'agama', 'bagian', 'min', 'cetak']));
+    }
+
+    // Isian rapor.
+    match /nilai/{id} {
+      allow read: if terdaftar();
+      allow create, update: if pengisi();
+      allow delete: if admin();
+    }
+    match /absen/{id} {
+      allow read: if terdaftar();
+      allow create, update: if admin() || waliKelas(request.resource.data.get('kelas', ''));
+      allow delete: if admin();
+    }
+    match /nilaiekskul/{id} {
+      allow read: if terdaftar();
+      allow create, update: if admin() || waliKelas(request.resource.data.get('kelas', ''));
+      allow delete: if admin();
+    }
+
+    // Biodata siswa (alamat, orang tua): hanya admin, Kepala Sekolah (lihat), dan wali kelasnya.
+    match /biodata/{sid} {
+      allow read: if admin() || kepsek()
+        || waliKelas(get(/databases/$(db)/documents/siswa/$(sid)).data.get('kelas', ''));
+      allow create, update: if admin()
+        || waliKelas(get(/databases/$(db)/documents/siswa/$(sid)).data.get('kelas', ''));
+      allow delete: if admin();
+    }
+
+    // Catatan: bisa ditambah, tidak bisa diubah atau dihapus.
+    match /riwayat/{id} {
+      allow create: if terdaftar() && request.resource.data.u == request.auth.uid;
+      allow read: if admin() || kepsek();
+    }
+
+    // Ringkasan dan arsip tahun ajaran.
+    match /ringkasan/{id} {
+      allow read: if terdaftar();
+      allow write: if admin();
+    }
+    match /arsip_nilai/{id} {
+      allow read, write: if admin();
+    }
+    match /arsip_absen/{id} {
+      allow read, write: if admin();
+    }
+    match /arsip_nilaiekskul/{id} {
+      allow read, write: if admin();
+    }
+  }
+}
