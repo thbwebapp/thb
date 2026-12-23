@@ -2,8 +2,8 @@
    - Halaman dan berkas aplikasi: jaringan dulu (selalu versi terbaru bila online), cadangan dari cache bila offline atau jaringan lambat (> 5 detik).
    - Pustaka Firebase dan XLSX dari CDN (berversi): disimpan di cache supaya aplikasi bisa dibuka tanpa internet.
    - Data nilai TIDAK lewat sini: Firestore punya cache sendiri di perangkat. Permintaan lain (API Firebase, dll.) tidak disentuh. */
-const V="rapor-v2.0.0",
-APP=["./","index.html","css/sampul.css?v=2.0.0","js/gambar.js?v=2.0.0","js/sampul.js?v=2.0.0","js/sesi.js?v=2.0.0","manifest.webmanifest","icon-192.png","icon-512.png"],
+const V="rapor-v2.1.0",
+APP=["./","index.html","css/sampul.css?v=2.1.0","js/gambar.js?v=2.1.0","js/sampul.js?v=2.1.0","js/sesi.js?v=2.1.0","manifest.webmanifest","icon-192.png","icon-512.png"],
 CDN=["https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js","https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"],
 isCdn=u=>/^https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/[\w.-]+\.js$/.test(u)||/^https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/xlsx\/[\d.]+\/[\w.-]+\.js$/.test(u);
 // "cdn" = cache dulu, "app" = jaringan dulu, "" = tidak disentuh
