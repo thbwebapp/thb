@@ -1,5 +1,5 @@
 {
- "versi": "1.21.4",
+ "versi": "1.21.1",
  "model": [
   {
    "id": "prahara",
@@ -1994,7 +1994,7 @@
    "grup": "Rasi bintang",
    "glb": "models/hewan/kalajengking.glb",
    "pratinjau": "models/hewan/kalajengking.jpg",
-   "versi": "1.0",
+   "versi": "1.1",
    "tanggal": "2026-12-25",
    "catatan": "Model baru untuk video legenda rasi bintang"
   },
@@ -2019,6 +2019,17 @@
    "versi": "1.0",
    "tanggal": "2026-12-25",
    "catatan": "Model baru untuk video legenda rasi bintang"
+  },
+  {
+   "id": "banteng_putih",
+   "nama": "Banteng Putih",
+   "kategori": "hewan",
+   "grup": "Rasi bintang",
+   "glb": "models/hewan/banteng_putih.glb",
+   "pratinjau": "models/hewan/banteng_putih.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-25",
+   "catatan": "Model baru untuk video legenda rasi bintang (Taurus)"
   }
  ]
 }
