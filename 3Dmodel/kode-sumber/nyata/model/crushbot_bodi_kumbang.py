@@ -1,0 +1,12 @@
+"""Bodi Crush Bot: kumbang koksi. Sayap keras mengilap terbelah dua dengan bintik, pronotum dan kepala hitam, mata menyala, sungut bergada, di atas sasis bersuspensi. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tarung import *
+h = Bodi('Bodi Kumbang', .44, antena=(0, .3600, -.220)); h.sasis(.44, pegas=.205); h.soket(); h.roda_(5)
+E = Medan().tambah(elips((0, .175, -.050), (.287, .192, .388))); E.iris(kotak((0, .430, -.36), (.9, .60, 1.10), .010), .010); K = KulitBodi(E, .010, 6000)
+sm = lambda P: np.abs(P[:, 0]) + 9 * (P[:, 1] < .15); cp, _ = h.cat_bodi(kasar=.12, garis=[(sm, None)], R=0, y0=.10, celah=.0052); h.sdf(E, .0085, 7000, cp, 'badan', tinggi=lambda P: -.0048 * np.exp(-(P[:, 0] / .0042) ** 2) * (P[:, 1] > .15) + .0016 * np.exp(-((P[:, 1] - .158) / .004) ** 2))
+bt = [(-.150, .060, .046), (.150, .060, .046), (-.165, -.150, .054), (.165, -.150, .054), (-.092, -.300, .038), (.092, -.300, .038), (-.070, -.045, .030), (.070, -.045, .030)]; h.stiker(K, lambda P: np.maximum(np.min([np.hypot(P[:, 0] - x, P[:, 2] - z) - r for x, z, r in bt], 0), .16 - P[:, 1]), cat_k('cat2', .14, kotor=.2))
+ht = polos('#15161b', .16, 0, .02, .02, kotor=.4); P_ = Medan().tambah(elips((0, .172, .205), (.214, .142, .128))); P_.iris(kotak((0, .430, .2), (.9, .60, 1.0), .010), .010); h.sdf(P_, .0085, 2600, ht, 'badan', tinggi=lambda P: -.0018 * np.exp(-((P[:, 2] - .285) / .003) ** 2)); KP = KulitBodi(P_, .010, 2200); h.stiker(KP, lambda P: np.maximum(np.hypot(np.abs(P[:, 0]) - .150, (P[:, 2] - .238) * .9) - .034, .17 - P[:, 1]), cat_k('cat2', .16))
+H_ = Medan().tambah(elips((0, .205, .318), (.128, .076, .080))); H_.tambah(elips((0, .222, .372), (.070, .030, .040)), .03); h.sdf(H_, .0070, 1900, ht, 'badan')
+for sg in (-1, 1): h.lampu_bulat((sg * .088, .236, .366), (sg * .55, .38, 1), .0265, rumah=logam('#30343b', .2)); pt = haluskan_jalur([(sg * .046, .254, .378), (sg * .062, .292, .402), (sg * .094, .318, .425), (sg * .122, .318, .444)], 5); h.tambah([sapu(pt, lingkaran(1., 9), skala=np.linspace(.0062, .0040, len(pt)))] + [bola((.0105, .0085, .0085), pt[-1] + (sg * d, 0, d * .5), 12, 8) for d in (.004, .013, .021)] + [bola(.0095, pt[0], 12, 8)], polos('#24262d', .3), 'badan', kepadatan=.6, bayang=False)
+h.tambah([balok((.40, .030, .60), .010, 1, c=(0, .140, -.06))], GELAP(), 'badan', kepadatan=.4); h.antena_(.150)
+h.rakit(1536, 1024); h.klip_baku(); h.simpan('crushbot_bodi_kumbang', info=dict(game='Crush Bot'))

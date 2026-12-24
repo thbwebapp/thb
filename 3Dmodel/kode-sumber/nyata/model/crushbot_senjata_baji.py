@@ -1,0 +1,23 @@
+"""Senjata Crush Bot: baji. Pelat pengungkit miring sampai lantai dengan mata baja berbaut, engsel selongsong berselang, penguat, dan silinder angkat di atasnya. Klip: Diam, Serang."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tarung import *
+E0, T0, P0 = np.array([0, -.050, .050]), np.array([0, .072, .034]), np.array([0, -.047, .172]); h = Senjata('Senjata Baji', ('pelat_angkat', 'akar', E0), ('silinder_angkat', 'akar', T0), ('batang_angkat', 'pelat_angkat', P0)); h.dudukan(.20)
+ak = cat_k('aksen', .36, motif=[belang((1, 0, 1.0), .070, lambda P: (P[:, 2] > .205) & (P[:, 2] < .262) & (P[:, 1] > -.20))], kotor=.6)
+pf = [(.058, -.0385), (.078, -.0410), (.292, -.1335), (.292, -.1425), (.080, -.0510), (.058, -.0500)]; h.tambah(plat(pf, .500, r=.0012), ak, 'pelat_angkat', kepadatan=1.2, bayang=False)
+h.tambah(plat([(.272, -.1210), (.342, -.1530), (.342, -.1580), (.336, -.1590), (.272, -.1338)], .512, r=.0008), TAJAM(), 'pelat_angkat', kepadatan=1., bayang=False); n_ = satuan(np.array([0, .908, .418])); h.tambah([baut(np.array([x, -.1262, .2835]) + n_ * .0002, n_, .0062, .0036, 0, False) for x in np.linspace(-.226, .226, 9)], BAJA(.3), 'pelat_angkat', kepadatan=.5, bayang=False)
+gs = poli_bulat([(.050, -.062), (.050, -.030), (.072, -.014), (.150, -.036), (.322, -.139), (.322, -.156), (.288, -.158), (.080, -.066)], .008); h.tambah([plat(gs, .009, sg * .2545, lubang=[cakram_((.098, -.0465), .0075, 14), cakram_((.150, -.066), .0065, 14)]) for sg in (-1, 1)], ak, 'pelat_angkat', kepadatan=.8, bayang=False)
+h.tambah([plat([(.076, -.052), (.270, -.1335), (.262, -.1500), (.130, -.1180), (.080, -.074)], .008, x, r=.001) for x in (-.17, -.06, .06, .17)], ak, 'pelat_angkat', kepadatan=.5, bayang=False)
+sl = lambda z: -.0410 - (z - .078) * .0925 / .214; h.tambah([sapu([(x0, sl(z) + .0012, z), (x1, sl(z) + .0012, z)], persegi(.010, .0045, .001, 1), atas=(0, .9, .4)) for z in (.112, .138, .164, .190) for x0, x1 in ((-.215, -.050), (.050, .215))], BAJA(.36), 'pelat_angkat', kepadatan=.5, bayang=False)
+# engsel berselang
+for i, x in enumerate(np.linspace(-.150, .150, 7)):
+    h.tambah(silin((x - .0235, *E0[1:]), (x + .0235, *E0[1:]), .0150, bevel=.0015, sisi=22), ANODA() if i % 2 else BAJA(.3), 'akar' if i % 2 else 'pelat_angkat', kepadatan=.7, bayang=False)
+    if i % 2: h.tambah(balok((.044, .030, .030), .003, 1, c=(x, -.044, .032)), ANODA(), 'akar', kepadatan=.5)
+    else: h.tambah(balok((.044, .012, .022), .002, 1, c=(x, -.0445, .066)), ak, 'pelat_angkat', kepadatan=.4, bayang=False)
+h.tambah([silin((-.186, *E0[1:]), (.186, *E0[1:]), .0066, bevel=.001, sisi=12), baut((.176, *E0[1:]), (1, 0, 0), .0095), baut((-.176, *E0[1:]), (-1, 0, 0), .0095)], BAJA(.22), 'akar', kepadatan=.5); h.tambah(balok((.35, .040, .024), .005, 1, c=(0, -.030, .026)), ANODA(), 'akar', kepadatan=.6)
+# menara dan silinder angkat
+tw = poli_bulat([(.004, .040), (.060, .040), (.052, .078), (.036, .092), (.018, .088)], .008); h.tambah([plat(tw, .007, sg * .031, lubang=[cakram_((T0[2], T0[1]), .0066, 16)]) for sg in (-1, 1)] + [balok((.068, .010, .056), .002, 1, c=(0, .046, .032))], cat_k('aksen', .36, kotor=.5), 'akar', kepadatan=.8); h.tambah([silin((-.040, *T0[1:]), (.040, *T0[1:]), .0064, bevel=.001, sisi=14)] + [baut((sg * .0345, *T0[1:]), (sg, 0, 0), .0085, .005) for sg in (-1, 1)], BAJA(.22), 'akar', kepadatan=.5)
+D0 = satuan(P0 - T0); h.tambah([silin(T0 - D0 * .030, T0 + D0 * .070, .0185, bevel=.003, sisi=24), silin(T0 + D0 * .066, T0 + D0 * .080, .0215, .0205, bevel=.002, sisi=24), silin(T0 - D0 * .036, T0 - D0 * .026, .0205, bevel=.002, sisi=24), silin((-.026, *T0[1:]), (.026, *T0[1:]), .0125, bevel=.001, sisi=16)], GELAP(), 'silinder_angkat', kepadatan=.8, bayang=False); h.tambah([silin(P0 - D0 * .116, P0 - D0 * .006, .0085, bevel=.0008, sisi=18)], KROM(), 'batang_angkat', kepadatan=.7, bayang=False); h.tambah(silin(P0 + (-.013, 0, 0), P0 + (.013, 0, 0), .0135, bevel=.001, sisi=18), ANODA(), 'batang_angkat', kepadatan=.6, bayang=False)
+lg = poli_bulat([(.150, -.0745), (.196, -.0945), (.190, -.052), (.172, -.034), (.156, -.042)], .010); h.tambah([plat(lg, .008, sg * .020) for sg in (-1, 1)], ak, 'pelat_angkat', kepadatan=.6, bayang=False); h.tambah([silin(P0 - (.030, 0, 0), P0 + (.030, 0, 0), .0060, bevel=.001, sisi=12)], BAJA(.22), 'pelat_angkat', kepadatan=.5, bayang=False)
+h.rakit(1024, 768); AN = kunci_((0, 0), (.1, -.92), (.28, -.92), (.55, 0), (.7, 0))
+def ps(a): W = rotx(a); P = E0 + W @ (P0 - E0); Q = bidik(T0, P, P0 - T0); return {'pelat_angkat': W, 'silinder_angkat': Q, 'batang_angkat': W.T @ Q}, {}
+h.klip2(.7, lambda t, u: ps(-.006 * (1 - np.cos(TAU * u))), lambda t, u: ps(AN(t))); h.simpan('crushbot_senjata_baji', info=dict(game='Crush Bot'))

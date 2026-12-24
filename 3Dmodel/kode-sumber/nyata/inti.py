@@ -185,7 +185,9 @@ def tulis_glb(path, rangka, jala, klip, nama='Model', info=None, fps=30, bebas=N
     animations = []; a0 = len(buf)
     for cname, dur, fn, loop in klip:
         Nf = max(4, int(round(dur * fps / 4)) * 4); t = np.linspace(0, dur, Nf + 1); Ws = [fn(0. if (loop and k == Nf) else float(x)) for k, x in enumerate(t)]
-        jalur = {1: t, 2: t[::2], 4: t[::4], 0: t[[0, -1]]}; tacc = {}; data = bytearray(); chans, samps, tunda = [], [], []
+        jalur = {1: t, 2: t[::2], 4: t[::4], 0: t[[0, -1]]}; tacc = {}; data = bytearray(); chans, samps, tunda = [], [], []; lp = getattr(fn, 'lompat', 0)
+        if lp:                                                   # gerak berulang yang melompat balik tiap periode (keping tapak): kunci rapat di kedua sisi lompatan
+            pr = dur / lp; f = np.array([0, .25, .5, .75, 1.]); t = np.concatenate([j * pr + f * pr - (f == 1) * 2e-4 for j in range(lp)]); t[-1] = dur; Ws = [fn(float(x) if k % 5 != 4 else (k // 5 + 1) * pr - 2e-5) for k, x in enumerate(t)]; i = np.arange(len(t)) % 5; jalur = {1: t, 2: t[(i == 0) | (i == 2) | (i == 4)], 4: t[(i == 0) | (i == 4)], 0: t[[0, -1]]}
         def waktu(l):
             if l not in tacc: x = jalur[l].astype(np.float32); tacc[l] = acc(x.tobytes(), 5126, 'SCALAR', len(x), None, [float(x[0])], [float(x[-1])])
             return tacc[l]

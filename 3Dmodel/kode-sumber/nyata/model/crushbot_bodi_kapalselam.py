@@ -1,0 +1,41 @@
+"""Bodi Crush Bot: kapal selam. Lambung baja berkeling dengan jendela bundar berbingkai, menara dengan periskop berputar dan pagar, sirip selam yang bergerak, baling-baling perunggu berselubung. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tarung import *
+PR, BL, SR = np.array([0, .4400, .0600]), np.array([0, .2350, -.4720]), np.array([.150, .2450, -.3600]); h = Bodi('Bodi Kapal Selam', .46, tambahan=[('periskop', 'badan', PR), ('baling', 'badan', BL), ('sirip_kanan', 'badan', SR * (-1, 1, 1)), ('sirip_kiri', 'badan', SR)]); h.sasis(.40, pegas=.185); h.soket(); h.roda_(6); hp = GELAP(); c2 = lambda **k: cat_k('cat2', .2, kotor=.4, **k); ct = lambda **k: cat_k('cat', .22, kotor=.45, **k); kn = KUNINGAN()
+Y0 = .2350; zp = [-.4450, -.4200, -.3600, -.2700, -.1500, .000, .1500, .2700, .3500, .4000, .4260, .4350]; rp = [.0340, .0460, .0720, .1010, .1230, .1320, .1300, .1180, .0960, .0700, .0420, .0]; fr = PchipInterpolator(zp, rp); el = 1.30
+ZZ = np.concatenate([np.linspace(-.4450, .36, 44), .36 + .075 * np.sin(np.linspace(0, np.pi / 2, 12)[1:])]); prof = [(float(max(fr(z), 0)), z) for z in ZZ]; prof[-1] = (0, .4350)
+J0 = bubut(prof, 64, (0, 0, 0), (0, 0, 1), tajam=70); J0.V = J0.V * (el, 1, 1) + (0, Y0, 0); J0.N = satuan_baris(J0.N * (1 / el, 1, 1)); ph = lambda z: float(fr(z))
+Zk = [-.300, -.180, -.060, .060, .180, .290]
+def kulit_(P): z, a = P[:, 2], np.arctan2(P[:, 1] - Y0, P[:, 0] / el); dz = np.min([np.abs(z - q) for q in Zk], 0); return z, a, dz
+def rl(P):
+    z, a, dz = kulit_(P); g = -.0022 * np.exp(-(dz / .0020) ** 2); q = np.min([np.hypot(np.abs(z - k) - .0090, ((a / TAU * 48) % 1 - .5) * TAU / 48 * .13) for k in Zk], 0); return g + .0022 * np.sqrt(np.clip(1 - (q / .0036) ** 2, 0, 1)) - .0020 * np.exp(-((P[:, 1] - Y0 - .0050) / .0020) ** 2) * (z < .33)
+cp0 = ct()
+def cat_l(P, N, px, info): r = cp0(P, N, px, info); z, a, dz = kulit_(P); d = np.minimum(dz, np.abs(P[:, 1] - Y0 - .0050) + 9 * (z > .33)); r['warna'] = np.clip(r['warna'] * (1 - .7 * ss((.0026 - d) / .0016))[:, None], 0, 1); return r
+cat_l.bahan = 'cat'; h.tambah(J0, cat_l, 'badan', kepadatan=1.2, tinggi=rl)
+# jalur aksen garis air
+def pita(y0, y1, n=60, naik=.0014):
+    V, N, F = [], [], []
+    for sg in (-1, 1):
+        o = len(V)
+        for z in np.linspace(-.425, .418, n):
+            for y in (y0, y1): r = ph(z) + naik; s = np.clip((y - Y0) / r, -.98, .98); x = np.sqrt(1 - s * s) * r * el; V.append((sg * x, Y0 + s * r, z)); N.append((sg * x / el ** 2, s * r, 0))
+        for i in range(n - 1): a = o + 2 * i; F += [(a, a + 1, a + 3), (a, a + 3, a + 2)]
+    V, N, F = np.array(V), satuan_baris(np.array(N)), np.array(F); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); b = (fn * N[F[:, 0]]).sum(1) < 0; F[b] = F[b][:, ::-1]; return Jala(V, F, N, None)
+h.tambah(pita(Y0 - .0420, Y0 - .0240), c2(), 'badan', kepadatan=.8)
+# jendela bundar berbingkai kuningan
+for z in (.225, .105, -.015, -.135):
+    for sg in (-1, 1): y = Y0 + .036; r = ph(z); s = (y - Y0) / r; x = np.sqrt(1 - s * s) * r * el; nn = satuan(np.array([sg * x / el ** 2, y - Y0, 0])); c = np.array([sg * x, y, z]); Q = ke_sumbu(nn) @ rotx(np.pi / 2); h.tambah(ubah(bubut([(.0170, -.004), (.0170, .0030), (.0190, .0050), (.0235, .0052), (.0260, .0035), (.0270, -.0050)][::-1], 26, tajam=38), Q, c), kn, 'badan', kepadatan=.6); h.lampu(ubah(bubut([(.0172, .0015), (.0120, .0036), (.0060, .0046), (0, .0050)], 20, tajam=80), Q, c)) if 0 else h.kaca_(ubah(bubut([(.0172, .0015), (.0120, .0036), (.0060, .0046), (0, .0050)], 20, tajam=80), Q, c)); h.tambah([ubah(baut((np.cos(a) * .0225, .0050, np.sin(a) * .0225), (0, 1, 0), .0021, cincin=False), Q, c) for a in np.arange(6) * TAU / 6], BAJA(.25), 'badan', kepadatan=.2)
+# menara, jembatan, periskop
+M = Medan().tambah(prisma(poli_bulat([(-.105, -.014), (-.080, -.034), (.040, -.044), (.110, -.030), (.128, 0), (.110, .030), (.040, .044), (-.080, .034), (-.105, .014)], .012, 3), .330, .4270, .008, 'y', R=np.array([[0, 0, 1.], [0, 1., 0], [-1., 0, 0]]), c=(0, 0, .030))); M.kurang(kotak((0, .4300, .0100), (.052, .030, .100), .010), .003); h.sdf(M, .0062, 2600, ct(), 'badan', tinggi=lambda P: -.0018 * np.exp(-((P[:, 1] - .3860) / .0018) ** 2)); h.kaca_([balok((.0200, .0140, .0030), .002, 1, c=(sg * .0430, .4000, .0720), R=roty(sg * 1.35)) for sg in (-1, 1)] + [balok((.0230, .0140, .0030), .002, 1, c=(sg * .0170, .4000, .1490), R=roty(sg * .42)) for sg in (-1, 1)])
+h.tambah([sapu(haluskan_jalur([(sg * .032, .4270, .100), (sg * .034, .4520, .098), (sg * .034, .4600, .085), (sg * .030, .4600, -.040), (sg * .024, .4580, -.060), (0, .4570, -.066)], 4), lingkaran(.0032, 7)) for sg in (-1, 1)] + [sapu([(sg * .032, .4250, z), (sg * .032, .4600, z)], lingkaran(.0030, 6)) for sg in (-1, 1) for z in (.030, -.030)], KROM(), 'badan', kepadatan=.3); h.tambah([silin((0, .4180, PR[2]), (0, .4330, PR[2]), .0150, .0125, bevel=.002, sisi=18)], hp, 'badan', kepadatan=.4)
+h.tambah([silin((0, .4200, PR[2]), (0, .5420, PR[2]), .0088, bevel=.0008, sisi=18), bubut([(.0125, .470), (.0125, .478), (.0088, .4800)], 18, (0, 0, PR[2]), tajam=34)], KROM(), 'periskop', kepadatan=.6, bayang=False); H_ = Medan().tambah(kapsul((0, .5400, PR[2]), (0, .5600, PR[2]), .0150, .0145)); H_.tambah(kapsul((0, .5580, PR[2]), (0, .5580, PR[2] + .024), .0140, .0135), .005); H_.iris(kotak((0, .55, PR[2] + .010), (.05, .06, .062), .001), .001); h.sdf(H_, .0042, 700, hp, 'periskop', kepadatan=.8, bayang=False); h.kaca_([bubut([(.0115, 0), (.0070, .0022), (0, .0032)], 18, (0, .5580, PR[2] + .0405), (0, 0, 1), tajam=80)], 'periskop'); h.tambah([sapu([(sg * .012, .5050, PR[2]), (sg * .030, .5050, PR[2])], lingkaran(.0034, 8)) for sg in (-1, 1)], hp, 'periskop', kepadatan=.3, bayang=False)
+# sirip depan pada menara, sirip selam, kemudi tegak, selubung dan baling
+[h.tambah(sayap_([(sg * .040, .4050, .085), (sg * .125, .4050, .070)], [(sg * .040, .4050, .020), (sg * .125, .4050, .030)], .0100, .0070, 0, 12, 9), c2(), 'badan', kepadatan=.6) for sg in (-1, 1)]
+for q, sg in SISI.items(): m = np.array([sg, 1, 1]); h.tambah(sayap_([np.array([.080, .2450, -.3250]) * m, np.array([.200, .2450, -.3450]) * m], [np.array([.060, .2450, -.4180]) * m, np.array([.200, .2450, -.4050]) * m], .0135, .0090, 0, 16, 10), c2(), 'sirip_' + q, kepadatan=.7, bayang=False)
+h.tambah([sayap_([(0, Y0 + s * .055, -.3500), (0, Y0 + s * .150, -.3850)], [(0, Y0 + s * .040, -.4350), (0, Y0 + s * .150, -.4350)], .0135, .0090, 0, 16, 10, atas=(1, 0, 0)) for s in (1,)], c2(), 'badan', kepadatan=.7); RB = .0900; h.tambah(bubut([(RB, .024), (RB + .0070, .026), (RB + .0090, .010), (RB + .0050, -.022), (RB - .0010, -.026), (RB - .0030, -.010)], 44, BL, (0, 0, 1), tajam=50, tutup=True), ct(), 'badan', kepadatan=.7); h.tambah([sapu([(np.cos(a) * .038, Y0 + np.sin(a) * .038, -.4350), (np.cos(a) * RB, Y0 + np.sin(a) * RB, -.4620)], persegi(.0050, .0160, .0015, 1), atas=(0, 0, 1)) for a in np.arange(4) * TAU / 4 + np.pi / 4], ct(), 'badan', kepadatan=.35)
+pr = logam('#b98238', .24, .08); h.tambah([ubah(bilah_baling(.014, RB - .0065, .052, 1.0, .52, .13, 11, 10, 1.1), rotz(a), BL) for a in np.arange(5) * TAU / 5] + [bubut([(.0300, .0240), (.0290, .0080), (.0230, -.0140), (.0100, -.0300), (0, -.0330)][::-1], 24, BL, (0, 0, 1), tajam=50)], pr, 'baling', kepadatan=.8, bayang=False)
+[h.lampu_bulat((sg * .0740, Y0 + .058, .3860), (sg * .30, .35, 1), .0190, rumah=hp) for sg in (-1, 1)]; h.tambah([balok((.026, .044, .240), .006, 1, c=(sg * .110, .1450, 0), R=rotz(sg * .5)) for sg in (-1, 1)], hp, 'badan', kepadatan=.4)
+h.rakit(1536, 1024)
+def eks(nm, t, u, D):
+    n = {'Diam': 2, 'Maju': 6, 'Mundur': -6, 'Belok_Kiri': 4, 'Belok_Kanan': 4}.get(nm); a = TAU * n * u if n else TAU * (1 if nm == 'Kena' else 5) * float(ss(u)); p = .75 * np.sin(TAU * u) if nm == 'Diam' else TAU * float(ss(u)) if nm == 'Menang' else .25 * np.sin(TAU * u) if n else .5 * np.sin(np.pi * u) * np.sin(TAU * 2 * u); s = .10 * np.sin(TAU * u) if n else .35 * np.sin(np.pi * u) ** 2; return {'baling': rotz(a), 'periskop': roty(p), 'sirip_kanan': rotx(s), 'sirip_kiri': rotx(s)}, {}
+h.klip_baku(eks); h.simpan('crushbot_bodi_kapalselam', info=dict(game='Crush Bot'))
