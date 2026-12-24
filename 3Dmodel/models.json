@@ -1,5 +1,5 @@
 {
- "versi": "1.20.0",
+ "versi": "1.20.1",
  "model": [
   {
    "id": "prahara",
@@ -73,9 +73,9 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/kakek.glb",
-   "versi": "3.0",
+   "versi": "3.1",
    "pratinjau": "models/manusia/kakek.jpg",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)",
    "tanggal": "2026-12-24"
   },
   {
@@ -453,9 +453,9 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/petani.gltf",
-   "versi": "3.0",
+   "versi": "3.1",
    "pratinjau": "models/profesi/petani.jpg",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)",
    "tanggal": "2026-12-24"
   },
   {
@@ -476,8 +476,8 @@
    "grup": "Model harian",
    "glb": "models/profesi/koki.glb",
    "pratinjau": "models/profesi/koki.jpg",
-   "versi": "3.0",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "versi": "3.1",
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)",
    "tanggal": "2026-12-24"
   },
   {
@@ -662,10 +662,10 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/pemadam_kebakaran.glb",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
    "pratinjau": "models/profesi/pemadam_kebakaran.jpg",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "dokter",
@@ -673,10 +673,10 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/dokter.glb",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
    "pratinjau": "models/profesi/dokter.jpg",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "bebek",
@@ -729,9 +729,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/guru.glb",
    "pratinjau": "models/profesi/guru.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "sapi",
@@ -751,9 +751,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/nelayan.glb",
    "pratinjau": "models/profesi/nelayan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "pinguin",
@@ -784,9 +784,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/perawat.glb",
    "pratinjau": "models/profesi/perawat.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "tukang_bangunan",
@@ -795,9 +795,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_bangunan.glb",
    "pratinjau": "models/profesi/tukang_bangunan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "mercusuar",
@@ -839,9 +839,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/montir.glb",
    "pratinjau": "models/profesi/montir.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "penjahit",
@@ -850,9 +850,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penjahit.glb",
    "pratinjau": "models/profesi/penjahit.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "kelinci",
