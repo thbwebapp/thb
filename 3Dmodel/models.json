@@ -1,5 +1,5 @@
 {
- "versi": "1.14.0",
+ "versi": "1.15.0",
  "model": [
   {
    "id": "prahara",
@@ -104,9 +104,10 @@
    "kategori": "benda",
    "grup": "Kendaraan",
    "glb": "models/benda/mobil.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/benda/mobil.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "motor",
@@ -114,9 +115,10 @@
    "kategori": "benda",
    "grup": "Kendaraan",
    "glb": "models/benda/motor.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/benda/motor.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "sepeda",
@@ -124,9 +126,10 @@
    "kategori": "benda",
    "grup": "Kendaraan",
    "glb": "models/benda/sepeda.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/benda/sepeda.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "pohon",
@@ -421,9 +424,10 @@
    "kategori": "benda",
    "grup": "Model harian",
    "glb": "models/benda/kipas_angin.gltf",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/benda/kipas_angin.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-09)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "kaktus",
@@ -496,8 +500,9 @@
    "grup": "Model harian",
    "glb": "models/benda/ayunan.glb",
    "pratinjau": "models/benda/ayunan.jpg",
-   "versi": "2.0",
-   "catatan": "v2.0 halus (perbaikan 2026-12-09)"
+   "versi": "3.0",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "tikus",
@@ -688,10 +693,10 @@
    "kategori": "benda",
    "grup": "Model harian",
    "glb": "models/benda/kincir_angin.glb",
-   "versi": "2.0",
-   "tanggal": "2026-12-05",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
    "pratinjau": "models/benda/kincir_angin.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-09)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "jam_dinding",
@@ -700,9 +705,9 @@
    "grup": "Model harian",
    "glb": "models/benda/jam_dinding.glb",
    "pratinjau": "models/benda/jam_dinding.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-05",
-   "catatan": "v2.0 halus: satu permukaan utuh, sendi lentur, detail dicat, animasi halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "guru",
@@ -755,9 +760,9 @@
    "grup": "Model harian",
    "glb": "models/benda/bus_sekolah.glb",
    "pratinjau": "models/benda/bus_sekolah.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-06",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "perawat",
@@ -788,9 +793,9 @@
    "grup": "Model harian",
    "glb": "models/benda/mercusuar.glb",
    "pratinjau": "models/benda/mercusuar.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-10",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kuda",
@@ -865,9 +870,9 @@
    "grup": "Model harian",
    "glb": "models/benda/helikopter.glb",
    "pratinjau": "models/benda/helikopter.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-11",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "truk_bak",
@@ -876,9 +881,9 @@
    "grup": "Model harian",
    "glb": "models/benda/truk_bak.glb",
    "pratinjau": "models/benda/truk_bak.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-12",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kambing",
@@ -953,9 +958,9 @@
    "grup": "Model harian",
    "glb": "models/benda/perahu_layar.glb",
    "pratinjau": "models/benda/perahu_layar.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-13",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "fotografer",
@@ -986,9 +991,9 @@
    "grup": "Model harian",
    "glb": "models/benda/jungkat_jungkit.glb",
    "pratinjau": "models/benda/jungkat_jungkit.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-14",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "rusa",
@@ -1041,9 +1046,9 @@
    "grup": "Model harian",
    "glb": "models/benda/mikroskop.glb",
    "pratinjau": "models/benda/mikroskop.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-15",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "badak",
@@ -1096,9 +1101,9 @@
    "grup": "Model harian",
    "glb": "models/benda/traktor.glb",
    "pratinjau": "models/benda/traktor.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "ayam",
@@ -1492,9 +1497,9 @@
    "grup": "Model harian",
    "glb": "models/benda/kereta_api.glb",
    "pratinjau": "models/benda/kereta_api.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-17",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "komodo",
@@ -1547,9 +1552,9 @@
    "grup": "Model harian",
    "glb": "models/benda/becak.glb",
    "pratinjau": "models/benda/becak.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-18",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "orangutan",
@@ -1602,9 +1607,9 @@
    "grup": "Model harian",
    "glb": "models/benda/pesawat_baling.glb",
    "pratinjau": "models/benda/pesawat_baling.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-19",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "unta",
@@ -1657,9 +1662,9 @@
    "grup": "Model harian",
    "glb": "models/benda/teleskop.glb",
    "pratinjau": "models/benda/teleskop.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-20",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "ubur_ubur",
@@ -1712,9 +1717,9 @@
    "grup": "Model harian",
    "glb": "models/benda/angklung.glb",
    "pratinjau": "models/benda/angklung.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-23",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kanguru",
@@ -1767,9 +1772,9 @@
    "grup": "Model harian",
    "glb": "models/benda/neraca.glb",
    "pratinjau": "models/benda/neraca.jpg",
-   "versi": "2.0",
+   "versi": "3.0",
    "tanggal": "2026-12-24",
-   "catatan": "v2.0 halus"
+   "catatan": "v3.0 nyata"
   },
   {
    "id": "merak",

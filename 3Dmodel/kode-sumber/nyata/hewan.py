@@ -133,10 +133,10 @@ class Hewan:
         W = haluskan_bobot(W, F, halus_bobot) if halus_bobot else W
         if kunci_rahang is not None: W = W * (1 - kr[:, None]) + W0 * kr[:, None]
         J, W4 = empat(W); j = Jala(V, F, N, None, None, J, W4); j.medan = M; s.kulit_.append(j); s.b.tambah(j, cat, tulang='*', kepadatan=kepadatan, tinggi=tinggi); return j
-    def keras(s, j, cat, tulang, kepadatan=1., dua=False, tinggi=None):
+    def keras(s, j, cat, tulang, kepadatan=1., dua=False, tinggi=None, bayang=True):
         """Bagian kaku. dua = dibuat kanan dan kiri (j = sisi kiri; tulang memuat '%s' bila tulangnya berpasangan)."""
         for q, sg in (SISI.items() if dua else (('kiri', 1),)):
-            for x in (j if isinstance(j, (list, tuple)) else [j]): s.b.tambah(x if sg > 0 else cermin(x), cat, tulang=(tulang % q) if isinstance(tulang, str) and '%s' in tulang else tulang, kepadatan=kepadatan, tinggi=tinggi)
+            for x in (j if isinstance(j, (list, tuple)) else [j]): s.b.tambah(x if sg > 0 else cermin(x), cat, tulang=(tulang % q) if isinstance(tulang, str) and '%s' in tulang else tulang, kepadatan=kepadatan, tinggi=tinggi, bayang=bayang)
     def lentur(s, j, cat, rantai_, akhir=None, kepadatan=1., tinggi=None, lebar=.5):
         """Bagian lentur mengikuti rantai tulang."""
         f = s.ruas_bobot(rantai_, akhir, lebar)
