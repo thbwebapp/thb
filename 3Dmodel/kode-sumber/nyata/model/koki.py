@@ -13,9 +13,9 @@ for i in range(26):
     elif j == 1: a.tambah(ubah(ekstrusi(poli_bulat([(-.016, -.010), (.016, -.012), (.018, .012), (-.014, .010)], .004), .004, .0012, n=1), R_, p), polos('#c9302a', .35), tulang='sayur')
     elif j == 2: M = Medan().tambah([elips((0, .006, 0), .010), elips((.007, .004, .003), .008), elips((-.007, .005, -.002), .008), kapsul((0, -.012, 0), (0, .002, 0), .0045)], .003).geser(lambda P: .0012 * derau(P / .003, 3)); a.tambah(ubah(dari_medan(M, .0028, 140), R_, p), polos('#3f8a34', .7, bintik=.25, skala=.003), tulang='sayur')
     else: a.tambah(ubah(bola((.0085, .0075, .0085), sisi=10, baris=7), R_, p), polos('#e9c94a', .45), tulang='sayur')
-GR = pasang_bertulang(g, 'kanan', 'wajan', a, {'sayur': (None, c)}, 640); GL = pakai(g, 'kiri', 'spatula', spatula()); ws = lambda x, y, z, m=0.: g.ik_alat('wajan', (x, y, z), (.05, .06 + m, 1.), (1, 0, 0) if False else (-1., 0, 0), siku=(-.7, -1, -.4))
+GR = pasang_bertulang(g, 'kanan', 'wajan', a, {'sayur': (None, c)}, 640, miring=.80); GL = pakai(g, 'kiri', 'spatula', spatula()); ws = lambda x, y, z, m=0.: g.ik_alat('wajan', (x, y, z), (.05, .06 + m, 1.), (1, 0, 0) if False else (-1., 0, 0), siku=(-.7, -1, -.4))
 def arah_w(x, y, z, m=0.): # mulut wajan (+X alat) menghadap ke atas
-    Y = satuan((.12, m, 1.)); X = satuan(np.array((0, 1., 0)) - Y * Y[1]); Z = np.cross(X, Y); return g.ik_alat('wajan', (x, y, z), Y, Z, siku=(-.8, -1, -.5))
+    Y = satuan((-.30, m, 1.)); X = satuan(np.array((0, 1., 0)) - Y * Y[1]); Z = np.cross(X, Y); return g.ik_alat('wajan', (x, y, z), Y, Z, siku=(-.8, -1, -.5), kaku=4)
 kl = dict(depan=.10, samping=.14, siku=.45, pronasi=.2); P0 = dasar_klip(g, dict(jari=GR, tangan=arah_w(-.17, -.17, .22)), dict(jari=GL, lengan=kl), ayun=.25)
 def aduk(t): w = 2 * np.pi * t / 1.; return g.ik_alat('spatula', (.05 + .035 * np.cos(w), .06 + .010 * np.sin(2 * w), .27 + .04 * np.sin(w)), (-.45, -.62, .55), telapak=(-.5, -.6, .3), jari=(-.4, -.1, .9), siku=(.8, -.9, -.2))
 def masak(t):
