@@ -42,4 +42,7 @@ def jalan(t):
 def sengat(t):
     g = float(jendela(t, .3, 3.2, .5)); k = float(jendela(t, 1.3, 2.0, .2))
     return h.berdiri(gab(capit(.9 * g, .14 * g), ekor(.02 * g + .13 * k, TAU * t / 4, .3 * k), {'badan': euler((-.08 * g, 0, 0))}), {'badan': np.array([0, .04 * g, 0])})
-h.tambah_klip('Diam', 3., diam); h.tambah_klip('Jalan', 1.0, jalan); h.tambah_klip('Menyengat', 4., sengat); h.simpan('kalajengking', skala=S_)
+h.tambah_klip('Diam', 3., diam); h.tambah_klip('Jalan', 1.0, jalan); h.tambah_klip('Menyengat', 4., sengat)
+# mesin video mengukur laju dari tulang tarsus_kiri/kanan
+for q in SISI: a, b = 'kaki2_tarsus_' + q, 'tarsus_' + q; i = h.r.idx.pop(a); h.r.idx[b] = i; h.r.nama[i] = b; h.r.pos[b] = h.r.pos.pop(a); h.r.induk[b] = h.r.induk.pop(a); h.klip = [(n, D, (lambda f, a=a, b=b: lambda t: {(b if k == a else k): v for k, v in f(t).items()})(f), l) for n, D, f, l in h.klip]
+ h.simpan('kalajengking', skala=S_)
