@@ -1,5 +1,5 @@
 {
- "versi": "1.10.31",
+ "versi": "1.11.0",
  "model": [
   {
    "id": "prahara",
@@ -27,9 +27,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/anak_laki_laki.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/anak_laki_laki.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "anak_perempuan",
@@ -37,9 +38,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/anak_perempuan.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/anak_perempuan.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "laki_laki_dewasa",
@@ -47,9 +49,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/laki_laki_dewasa.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/laki_laki_dewasa.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "perempuan_dewasa",
@@ -57,9 +60,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/perempuan_dewasa.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/perempuan_dewasa.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "kakek",
@@ -67,9 +71,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/kakek.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/kakek.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "nenek",
@@ -77,9 +82,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/nenek.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/nenek.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "bayi",
@@ -87,9 +93,10 @@
    "kategori": "manusia",
    "grup": "Manusia",
    "glb": "models/manusia/bayi.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/manusia/bayi.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "mobil",
@@ -422,9 +429,10 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/petani.gltf",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/profesi/petani.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "riakara",
@@ -433,8 +441,9 @@
    "grup": "Model harian",
    "glb": "models/karakter/riakara.glb",
    "pratinjau": "models/karakter/riakara.jpg",
-   "versi": "2.0",
-   "catatan": "v2.0 halus (perbaikan 2026-12-09)"
+   "versi": "3.0",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "koki",
@@ -443,8 +452,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/koki.glb",
    "pratinjau": "models/profesi/koki.jpg",
-   "versi": "2.0",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "versi": "3.0",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "katak",
@@ -612,10 +622,10 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/pemadam_kebakaran.glb",
-   "versi": "2.0",
-   "tanggal": "2026-12-05",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
    "pratinjau": "models/profesi/pemadam_kebakaran.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "dokter",
@@ -623,10 +633,10 @@
    "kategori": "profesi",
    "grup": "Model harian",
    "glb": "models/profesi/dokter.glb",
-   "versi": "2.0",
-   "tanggal": "2026-12-05",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
    "pratinjau": "models/profesi/dokter.jpg",
-   "catatan": "v2.0 halus: satu permukaan utuh, sendi lentur, detail dicat, animasi halus"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "bebek",
@@ -679,9 +689,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/guru.glb",
    "pratinjau": "models/profesi/guru.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-06",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "sapi",
@@ -701,9 +711,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/nelayan.glb",
    "pratinjau": "models/profesi/nelayan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-06",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "pinguin",
@@ -734,9 +744,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/perawat.glb",
    "pratinjau": "models/profesi/perawat.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-10",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "tukang_bangunan",
@@ -745,9 +755,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_bangunan.glb",
    "pratinjau": "models/profesi/tukang_bangunan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-10",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "mercusuar",
@@ -789,9 +799,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/montir.glb",
    "pratinjau": "models/profesi/montir.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-11",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "penjahit",
@@ -800,9 +810,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penjahit.glb",
    "pratinjau": "models/profesi/penjahit.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-11",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kelinci",
@@ -877,9 +887,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_pos.glb",
    "pratinjau": "models/profesi/tukang_pos.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-12",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "pelukis",
@@ -888,9 +898,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pelukis.glb",
    "pratinjau": "models/profesi/pelukis.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-12",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "harimau",
@@ -932,9 +942,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/fotografer.glb",
    "pratinjau": "models/profesi/fotografer.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-13",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "petugas_kebersihan",
@@ -943,9 +953,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/petugas_kebersihan.glb",
    "pratinjau": "models/profesi/petugas_kebersihan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-13",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "jungkat_jungkit",
@@ -987,9 +997,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/polisi_lalu_lintas.glb",
    "pratinjau": "models/profesi/polisi_lalu_lintas.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-14",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "penari_tradisional",
@@ -998,9 +1008,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penari_tradisional.glb",
    "pratinjau": "models/profesi/penari_tradisional.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-14",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "mikroskop",
@@ -1042,9 +1052,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pilot.glb",
    "pratinjau": "models/profesi/pilot.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-15",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "astronaut",
@@ -1053,9 +1063,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/astronaut.glb",
    "pratinjau": "models/profesi/astronaut.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-15",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "traktor",
@@ -1097,9 +1107,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pustakawan.glb",
    "pratinjau": "models/profesi/pustakawan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "satpam",
@@ -1108,9 +1118,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/satpam.glb",
    "pratinjau": "models/profesi/satpam.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_kumbang",
@@ -1493,9 +1503,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/masinis.glb",
    "pratinjau": "models/profesi/masinis.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-17",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "ilmuwan",
@@ -1504,9 +1514,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/ilmuwan.glb",
    "pratinjau": "models/profesi/ilmuwan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-17",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "becak",
@@ -1548,9 +1558,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/atlet_bulu_tangkis.glb",
    "pratinjau": "models/profesi/atlet_bulu_tangkis.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-18",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "pedagang_sayur",
@@ -1559,9 +1569,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pedagang_sayur.glb",
    "pratinjau": "models/profesi/pedagang_sayur.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-18",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "pesawat_baling",
@@ -1603,9 +1613,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/kapten_kapal.glb",
    "pratinjau": "models/profesi/kapten_kapal.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-19",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "arsitek",
@@ -1614,9 +1624,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/arsitek.glb",
    "pratinjau": "models/profesi/arsitek.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-19",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "teleskop",
@@ -1658,9 +1668,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_kayu.glb",
    "pratinjau": "models/profesi/tukang_kayu.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-20",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "dokter_hewan",
@@ -1669,9 +1679,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/dokter_hewan.glb",
    "pratinjau": "models/profesi/dokter_hewan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-20",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "angklung",
@@ -1713,9 +1723,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pesilat.glb",
    "pratinjau": "models/profesi/pesilat.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-23",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "apoteker",
@@ -1724,9 +1734,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/apoteker.glb",
    "pratinjau": "models/profesi/apoteker.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-23",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "neraca",
@@ -1768,9 +1778,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/wasit.glb",
    "pratinjau": "models/profesi/wasit.jpg",
-   "versi": "2.0",
+   "versi": "3.0",
    "tanggal": "2026-12-24",
-   "catatan": "v2.0 halus"
+   "catatan": "v3.0 nyata"
   },
   {
    "id": "pembatik",
@@ -1779,9 +1789,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pembatik.glb",
    "pratinjau": "models/profesi/pembatik.jpg",
-   "versi": "2.0",
+   "versi": "3.0",
    "tanggal": "2026-12-24",
-   "catatan": "v2.0 halus"
+   "catatan": "v3.0 nyata"
   }
  ]
 }

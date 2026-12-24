@@ -1,0 +1,7 @@
+keluar/
+node_modules/
+__pycache__/
+*.glb
+*.jpg
+*.png
+log_*.txt
