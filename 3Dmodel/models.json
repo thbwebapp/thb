@@ -1,5 +1,5 @@
 {
- "versi": "1.11.0",
+ "versi": "1.12.0",
  "model": [
   {
    "id": "prahara",
@@ -224,9 +224,10 @@
    "kategori": "hewan",
    "grup": "Hewan",
    "glb": "models/hewan/anjing.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/anjing.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "kucing",
@@ -234,9 +235,10 @@
    "kategori": "hewan",
    "grup": "Hewan",
    "glb": "models/hewan/kucing.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/kucing.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "kura_kura",
@@ -389,9 +391,10 @@
    "kategori": "hewan",
    "grup": "Model harian",
    "glb": "models/hewan/gajah.gltf",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/gajah.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "botika",
@@ -492,9 +495,10 @@
    "kategori": "hewan",
    "grup": "Rantai makanan",
    "glb": "models/hewan/tikus.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/tikus.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "ular",
@@ -562,9 +566,10 @@
    "kategori": "hewan",
    "grup": "Rantai makanan",
    "glb": "models/hewan/zebra.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/zebra.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "singa",
@@ -572,9 +577,10 @@
    "kategori": "hewan",
    "grup": "Rantai makanan",
    "glb": "models/hewan/singa.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/hewan/singa.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-05)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "padi",
@@ -655,10 +661,10 @@
    "kategori": "hewan",
    "grup": "Model harian",
    "glb": "models/hewan/jerapah.glb",
-   "versi": "2.0",
-   "tanggal": "2026-12-05",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
    "pratinjau": "models/hewan/jerapah.jpg",
-   "catatan": "v2.0 halus: satu permukaan utuh, sendi lentur, detail dicat, animasi halus"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kincir_angin",
@@ -700,9 +706,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/sapi.glb",
    "pratinjau": "models/hewan/sapi.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-06",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "nelayan",
@@ -777,9 +783,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kuda.glb",
    "pratinjau": "models/hewan/kuda.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-10",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "gurita",
@@ -821,9 +827,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kelinci.glb",
    "pratinjau": "models/hewan/kelinci.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-11",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "buaya",
@@ -865,9 +871,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kambing.glb",
    "pratinjau": "models/hewan/kambing.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-12",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kepiting",
@@ -909,9 +915,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/harimau.glb",
    "pratinjau": "models/hewan/harimau.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-13",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kakatua",
@@ -975,9 +981,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/rusa.glb",
    "pratinjau": "models/hewan/rusa.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-14",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "capung",
@@ -1030,9 +1036,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/badak.glb",
    "pratinjau": "models/hewan/badak.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-15",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "flamingo",
@@ -1492,9 +1498,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kelelawar.glb",
    "pratinjau": "models/hewan/kelelawar.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-17",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "masinis",
@@ -1536,9 +1542,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/orangutan.glb",
    "pratinjau": "models/hewan/orangutan.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-18",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "paus",
@@ -1591,9 +1597,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/unta.glb",
    "pratinjau": "models/hewan/unta.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-19",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "laba_laba",
@@ -1657,9 +1663,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/beruang_madu.glb",
    "pratinjau": "models/hewan/beruang_madu.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-20",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "tukang_kayu",
@@ -1701,9 +1707,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kanguru.glb",
    "pratinjau": "models/hewan/kanguru.jpg",
-   "versi": "2.0",
-   "tanggal": "2026-12-23",
-   "catatan": "v2.0 halus"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kuda_laut",
@@ -1767,9 +1773,9 @@
    "grup": "Model harian",
    "glb": "models/hewan/kuda_nil.glb",
    "pratinjau": "models/hewan/kuda_nil.jpg",
-   "versi": "2.0",
+   "versi": "3.0",
    "tanggal": "2026-12-24",
-   "catatan": "v2.0 halus"
+   "catatan": "v3.0 nyata"
   },
   {
    "id": "wasit",

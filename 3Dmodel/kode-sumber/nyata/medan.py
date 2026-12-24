@@ -137,7 +137,9 @@ class Medan:
     def tambah(s, b, k=0., tag=None, pr=0.):
         for x in (b if isinstance(b, (list, tuple)) else [b]): s._add(x, 0, k, tag, pr)
         return s
-    def kurang(s, b, k=0.): return s._add(b, 1, k, None, 0.)
+    def kurang(s, b, k=0.):
+        for x in (b if isinstance(b, (list, tuple)) else [b]): s._add(x, 1, k, None, 0.)
+        return s
     def iris(s, b, k=0.): return s._add(b, 2, k, None, 0.)
     def geser(s, fn): s.geseran.append(fn); return s
     def _siap(s):
@@ -238,10 +240,19 @@ def arah_luar(V, F, m):
     i = np.random.default_rng(0).choice(len(F), min(400, len(F)), replace=False); f = F[i]; fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]); N = m.normal(V[f].mean(1), detail=False)
     return F if ((fn * N).sum(1) > 0).mean() > .5 else F[:, ::-1].copy()
 
-def kurangi(V, F, target, tepi=False, agg=5):
-    """Pengurangan segitiga (quadric error)."""
+def _warp(V, fokus, balik=False):
+    """Besarkan ruang di sekitar titik fokus [(pusat, radius, kali)] agar daerah itu mendapat lebih banyak segitiga; balik = kembalikan."""
+    for c, r, g in (fokus[::-1] if balik else fokus):
+        c = np.asarray(c, float); x = np.linspace(0, 1, 400); w = np.clip((1 - x) / .55, 0, 1); w = w * w * (3 - 2 * w); d = np.cumsum(1 + (g - 1) * w) ; d = np.concatenate([[0], (d[1:] + d[:-1]) / 2 * (x[1] - x[0])]) - (1 + (g - 1)) * 0; d = d - d[0]; q = V - c; a = np.linalg.norm(q, axis=1); e = d[-1] - 1
+        if balik: b = np.where(a / r < d[-1], np.interp(a / r, d, x), a / r - e)
+        else: b = np.where(a / r < 1, np.interp(a / r, x, d), a / r + e)
+        V = c + q * (b * r / np.maximum(a, 1e-12))[:, None]
+    return V
+def kurangi(V, F, target, tepi=False, agg=5, fokus=()):
+    """Pengurangan segitiga (quadric error). fokus = [(pusat, radius, kali)] daerah yang dipertahankan lebih rinci."""
     if len(F) <= target: return np.asarray(V, float), np.asarray(F, np.int64)
-    s = pyfqmr.Simplify(); s.setMesh(np.asarray(V, float), np.asarray(F, np.int32)); s.simplify_mesh(target_count=int(target), aggressiveness=agg, preserve_border=tepi, verbose=False); v, f, _ = s.getMesh(); return np.asarray(v, float), np.asarray(f, np.int64)
+    V = np.asarray(V, float); V = _warp(V, list(fokus)) if len(fokus) else V
+    s = pyfqmr.Simplify(); s.setMesh(V, np.asarray(F, np.int32)); s.simplify_mesh(target_count=int(target), aggressiveness=agg, preserve_border=tepi, verbose=False); v, f, _ = s.getMesh(); v = np.asarray(v, float); v = _warp(v, list(fokus), True) if len(fokus) else v; return v, np.asarray(f, np.int64)
 
 def tempel(V, m, n=3, detail=True, maks=None):
     """Tarik titik ke permukaan medan."""
