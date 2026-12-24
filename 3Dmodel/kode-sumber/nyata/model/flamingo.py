@@ -1,0 +1,33 @@
+"""Flamingo: bulu merah muda, leher S sangat panjang, paruh bengkok berujung hitam, kaki jangkung berselaput. Klip: Diam, Jalan, Mengepak, Berdiri Satu Kaki."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from unggas import *
+h = Unggas('Flamingo'); h.sigma = .012
+KK = [(.048, .720, -.012), (.062, .650, .050), (.046, .395, -.018), (.046, .0140, .008), (.046, .0090, .072)]
+LH = [(.850, .118), (.905, .180), (.975, .196), (1.045, .165), (1.115, .130), (1.190, .118)]
+h.rangka_std((.785, -.045), (.812, .058), LH, (1.258, .146), (1.250, .172), (.752, -.180), KK)
+M = Medan(); M.tambah(lorong([((.752, -.186), .026, .024, .027), ((.764, -.135), .056, .049, .054), ((.782, -.050), .081, .068, .080), ((.802, .030), .079, .067, .082), ((.830, .088), .055, .052, .058)], (.036, .024)), .017, h.tb)
+M.tambah(lorong([((.828, .084), .050, .047, .052), ((.872, .148), .030, .028, .032), ((.930, .192), .0225, .0215, .0240), ((.995, .192), .0190, .0180, .0200), ((1.060, .158), .0175, .0165, .0180), ((1.130, .125), .0165, .0158, .0170), ((1.200, .118), .0165, .0155, .0168), ((1.244, .134), .0170, .0160, .0170), ((1.255, .144), .0170, .0160, .0170)], (.01, .006), n=110), .070, h.tl_)
+M.tambah(lorong([((1.254, .134), .0175, .0160, .0180), ((1.262, .154), .0215, .0190, .0205), ((1.257, .180), .0175, .0145, .0170), ((1.250, .198), .0125, .0105, .0120)], (.008, .004)), .010, 'kepala')
+h.celana(M, [((.044, .730, -.014), .036, .052, .046), ((.055, .685, .018), .030, .038, .038), ((.060, .640, .036), .020, .025, .027), ((.0575, .575, .030), .0120, .0136, .0148), ((.0525, .497, .009), .0082, .0088, .0094)], .022); dua(lambda sg: M.kurang(elips((sg * .0200, 1.2630, .1720), (.0056, .0054, .0060)), .0014))
+pk, mt, tr = lin('#ef8f9b'), lin('#f7b9bd'), lin('#d94f63')
+jl = lorong([((.752, -.190), .027, .025, .028), ((.782, -.050), .081, .068, .080), ((.810, .045), .076, .066, .079), ((.862, .135), .036, .034, .038), ((.900, .205), .028, .026, .030)], n=70)
+def warna(P, N, px, info, b): x, y, z = P.T; n = len(P); w = campur(np.tile(pk, (n, 1)), mt, np.clip(.35 + .5 * fbm(P / .06, 3, 4), 0, .8)); w = campur(w, mt * 1.02, ss((z - .186) / .010) * (y > 1.2) * .9); return dict(warna=w, kasar=np.full(n, .84))
+cat, tg = kat_unggas(jl, warna, .0195, .0145, maju=True, kontras=.32, relief=.0011, halus=lambda P: ss((P[:, 1] - .895) / .03)); h.kulit(M, .0042, 11000, cat, tg, halus_bobot=6, fokus=[((0, 1.26, .165), .05, 1.9), ((0, 1.05, .15), .20, 1.2)], sisa=.01)
+ds_ = lambda c: (lambda u, v: np.tile(c, (len(u), 1))); bh = bahan_bulu([ds_(lin('#17100f')), lambda u, v: campur(np.tile(pk, (len(u), 1)), lin('#17100f'), ss((-u - .1) / .2) * ss((v - .3) / .2)), lambda u, v: campur(np.tile(tr, (len(u), 1)), pk, ss((v - .3) / .5)), ds_(pk)]); lg = kat_unggas(lorong([((0, .85, .06), .04, .04), ((.4, .85, .06), .04, .04)], n=20), lambda P, N, px, info, b: np.tile(tr, (len(P), 1)), .016, .013, relief=.0010, kontras=.3)
+h.sayap((.058, .850, .052), (.135, .155, .095), (.170, .235, .66), (.160, .175), bh, np_=10, ns=12, w_p=.17, w_s=.26, tertial=4, jenis=(0, 1, 2), cat_lengan=lg, bahu=3, tebal=.0118, lipat=dict(n=(1, .88, .0), turun=.26, atas=(.06, -.50, -.86), bawah=(.08, .32, .94), tangan=(.0, -.26, -.96), kipas=(.12, .02, .11, .06)))
+h.ekor((.754, -.172), .095, .028, bh, n=5, sebar=.60, jenis=3, jenis_tutup=2, turun=.26)
+bk = polos('#efb9ae', .36, 0, .06, .006, motif=((lambda P, i: 1.2215 - P[:, 1] + .25 * (P[:, 2] - .22), '#171312'),))
+h.paruh([((1.2505, .1920), .0120, .0100, .0070), ((1.2430, .2120), .0118, .0088, .0068), ((1.2265, .2300), .0108, .0070, .0062), ((1.2060, .2385), .0082, .0050, .0052), ((1.1900, .2400), .0045, .0030, .0036)], [((1.2445, .1900), .0114, .0044, .0095), ((1.2345, .2082), .0114, .0046, .0108), ((1.2185, .2225), .0100, .0038, .0100), ((1.2020, .2325), .0072, .0030, .0070)], bk, bulat=(.005, .004), lubang=((.0085, 1.2480, .2130), (.0024, .0018, .0055)), res=.0016, segitiga=(620, 460))
+h.mata((.0162, 1.2630, .1710), .0055, (.92, .02, .38), iris='#efd24a', pupil='kecil', kelopak='#f3c4bf', tutup=.24, bawah=.18, sklera='#efd24a', besar_iris=1.25, tepi='#d98a8a')
+km = lin('#e58f97'); sk = kat_sisik(lambda P, N, px, info: np.tile(km, (len(P), 1)), .0052, .55, .0004, .30); h.tarsus(.0062, *sk, atas=.45, segitiga=640); sl = lambda P, N, px, info: dict(warna=np.tile(km * .92, (len(P), 1)) * (1 + .10 * derau(P / .003, 3))[:, None], kasar=np.full(len(P), .5), logam=np.zeros(len(P))); h.jari_kaki(.0050, .070, sk[0], '#5a3a3a', pc=.12, sudut=(-.52, 0, .52), belakang=.20, tinggi=sk[1], selaput=sl); h.rakit(1280, 1024)
+lm = lambda a: (lambda t, u, R, T: R.update({'leher1': rotx(a * np.sin(TAU * u)), 'leher3': rotx(a * np.sin(TAU * u - 1)), 'leher5': rotx(-a * 1.6 * np.sin(TAU * u - .5))})); h.klip_diam(4., napas=.0022, toleh=.45, angguk=.06, extra=lm(.04)); h.klip_jalan(2., .300, .110, naik=.010, goyang=.04, guling=.03, belakang=(.24, .70, 1.0), cengkeram=.7, maju_kepala=.070)
+def kepak(t):
+    e = jendela(t, .02, 1.18, .22); p = t * 4.1667; c = np.cos(TAU * p); R = h.sayap_pose(e, (e * (.42 * c + .22), e * .20 * np.cos(TAU * (p - .08)), e * .26 * np.cos(TAU * (p - .15))), siku=.35 * e * ss((np.sin(TAU * p + np.pi) + .1) / 1.05)); R.update(h.ekor_pose(.05 + .6 * e, .10 * e)); R['badan'] = rotx(-.10 * e); R['leher1'] = rotx(-.10 * e); R['leher2'] = rotx(-.10 * e); R['leher4'] = rotx(.10 * e); R['kepala'] = rotx(.14 * e); return h.berdiri(R, {'badan': np.array([0, .012 * e + .005 * e * c, 0])})
+h.tambah_klip('Mengepak', 1.2, kepak)
+# berdiri satu kaki: kaki kiri terlipat ke badan, kepala menyelip ke punggung
+def satu(t):
+    e = jendela(t, .25, 6.75, 1.1); s = np.sin(TAU * t / 3.5); R = {'badan': euler((0, 0, -.030 * e)), 'leher1': euler((-.10 * e, .10 * e, 0)), 'leher2': euler((-.28 * e, .28 * e, 0)), 'leher3': euler((-.30 * e, .32 * e, 0)), 'leher4': euler((-.10 * e, .30 * e, 0)), 'leher5': euler((.35 * e + .02 * s * e, .25 * e, 0)), 'leher6': euler((.40 * e, .20 * e, 0)), 'kepala': euler((.10 * e, .10 * e, 0))}; R.update(h.sayap_pose(.01)); R.update(h.ekor_pose(.04)); T = {'badan': np.array([.030 * e, .003 * s * e, .004 * e])}; R = gab(R, h.kedipan(t, 7., [1.6, 3.4, 5.6]), h.kedip(.55 * jendela(t, 1.8, 5.2, .6)))
+    W = h.berdiri(R, T, {'bn': (.0, 0, 0, 0)}, lepas=('bk',)); Rl = {n: (W[h.r.induk[n]][:3, :3].T @ W[n][:3, :3] if h.r.induk[n] else W[n][:3, :3]) for n in h.r.nama}; R2 = dict(Rl); Wb = h.berdiri(R, T); lk = {'paha_kiri': rotx(-.30), 'betis_kiri': rotx(1.35), 'tarsus_kiri': rotx(-2.15), 'kaki_kiri': rotx(1.0)}
+    for n, v in lk.items(): p = h.r.induk[n]; R2[n] = slerp(Wb[p][:3, :3].T @ Wb[n][:3, :3], v, e)
+    R2.update(h.jari_pose(.75 * e, 'kiri')); return h.fk(R2, T)
+h.tambah_klip('Berdiri Satu Kaki', 7., satu); h.simpan('flamingo')
