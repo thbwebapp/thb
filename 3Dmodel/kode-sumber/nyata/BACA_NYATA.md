@@ -33,6 +33,7 @@ Saat menjalankan dua model sekaligus, pakai `NUMBA_NUM_THREADS=1` supaya cepat (
 | `model/<id>.py` | satu berkas untuk satu model |
 | `foto.py`, `view.html` | foto cek dengan pencahayaan yang sama dengan galeri |
 | `cek.py` | validator Khronos, lompatan gerak, dan kelim klip berulang |
+| `cek_tangan.py` | pemeriksa pergelangan tangan pada setiap klip (untuk model v3 dan v2) |
 
 ## Contoh paling pendek
 
@@ -48,9 +49,19 @@ g = Tangan(o); G = pakai(g, 'kanan', 'penunjuk', tongkat_tunjuk()); g.diam(4., j
 - Nama klip dan alamat berkas model lama tidak boleh berubah; game memakainya.
 - Menghadap +Z, berdiri di y = 0, 1 satuan = 1 meter, kanan = -X.
 - Benda di tangan dipasang lewat `pakai()` supaya jari benar-benar menyentuhnya. Alat yang dipegang dua tangan: daftarkan genggaman kedua dengan `g.alat('kiri', ..., [], bentuk)`.
+- **Pergelangan tangan tidak boleh bengkok** (permintaan pengguna 25 Desember 2026). `python3 cek_tangan.py keluar/<id>.glb` harus menulis "pergelangan ok" sebelum model dikirim. Aturannya di bagian "Pergelangan tangan".
 - `cek.py` harus: galat 0, gerak ok. Lalu lihat fotonya dari depan, dekat, dan pada tiap klip.
 - Tubuh selalu berpakaian. Kulit di bawah pakaian dibuang dari jala.
 - Tanpa merek, lambang resmi, atau tokoh terkenal.
+
+## Pergelangan tangan
+
+`gerak.py` (`Gerak._luwes`) menjaga pergelangan secara otomatis pada setiap `tangan_kanan`/`tangan_kiri`: letak alat tetap di `di`, sedangkan siku berputar dan arah tangan mengalah secukupnya supaya tangan tetap segaris dengan lengan bawah. Batas nyaman: 22° ke telapak, 28° ke punggung tangan, 9° ke sisi ibu jari, 17° ke sisi kelingking, telapak ke bawah 74° dan ke atas 82°.
+
+- Pilih `telapak`, `jari`, dan `y` alat yang masuk akal untuk letak tangannya: **lengan bawah menunjuk ke alat**, `jari` kira-kira searah siku ke tangan. Kalau alat berakhir miring dari yang diminta, pindahkan `di` atau `siku`, jangan paksa pergelangannya.
+- `kaku=2` atau lebih pada `ik_alat(...)` mempertahankan arah alat (nampan, palet, papan jepit tetap datar); siku yang menyesuaikan.
+- `longgar=dict(punggung=95)` hanya untuk tangan yang menumpu badan (merangkak, mendorong), tidak pernah untuk memegang alat.
+- `g.riwayat` mencatat koreksi tiap pose. Koreksi arah tangan di atas 40° berarti pose yang diminta tidak wajar; tulis ulang posenya.
 
 ## Sumber data
 

@@ -1,4 +1,4 @@
-"""Penjual Jamu v2.0 (halus): penjual jamu gendong perempuan berkulit sawo matang, rambut disanggul berhias melati, kebaya merah muda berenda dengan
+"""Penjual Jamu v2.1 (halus): penjual jamu gendong perempuan berkulit sawo matang, rambut disanggul berhias melati, kebaya merah muda berenda dengan
 bintik bunga kecil, kain panjang hijau bermotif wajik ciptaan sendiri, selendang kuning bergaris yang menggendong bakul anyaman berisi lima botol jamu.
 Tangan kanan menggenggam botol jamu kunyit, tangan kiri menggenggam gelas (jari-jari melingkar, bukan telapak datar). Jamu yang dituang dan isi gelas
 punya tulang sendiri, posisi tangan dihitung dengan IK sehingga mulut botol selalu tepat di atas gelas.
@@ -6,14 +6,14 @@ Tulang: 18 tulang standar + aliran (jamu yang mengalir) + isi (tinggi jamu di ge
 python3 penjual_jamu.py <folder_keluaran>"""
 import sys, os
 _d = os.path.dirname(os.path.abspath(__file__))
-for _p in ('/home/claude/thb/3Dmodel/kode-sumber/halus', os.path.join(_d, '..')):
+for _p in (os.environ.get('HALUS', '/home/claude/thb/3Dmodel/kode-sumber/halus'), os.path.join(_d, '..')):
     sys.path.insert(0, _p)
 from scipy import sparse
-from scipy.optimize import least_squares
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from orang_umum import *
 from bentuk_putar import Bubut, Kawat
+from tangan_halus import *
 
 
 class ModelHemat(Model):
@@ -63,37 +63,6 @@ class ModelHemat(Model):
         return V[pakai], peta[F], N[pakai]
 
 
-# ---------------------------------------------------------------- IK lengan (posisi tangan dihitung agar pas pada sasaran)
-def siapkan_ik(m, c):
-    """Mengembalikan alat bantu: INFO tangan (pusat telapak pc, arah telapak n, arah jari d2, sisi ibu jari zf) dan fungsi ik()."""
-    k = c['k']; W0 = m.W0(); iW0 = {n: np.linalg.inv(W0[n]) for n in m.names}; INFO = {}
-    for sn, s in SISI.items():
-        sh, el, wr, d, d2 = c['arah_lengan'][sn]; n = np.array([-s * np.cos(c['sudut_a']), -np.sin(c['sudut_a']), 0.]); zf = np.cross(n, d2); zf *= np.sign(zf[2])
-        INFO[sn] = dict(pc=wr + d2 * .075 * k, n=n, zf=zf, d2=d2, wr=wr)
-    LB = np.array([-2.9, -1.4, -2.7, -2.6, -1.7, -.9, -.6, -.9]); UB = np.array([.9, 1.4, 2.7, 0., 1.7, .9, .6, .9])
-    def arm(sn, x): return {'lengan_atas_' + sn: (x[0], x[1], x[2]), 'lengan_bawah_' + sn: (x[3], x[4], 0.), 'tangan_' + sn: (x[5], x[6], x[7])}
-    def W_dari(pose): return m.fk(gabung(pose, kerangka=c['kerangka']))
-    def ik(sn, dasar, titik, target, ori, x0, w_ori=.35, reg=.03):
-        """titik: daftar titik pada pose ikat; target: posisi dunia; ori: [(vektor pose ikat, vektor dunia, bobot)]"""
-        nm = 'tangan_' + sn; x0 = np.asarray(x0, float)
-        def res(x):
-            p = dict(dasar); p.update(arm(sn, x)); M = W_dari(p)[nm] @ iW0[nm]; R, t = M[:3, :3], M[:3, 3]
-            r = [12 * (R @ np.asarray(a) + t - b) for a, b in zip(titik, target)] + [w_ori * w * (R @ a - b) for a, b, w in ori] + [reg * (x - x0)]
-            return np.concatenate(r)
-        s = least_squares(res, np.clip(x0, LB + 1e-3, UB - 1e-3), bounds=(LB, UB)); r = res(s.x)
-        print('IK %s: galat posisi %.4f m, sudut %s' % (sn, max(np.linalg.norm(r[3 * i:3 * i + 3]) / 12 for i in range(len(titik))), np.round(s.x, 2)))
-        return arm(sn, s.x)
-    return INFO, ik, W_dari
-
-def campur(p0, p1, e):
-    """Campuran pose (kamus sudut) tulang demi tulang; e = angka atau fungsi(nama_tulang)."""
-    out = {}
-    for b in set(p0) | set(p1):
-        a, z = np.zeros(6), np.zeros(6); va, vz = p0.get(b, (0,)), p1.get(b, p0.get(b, (0,))); a[:len(va)] = va; z[:len(vz)] = vz
-        w = e(b) if callable(e) else e; out[b] = tuple(a + (z - a) * w)
-    return out
-
-
 B = bahan({'kulit': '#b97a50', 'rambut': '#1d1311', 'atas': '#d2517c', 'bawah': '#2f6b52', 'sepatu': '#8a5530', 'renda': '#fbeef0', 'emas': '#e2b23e', 'motif': '#f0dfae', 'selendang': '#f2b632', 'lurik': '#c4562a',
            'bambu': '#dcb673', 'bambu_tua': '#b5813f', 'kain_dalam': '#a8412f', 'kunyit': '#f0951c', 'beras': '#efe0bf', 'pahit': '#5b3a1e', 'secang': '#c5354a', 'sirih': '#5f8a3a', 'tutup': '#c99a5e', 'daun': '#4f9a45', 'mulut': '#b33c44', 'pipi': '#d8836a'},
           {'sepatu': .5, 'rambut': .6, 'atas': .6, 'emas': .35, 'bawah': .7, 'kunyit': .25, 'beras': .25, 'pahit': .25, 'secang': .25, 'sirih': .25})
@@ -108,25 +77,8 @@ m.tambah(kerucut_elips(1.0 * k, yb, (.148 * k, .108 * k), (.196 * k, .158 * k), 
 m.rok['prim'] = len(m.tambah_list) - 1; rokb = m.tambah_list[-1]['b']
 m.tambah(elips(P(0, .985, 0), np.array([.158, .120, .116]) * k), 'pinggul', 'atas', k=.045, lentur=.08)
 
-# ---- jari menggenggam: telapak pendek + empat jari melingkari benda bulat + ibu jari dari sisi lain
-def genggam(sn, Rc):
-    """Ganti tangan datar dengan tangan menggenggam silinder berjari-jari Rc (sumbu = arah ibu jari). Mengembalikan titik tengah genggaman (pose ikat)."""
-    s = SISI[sn]; sh, el, wr, d, d2 = c['arah_lengan'][sn]; n = np.array([-s * np.cos(c['sudut_a']), -np.sin(c['sudut_a']), 0.]); zf = np.cross(n, d2); zf *= np.sign(zf[2])
-    nm = 'tangan_' + sn; urut = [i for i, t in enumerate(m.tambah_list) if t['tulang'] == nm]
-    for i in urut[1:]: m.tambah_list[i]['buang'] = True
-    m.tambah_list[:] = [t for t in m.tambah_list if not t.get('buang')]
-    m.rok['prim'] = next(i for i, t in enumerate(m.tambah_list) if t['b'] is rokb)
-    pc = wr + d2 * .062 * k; R = np.stack([n, d2, zf], 1); C_ = pc + n * (.0165 * k + Rc) + d2 * .012 * k
-    m.tambah(elips(pc, np.array([.0205, .044, .040]) * k, R), nm, 'kulit', k=.018, lentur=.03)
-    def lingkar(b, z, r): return C_ + (Rc + r * .80) * (-n * np.cos(b) + d2 * np.sin(b)) + zf * z
-    for j, z in enumerate((-.0285, -.0095, .0095, .0285)):
-        r = (.0088 if j == 0 else .0098) * k; bs = np.radians(np.linspace(22, (150, 165, 168, 160)[j], 6)); q = [lingkar(b, z * k + .004 * k * np.sin(b), r) for b in bs]
-        m.tambah(tabung_jalur(q, r), nm, 'kulit', k=.0045, lentur=.02)
-    r = .0112 * k; q = [pc - d2 * .020 * k + zf * .026 * k] + [lingkar(np.radians(b), .0300 * k + e * k, r) for b, e in ((-38, .004), (-75, .008), (-112, .010))]
-    m.tambah(tabung_jalur(q, r), nm, 'kulit', k=.010, lentur=.02)
-    return dict(C=C_, n=n, d2=d2, zf=zf)
 RB, RG = .0300 * k, .0285 * k                                     # jari-jari botol dan gelas di tempat genggam
-GN = {'kanan': genggam('kanan', RB), 'kiri': genggam('kiri', RG)}
+GN = {'kanan': genggam(m, c, 'kanan', RB), 'kiri': genggam(m, c, 'kiri', RG)}
 
 m.perhalus = 1; m.batas = 2.6; m.rata = [(lambda C: (C[:, 1] > .88 * k) & (C[:, 1] < 1.10 * k), .028), (lambda C: (C[:, 1] > yb - .02 * k) & (C[:, 1] < yb + .045 * k), .024), (lambda C: C[:, 1] < .10 * k, .026), (lambda C: C[:, 1] < .93 * k, .026), (lambda C: (np.abs(C[:, 0]) > .15 * k) & (C[:, 1] > .95 * k), .025)]
 m.area = [(H(0, -.01, .09), .10 * k, .7), (P(0, 1.36, .10), .12 * k, 1.1), (P(0, 1.10, .06), .21 * k, 1.2)] + [(c['arah_lengan'][sn][2], .04 * k, 1.1) for sn in SISI]; m.bulat = [(HC, .17 * k, 3.2)] + [(GN[sn]['C'], .070 * k, 1.75) for sn in SISI]
@@ -253,7 +205,7 @@ m.pasang(Bubut(B, [(0, 0, 'kunyit'), (.0052 * k, -.002, 'kunyit'), (.0058 * k, -
 ISI0 = .62; m.skala_awal = {'aliran': .001, 'isi': (1, ISI0, 1)}
 
 # ---------------------------------------------------------------- pose (IK)
-_, ik, W_dari = siapkan_ik(m, c); X = lambda *a: np.array(a, float)
+ik, W_dari = siapkan_ik(m, c); X = lambda *a: np.array(a, float)
 def arah(v): v = np.array(v, float); return v / np.linalg.norm(v)
 def tenang():
     p = {b: (0., 0., 0.) for b in m.names if b not in ('akar', 'isi', 'aliran')}
@@ -261,24 +213,24 @@ def tenang():
         for a, v in (('lengan_atas_', (0, 0, -s * .40)), ('lengan_bawah_', (-.16, 0, 0)), ('tangan_', (0, 0, -s * .04))): p[a + sn] = v
     return p
 T0 = tenang(); T0['badan'] = (.04, 0, 0); UP = X(0, 1, 0)
-def vec(p, sn): return [*p['lengan_atas_' + sn], *p['lengan_bawah_' + sn][:2], *p['tangan_' + sn]]
+vec = vektor
 PH = dict(T0)
-PH.update(ik('kiri', PH, [J['C']], [P(.165, 1.060, .285)], [(J['zf'], UP, 1.5), (J['d2'], arah((-.45, 0, .9)), .4)], [-.45, .1, -.45, -1.3, 0, 0, 0, 0]))
-PH.update(ik('kanan', PH, [I['C']], [P(-.215, 1.010, .270)], [(I['zf'], arah((.05, 1, .05)), 1.5), (I['d2'], arah((.25, 0, .95)), .4)], [-.4, 0, .45, -1.4, 0, 0, 0, 0]))
+PH.update(ik('kiri', PH, [J['C']], [P(.150, 1.115, .300)], [(J['zf'], UP, 1.5), (J['d2'], arah((-.45, 0, .9)), .2)], [-.45, .1, -.45, -1.3, 0, 0, 0, 0]))
+PH.update(ik('kanan', PH, [I['C']], [P(-.205, 1.095, .290)], [(I['zf'], arah((.05, 1, .05)), 1.5), (I['d2'], arah((.15, 0, .95)), .2)], [-.4, 0, .45, -1.4, 0, 0, 0, 0]))
 PT = dict(T0); PT.update({'badan': (.07, .02, 0), 'kepala': (.30, .02, 0)})
-GT = P(.028, 1.060, .330)                                        # titik genggam gelas saat menuang
-PT.update(ik('kiri', PT, [J['C']], [GT], [(J['zf'], UP, 1.6), (J['d2'], arah((-.80, 0, .6)), .4)], [-.7, .2, -.45, -1.4, 0, 0, 0, 0]))
+GT = P(.050, 1.075, .325)                                        # titik genggam gelas saat menuang
+PT.update(ik('kiri', PT, [J['C']], [GT], [(J['zf'], UP, 1.6), (J['d2'], arah((-.70, 0, .7)), .2)], [-.7, .2, -.45, -1.4, 0, 0, 0, 0]))
 BIBIR = GT + UP * (TG - .036) * k                                # tengah bibir gelas
 NT = 8; UT = np.linspace(0, 1, NT); JL = []; x0 = [-.8, .1, .4, -1.4, 0, 0, 0, 0]
 for u in UT:                                                     # u: 0 = botol miring sedikit, 1 = menuang
-    th = np.radians(28 + 80 * u); ax = np.array([np.sin(th), np.cos(th), 0.]); mulut = BIBIR + X(-.022, .078 + .030 * (1 - u), 0) * k
-    p = ik('kanan', PT, [UB, I['C']], [mulut, mulut - ax * (.235 - HG) * k], [(I['zf'], ax, 1.2), (I['d2'], arah((.10, -.05 - .2 * u, 1)), .35)], x0); x0 = vec(p, 'kanan'); JL.append(x0)
+    th = np.radians(28 + 72 * u); ax = np.array([np.sin(th), np.cos(th), 0.]); mulut = BIBIR + X(-.024, .074 + .030 * (1 - u), 0) * k
+    p = ik('kanan', PT, [UB], [mulut], [(I['zf'], ax, 1.6), (I['d2'], arah((.35, -.05 - .2 * u, 1)), .12)], x0); x0 = vec(p, 'kanan'); JL.append(x0)
 JL = np.array(JL)
 def miring(u):
     v = [kunci(u, list(zip(UT, JL[:, i]))) for i in range(8)]; return {'lengan_atas_kanan': tuple(v[:3]), 'lengan_bawah_kanan': (v[3], v[4], 0.), 'tangan_kanan': tuple(v[5:])}
 PW = dict(PH); PW.update({'badan': (.13, .06, 0), 'kepala': (.02, .02, .05)})
-PW.update(ik('kiri', PW, [J['C']], [P(.115, 1.215, .505)], [(J['zf'], UP, 1.6), (J['d2'], arah((-.25, .05, .95)), .4)], [-1.2, .1, -.3, -.7, 0, 0, 0, 0]))
-PW.update(ik('kanan', PW, [I['C']], [P(-.215, 1.030, .285)], [(I['zf'], arah((.05, 1, .0)), 1.5), (I['d2'], arah((.25, 0, .95)), .4)], vec(PH, 'kanan')))
+PW.update(ik('kiri', PW, [J['C']], [P(.125, 1.225, .490)], [(J['zf'], UP, 1.6), (J['d2'], arah((-.2, .05, .95)), .2)], [-1.2, .1, -.3, -.7, 0, 0, 0, 0]))
+PW.update(ik('kanan', PW, [I['C']], [P(-.205, 1.095, .300)], [(I['zf'], arah((.05, 1, .0)), 1.5), (I['d2'], arah((.15, 0, .95)), .2)], vec(PH, 'kanan')))
 iU = np.linalg.inv(m.W0()['tangan_kanan'])
 
 def selesai(pose, alir=0., isi=ISI0):
@@ -318,4 +270,4 @@ def menawarkan(D=5.0):
 
 if __name__ == '__main__':
     print(tulis_glb(os.path.join(sys.argv[1], 'penjual_jamu.glb'), m, [('Diam', 4.0, diam_p, True), ('Jalan', 1.2, jalan_p, True), menuang(), menawarkan()],
-                    ground=(['kaki_kanan', 'kaki_kiri'], c['y_kaki']), res=.0052, segitiga=6500, info={'nama': 'Penjual Jamu', 'versi': '2.0', 'kategori': 'profesi'}))
+                    ground=(['kaki_kanan', 'kaki_kiri'], c['y_kaki']), res=.0052, segitiga=6500, info={'nama': 'Penjual Jamu', 'versi': '2.1', 'kategori': 'profesi'}))

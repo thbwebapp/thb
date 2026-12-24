@@ -19,7 +19,7 @@ f1 = g.jalur([(0, A), (1.2, D1), (2.0, A), (3.1, D2), (4., A)], 4.); g.klip('Dud
 def rangkak(t, dy=0.):
     u = t / 1.4; w = 2 * np.pi * u; e = dict(geser=(0, .255 / .76 * 1.7 * .76 - h + .012 * np.cos(2 * w) + dy, 0), pinggul=(1.36, .10 * np.cos(w), .06 * np.sin(w)), badan=(-.02, -.06 * np.cos(w), 0), dada=(-.10, -.08 * np.cos(w), 0), leher=(-.45, 0, 0), kepala=(-.62, .06 * np.sin(w), 0), jari_kanan=s_('kanan', .02, .06), jari_kiri=s_('kiri', .02, .06))
     for q, ph, sg in (('kanan', 0., -1), ('kiri', .5, 1)):
-        c = np.cos(w + 2 * np.pi * ph); n = max(0., -np.sin(w + 2 * np.pi * ph)); e['tungkai_' + q] = dict(depan=1.34 + .34 * c, samping=.10, putar=-.05, lutut=1.62 + .30 * n - .12 * c, kaki=-1.0, jari=.2); c2 = -c; n2 = max(0., np.sin(w + 2 * np.pi * ph)); e['tangan_' + q] = dict(ruang='dunia', di=(sg * .165, .030 + .09 * n2, .60 + .17 * c2), telapak=(0, -1, .05), jari=(sg * -.05, .02, 1), siku=(sg * .5, .2, -1))
+        c = np.cos(w + 2 * np.pi * ph); n = max(0., -np.sin(w + 2 * np.pi * ph)); e['tungkai_' + q] = dict(depan=1.34 + .34 * c, samping=.10, putar=-.05, lutut=1.62 + .30 * n - .12 * c, kaki=-1.0, jari=.2); c2 = -c; n2 = max(0., np.sin(w + 2 * np.pi * ph)); e['tangan_' + q] = dict(ruang='dunia', di=(sg * .165, .030 + .09 * n2, .60 + .17 * c2), telapak=(0, -1, .05), jari=(sg * -.05, .02, 1), siku=(sg * .5, .2, -1), longgar=dict(punggung=95, ibu=25, kelingking=30, bawah=110))
     return g.pose(**e)
 def merangkak(t):
     P = rangkak(t); W = g.r.fk(P['R'], P['T']); y = min((np.einsum('ij,nj->ni', W[n][:3, :3], TT[n] - g.r.pos[n]) + W[n][:3, 3])[:, 1].min() for n in TT if n.startswith(('betis', 'kaki'))); return rangkak(t, (.010 - y) / g.k)
