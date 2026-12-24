@@ -52,9 +52,25 @@ class Atlas:
             m, f, u = uv_buka(jala.V, jala.F, jala.N, **(buka or {})); jala = Jala(jala.V[m], f, jala.N[m], jala.bahan, None, None if jala.J is None else jala.J[m], None if jala.W is None else jala.W[m]); info = {k: (v[m] if isinstance(v, np.ndarray) and len(v) == len(m) or (isinstance(v, np.ndarray) and len(v) >= m.max() + 1) else v) for k, v in (info or {}).items()}
         else: u = np.asarray(uv, float)
         s.B.append(dict(j=jala, uv=u * kepadatan, kp=kepadatan, cat=cat, medan=medan, tinggi=tinggi, nama=nama, info=info or {}, terbit=terbit, ekor=ekor, tutup=tutup)); return jala
+    def _pecah_panjang(s, b, A, batas=.60, bagi=.42):
+        """Potong pulau UV yang jauh lebih panjang dari sisi atlas (badan ular, buaya, ikan) agar atlas terisi penuh."""
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        j, u = b['j'], b['uv']; F = j.F; n = len(j.V)
+        if b['ekor'] is not None or not len(F): return
+        c = connected_components(coo_matrix((np.ones(len(F) * 2), (F[:, [0, 1]].ravel(), F[:, [1, 2]].ravel())), (n, n)), False)[1]; urut = np.argsort(c, kind='stable'); awal = np.searchsorted(c[urut], np.arange(c.max() + 2)); bg = np.zeros(len(F), int); cf = c[F[:, 0]]; ada = False
+        for k in range(c.max() + 1):
+            q = u[urut[awal[k]:awal[k + 1]]]
+            if len(q) < 12 or np.hypot(*np.ptp(q, 0)) < batas * A: continue
+            m = q.mean(0); ev, ec = np.linalg.eigh(np.cov((q - m).T)); d = ec[:, 1]; p = (q - m) @ d; e = np.ptp(p)
+            if e < batas * A: continue
+            nb = int(np.ceil(e / (bagi * A))); i = np.flatnonzero(cf == k); bg[i] = np.clip(((u[F[i]].mean(1) - m) @ d - p.min()) / e * nb, 0, nb - 1).astype(int); ada = True
+        if not ada: return
+        kunci = F * (bg.max() + 1) + bg[:, None]; uq, inv = np.unique(kunci.ravel(), return_inverse=True); m = uq // (bg.max() + 1); g = uq % (bg.max() + 1); b['uv'] = u[m] + np.stack([g * 12. * A, 0. * g], 1); b['j'] = Jala(j.V[m], inv.reshape(-1, 3).astype(np.int64), j.N[m], j.bahan, None, None if j.J is None else j.J[m], None if j.W is None else j.W[m]); b['info'] = {k: (v[m] if isinstance(v, np.ndarray) and len(v) == n else v) for k, v in b['info'].items()}
     def kemas(s):
         luas = 0.
         for b in s.B: q = b['uv'][b['j'].F]; luas += .5 * np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1])).sum()
+        for b in s.B: s._pecah_panjang(b, np.sqrt(luas / .66))
         sc = 100.; tpu = s.S * np.sqrt(.66 / luas) / sc; a = xatlas.Atlas()
         simpan = [((b['uv'] * sc).astype(np.float32), b['j'].F.astype(np.uint32)) for b in s.B]                # larik harus tetap hidup: xatlas mengenali jala dari alamat memorinya
         for uv_, f_ in simpan: a.add_uv_mesh(uv_, f_)
@@ -79,7 +95,7 @@ class Atlas:
             P = np.einsum('nk,nkd->nd', bw, J.V[f]); N = np.einsum('nk,nkd->nd', bw, J.N[f]); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; info = {k: np.einsum('nk,nk...->n...', bw, x[f]) if isinstance(x, np.ndarray) and len(x) == len(J.V) else x for k, x in b['info'].items()}; px = b['px']; info['px'] = px; info['uv'] = np.einsum('nk,nkd->nd', bw, J.UV[f]); info['ao'] = (bw * av[f]).sum(1) if petaAO is None else petaAO(info['uv'])
             Nh = N
             if b['medan'] is not None:
-                M = b['medan']; Nh = M.normal(P, h=max(6e-4, px * .7)); jelek = (Nh * N).sum(1) < .3; Nh[jelek] = N[jelek]
+                M = b['medan']; Nh = M.normal(P, h=max(getattr(M, 'h_normal', 6e-4), px * .7)); jelek = (Nh * N).sum(1) < .3; Nh[jelek] = N[jelek]
             info['N0'] = N; c = b['cat'](P, Nh, px, info)
             tg = b['tinggi'] or c.get('tinggi')
             if normal:
