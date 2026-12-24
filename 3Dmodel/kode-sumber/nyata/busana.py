@@ -1,4 +1,4 @@
-"""busana.py v3.0 - kelengkapan pakaian: kerah, kancing, saku, sabuk, dasi, jas, rompi, rok, celemek, kerudung, kacamata, sarung tangan,
+"""busana.py v3.2.1 - kelengkapan pakaian: kerah, kancing, saku, sabuk, dasi, jas, rompi, rok, celemek, kerudung, kacamata, sarung tangan,
 tempelan kain mengikuti badan, dan pita (tali) yang menempel pada permukaan pakaian."""
 from pakaian import *
 from benda import *
@@ -90,12 +90,41 @@ def benda_tempel(o, js, bahan, c, R=None, tulang=None, bobot=None):
         if tulang: q.kaku(o.r.idx[tulang])
         else: J, W = empat((bobot or o.B.bobot)(np.asarray(c, float)[None])); q.J, q.W = np.tile(J, (len(v), 1)), np.tile(W, (len(v), 1))
         o.jala.append(q)
+def isi_kerah(o, f=None, nama='kerah', longgar=.0015):
+    """Medan luar + kerah tegak yang dianggap padat dan mulus (celah antara kerah dan baju terisi), untuk syal yang melingkari leher."""
+    f = f or luar(o); k = o.B.k; zn = o.J['joint-neck'][2]; V = np.vstack([b['j'].V for g in o.garmen if g['nama'].startswith(nama) for b in g['jala']]); a = np.arctan2(V[:, 0], V[:, 2] - zn); r = np.hypot(V[:, 0], V[:, 2] - zn); n = 60; i = np.clip(((a + np.pi) / (2 * np.pi) * n).astype(int), 0, n - 1); R, Y = np.full(n, np.nan), np.full(n, np.nan)
+    for q in range(n):
+        m = i == q
+        if m.any(): R[q], Y[q] = r[m].max(), V[m, 1].max()
+    x = np.arange(n); ok = np.isfinite(R); R, Y = [_g1(np.interp(x, x[ok], A[ok], period=n), 1.6, mode='wrap') for A in (R, Y)]; c = (x + .5) / n * 2 * np.pi - np.pi
+    def fk(P): a = np.arctan2(P[:, 0], P[:, 2] - zn); return np.minimum(f(P), np.maximum(np.hypot(P[:, 0], P[:, 2] - zn) - np.interp(a, c, R, period=2 * np.pi) - longgar * k, P[:, 1] - np.interp(a, c, Y, period=2 * np.pi)))
+    return fk
+def lilit(o, titik, lebar, cat, nama='lilit', f=None, n=13, tebal=.003, angkat=.003, tutup=True, kepadatan=1.1, pusat_z=-.01, bobot=None, langkah=.012, mulus=1.2):
+    """Kain (syal, selempang) yang jatuh mengikuti lekuk badan: garis tengah dari pita(), lalu SETIAP titik melintang didorong ke luar permukaan, jadi tidak pernah tertembus.
+    lebar = angka, atau fungsi u (0..1 sepanjang jalur) -> lebar (untuk ujung syal yang melebar). tutup = melingkar penuh; jika tidak, kedua ujung ditutup rapat."""
+    B = o.B; k = B.k; f = f or luar(o, tempel=True); P, N = pita(o, titik, .02, tebal, '#ffffff', f=f, sinari=True, pusat_z=pusat_z, naik=.002, tutup=tutup, langkah=langkah).jalur; o.garmen.pop(); m = len(P); T = satuan_baris(np.roll(P, -1, 0) - np.roll(P, 1, 0) if tutup else np.gradient(P, axis=0)); Bn = satuan_baris(np.cross(N, T)); u = np.linspace(0, 1, m); L = np.array([lebar(x) for x in u]) if callable(lebar) else np.full(m, float(lebar)); v = np.linspace(-.5, .5, n); G = P[:, None] + Bn[:, None] * (v[None] * L[:, None] * k)[:, :, None]; h_ = angkat * k; md = 'wrap' if tutup else 'nearest'
+    def dorong(G, tarik, h_=h_): q = G.reshape(-1, 3); d = f(q); g = lereng(f, q, .004); return (q + g * (np.maximum(h_ - d, 0) + tarik * np.clip(h_ - d, -.010 * k, 0))[:, None]).reshape(G.shape)
+    for r in range(16):
+        U = [G[0].copy(), G[-1].copy()]; G = dorong(G, .35 if r < 6 else .1)
+        for c in range(3): G[:, :, c] = _g1(_g1(G[:, :, c], mulus if r < 7 else mulus * .6 if r < 12 else .6, axis=0, mode=md), .7 if r < 12 else .45, axis=1, mode='nearest')
+        if not tutup: G[0], G[-1] = U
+    for r in range(3): G = dorong(G, 0., h_ * .45)
+    du = np.roll(G, -1, 0) - np.roll(G, 1, 0) if tutup else np.gradient(G, axis=0); nn = satuan_baris(np.cross(du, np.gradient(G, axis=1)).reshape(-1, 3)).reshape(G.shape); nn = nn * np.sign((nn * N[:, None]).sum(-1).mean()); e = tebal * k * np.sqrt(np.clip(1 - (2 * np.abs(v)) ** 6, .12, 1))[None, :, None]
+    if not tutup: e = e * np.sqrt(np.clip(1 - (2 * np.abs(u - .5)) ** 24, .12, 1))[:, None, None]
+    R = np.concatenate([G + nn * e, (G - nn * .0004)[:, ::-1]], 1); w = 2 * n; V = R.reshape(-1, 3); a, b = np.meshgrid(np.arange(m if tutup else m - 1), np.arange(w), indexing='ij'); a, b = a.ravel(), b.ravel(); a2, b2 = (a + 1) % m, (b + 1) % w; F = np.vstack([np.stack([a * w + b, a * w + b2, a2 * w + b2], 1), np.stack([a * w + b, a2 * w + b2, a2 * w + b], 1)]); M_ = np.concatenate([nn, -nn[:, ::-1]], 1).reshape(-1, 3)
+    if not tutup: # tutup ujung: jembatani sisi luar dan sisi dalam
+        i = np.arange(n - 1); q = w - 1 - i
+        for r, s_ in ((0, 1), (m - 1, -1)): t = np.vstack([np.stack([r * w + i, r * w + q, r * w + i + 1], 1), np.stack([r * w + i + 1, r * w + q, r * w + q - 1], 1)]); F = np.vstack([F, t if s_ > 0 else t[:, ::-1]])
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); nb = 2 * len(a); F[:nb] = F[:nb] if (fn[:nb] * M_[F[:nb, 0]]).sum() > 0 else F[:nb, ::-1]
+    if not tutup:
+        for r, s_, x in ((0, -1, slice(nb, nb + 2 * (n - 1))), (m - 1, 1, slice(nb + 2 * (n - 1), None))): F[x] = F[x] if (fn[x] @ T[r]).sum() * s_ > 0 else F[x][:, ::-1]
+    j = Jala(V, F, M_, None); j.J, j.W = empat((bobot or B.bobot)(V)); j.jalur = (P, N); _daftar(o, nama, j, cat, kepadatan=kepadatan); return j
 def di_depan(o, xy, f=None, arah=(0, 0, 1)):
     """Titik permukaan dan normal untuk (x, y) dilihat dari depan."""
     f = f or luar(o); P = np.atleast_2d(np.asarray(xy, float)); w = satuan(arah); O = np.column_stack([P, np.zeros(len(P))]) + w * .45; S, _ = sinar(f, O, -w[None]); return S, lereng(f, S, .004)
-def kancing(o, xy, r=.0058, warna='#f2efe6', logam_=0., kasar=.35, tinggi=.0026, f=None, bahan=None, bobot=None):
+def kancing(o, xy, r=.0058, warna='#f2efe6', logam_=0., kasar=.35, tinggi=.0026, f=None, bahan=None, bobot=None, angkat=.0004):
     k = o.B.k; S, N = di_depan(o, xy, f); b = bahan or Bahan('kancing' + ('' if isinstance(warna, str) else ''), warna, kasar, logam_); r, h = r * k, tinggi * k; pr = [(0, 0), (r, 0), (r, h * .55), (r * .88, h), (r * .70, h * .82), (0, h * .74)]
-    for s_, n in zip(S, N): benda_tempel(o, bubut(pr, 14, sumbu=(0, 0, 1), tajam=60), b, s_ + n * .0004 * k, bingkai((0, 1, 0), n), bobot=bobot)
+    for s_, n in zip(S, N): benda_tempel(o, bubut(pr, 14, sumbu=(0, 0, 1), tajam=60), b, s_ + n * angkat * k, bingkai((0, 1, 0), n), bobot=bobot)
     return b
 
 # ---------------------------------------------------------------- kerah
