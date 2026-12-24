@@ -1,4 +1,4 @@
-"""gerak.py v3.0 - pose dan animasi alami: IK lengan dan kaki, tulang belakang, jari, kedipan, langkah manusia, dan klip.
+"""gerak.py v3.1 - pose dan animasi alami: IK lengan dan kaki, tulang belakang, jari, kedipan, langkah manusia, dan klip.
 
 Pose = {tulang: rotasi lokal 3x3} + geser pinggul. Dibuat dengan P = o.pose(...):
     pinggul=(rx, ry, rz), geser=(x, y, z), badan=.., dada=.., leher=.., kepala=(rx, ry, rz) (rad; rx + = menunduk, ry + = menoleh ke kiri, rz + = miring)
@@ -17,11 +17,12 @@ def pelintir(R, ax):
 class Gerak:
     """Mesin pose untuk satu Orang."""
     def __init__(s, o):
-        s.o = o; r = s.r = o.r; p = r.pos; s.k = o.mm * 1000; s.K0 = {}; s.gantung = {}; s.lama = {}
+        s.o = o; r = s.r = o.r; p = r.pos; s.k = o.mm * 1000; s.K0 = {}; s.gantung = {}; s.lama = {}; s.riwayat = []; s._sisi_ibu = {}
         for q, sg in SISI.items():
             S, E_, W = p['lengan_atas_' + q], p['lengan_bawah_' + q], p['tangan_' + q]; u, f = satuan(E_ - S), satuan(W - E_); h = satuan(np.cross(u, f)); n = o.normal_telapak(q); d = satuan(p['jari_tengah1_' + q] - W); n = satuan(n - (n @ d) * d)
             H, Kn, A = p['paha_' + q], p['betis_' + q], p['kaki_' + q]; t, b = satuan(Kn - H), satuan(A - Kn); dp = satuan((p['ujung_kaki_' + q] - A) * (1, 0, 1)); hk = satuan(np.cross((0, 1, 0), dp))
             s.K0[q] = dict(S=S, E=E_, W=W, u=u, f=f, h=h, Fu=np.stack([h, u, np.cross(h, u)], 1), Ff=np.stack([h, f, np.cross(h, f)], 1), n=n, d=d, Fh=np.stack([n, d, np.cross(n, d)], 1), l1=np.linalg.norm(E_ - S), l2=np.linalg.norm(W - E_), H=H, Kn=Kn, A=A, Ft=np.stack([satuan(hk - (hk @ t) * t), t, np.cross(satuan(hk - (hk @ t) * t), t)], 1), Fb=np.stack([satuan(hk - (hk @ b) * b), b, np.cross(satuan(hk - (hk @ b) * b), b)], 1), dp=dp, m1=np.linalg.norm(Kn - H), m2=np.linalg.norm(A - Kn), sg=sg)
+        for q in SISI: s._sisi_ibu[q] = float(np.sign(np.cross(s.K0[q]['n'], s.K0[q]['d']) @ (p['telunjuk1_' + q] - p['kelingking1_' + q])))
         s.pusat_telapak = {q: (p['tangan_' + q] * .35 + p['jari_tengah1_' + q] * .65) for q in SISI}; s._jari()
         # titik tumpuan telapak: tumit, bola kaki (tulang kaki), ujung jari (tulang ujung_kaki)
         s.tumpu = []
@@ -78,20 +79,48 @@ class Gerak:
         for n, v in (kw.get('lain') or {}).items(): R[n] = v if np.ndim(v) == 2 else euler(v)
         return dict(R=R, T=T, _kw=kw)
     kedip_sudut = .62
+    # Batas nyaman pergelangan (derajat): lipat ke telapak, tengadah ke punggung tangan, ke sisi ibu jari, ke sisi kelingking, telapak ke bawah, telapak ke atas
+    NYAMAN = np.array([22., 28., 9., 17., 74., 82.]); BATAS_PERGELANGAN = np.array([45., 52., 22., 32., 100., 100.])
+    def sudut_pergelangan(s, q, h1, f, Rh):
+        """(lipat, samping, pronasi) dalam derajat. lipat + = ke arah telapak; samping + = ke sisi ibu jari; pronasi + = telapak ke bawah, 0 = ibu jari di atas."""
+        K = s.K0[q]; n, d = Rh[:, 0], Rh[:, 1]; r = np.cross(n, d); r = r * s._sisi_ibu[q]; lp = np.degrees(np.arcsin(np.clip(-(f @ n), -1, 1))); sm = np.degrees(np.arctan2(-(f @ r), f @ d)); m = K['sg'] * h1; nn = n - (n @ f) * f; return np.array([lp, sm, np.degrees(np.arctan2(np.cross(m, nn) @ f, m @ nn)) * K['sg']])
+    def _luwes(s, q, S1, tgt, off, Rh0, hint, Rd, poros=None, kaku=1., longgar=None):
+        """IK lengan yang menjaga pergelangan tetap wajar: siku berputar dan arah tangan mengalah secukupnya, titik pegangan tetap di sasaran.
+        poros = sumbu alat yang boleh diputar bebas; kaku > 1 = arah tangan lebih dipertahankan. longgar = dict(telapak, punggung, ibu, kelingking, bawah, atas) derajat, khusus tangan yang
+        menumpu badan (merangkak, mendorong); JANGAN dipakai untuk tangan yang memegang alat. Keluaran: (Rh, sumbu siku, arah lengan atas, arah lengan bawah)."""
+        K = s.K0[q]; sg = K['sg']; l1, l2 = K['l1'], K['l2']; mx = (l1 + l2) * .996; ny = s.NYAMAN.copy(); hint = satuan(hint)
+        for n_, v in (longgar or {}).items(): ny[('telapak', 'punggung', 'ibu', 'kelingking', 'bawah', 'atas').index(n_)] = v
+        e0 = tgt - (Rh0 @ K['Fh'].T) @ off - S1; L0 = np.linalg.norm(e0)
+        if L0 > mx * .985: tgt = tgt - e0 * (1 - mx * .985 / L0)          # sasaran di luar jangkauan: didekatkan dulu, arah tangan tidak ikut dikorbankan
+
+        def lengan(x):
+            w = x[1:]; a = np.linalg.norm(w); Rh = (putar(w / a, a) if a > 1e-9 else np.eye(3)) @ Rh0; e = tgt - (Rh @ K['Fh'].T) @ off - S1; L = np.linalg.norm(e); lebih = max(0., L - mx)
+            L1 = min(L, mx); e = e / L; hh = satuan(hint - (hint @ e) * e); hh = putar(e, x[0]) @ hh; ca = np.clip((l1 ** 2 + L1 ** 2 - l2 ** 2) / (2 * l1 * L1), -1, 1); u = e * ca + hh * np.sqrt(1 - ca * ca); f = satuan(e * L1 - u * l1); h1 = np.cross(u, f); h1 = satuan(h1) if np.linalg.norm(h1) > .02 else satuan(np.cross(u, -hh)); return Rh, h1, u, f, lebih
+        def sisa(x):
+            Rh, h1, u, f, lebih = lengan(x); lp, sm, pr = s.sudut_pergelangan(q, h1, f, Rh); c = lambda v, m, t: max(0., v - m) / t; w = np.degrees(x[1:]); wp = (w @ poros) if poros is not None else 0.; wt = w - wp * poros if poros is not None else w; E_ = Rd.T @ (u * l1); dl = max(0., -(sg * E_[0]) / (.035 * s.k)) * float(np.clip(1.2 - E_[2] / (.13 * s.k), 0, 1))
+            return np.array([c(lp, ny[0], 4.), c(-lp, ny[1], 4.), c(sm, ny[2], 3.), c(-sm, ny[3], 3.), c(pr, ny[4], 6.), c(-pr, ny[5], 6.), .30 * lp / 20., .30 * sm / 12., np.degrees(x[0]) / 38., wt[0] * kaku / 20., wt[1] * kaku / 20., wt[2] * kaku / 20., wp / 70., lebih / (.010 * s.k), dl, max(0., E_[1] / (.03 * s.k))])
+        x = np.zeros(4); r = sisa(x); lam = .02
+        for _ in range(30):
+            J = np.stack([(sisa(x + np.eye(4)[i] * 1e-4) - r) / 1e-4 for i in range(4)], 1); g = J.T @ r; H = J.T @ J; ok = False
+            for _ in range(6):
+                dx = -np.linalg.solve(H + lam * np.diag(np.diag(H) + 1e-3), g); n_ = np.linalg.norm(dx); dx = dx * min(1., .35 / max(n_, 1e-9)); r2 = sisa(x + dx)
+                if r2 @ r2 <= r @ r: x, r, lam, ok = x + dx, r2, max(lam * .4, 1e-5), True; break
+                lam *= 5.
+            if not ok or n_ < 2e-4: break
+        Rh, h1, u, f, lebih = lengan(x); s.luwes = dict(q=q, siku=float(np.degrees(x[0])), tangan=float(np.degrees(np.linalg.norm(x[1:]))), sudut=s.sudut_pergelangan(q, h1, f, Rh), lebih=float(lebih / s.k)); s.riwayat.append(s.luwes); s.sisa = lebih; return Rh, h1, u, f
     def _lengan(s, q, ik, fk, R, Rw, X):
         K = s.K0[q]; pos = s.r.pos; sg = K['sg']; Rd = Rw['dada']; B = 'bahu_' + q
         if ik is None:                                            # sudut anatomi: 0 = lengan tergantung di sisi badan, telapak menghadap paha
             a = dict(depan=.06, samping=.10, putar=0., siku=.22, pronasi=.0, tekuk=.0, serong=0.); a.update(fk or {}); u = Rd @ roty(0) @ rotx(-a['depan']) @ rotz(sg * a['samping']) @ np.array([0, -1., 0]); z0 = Rd @ rotx(-a['depan']) @ rotz(sg * a['samping']) @ roty(sg * -a['putar']) @ np.array([0, 0, 1.])
             h = satuan(np.cross(u, z0)); f = putar(h, a['siku']) @ u; el = a['depan'] + a['samping']; angkat = np.clip(el - .5, 0, 2.2) * .24; Rb = putar((0, 0, 1), sg * angkat); R[B] = Rb; Rw[B] = Rd @ Rb
-            n_ref = satuan(np.cross(h, f)) * 0 + satuan(-Rd[:, 0] * sg - ((-Rd[:, 0] * sg) @ f) * f); dw = f; n = putar(f, -sg * a['pronasi']) @ n_ref; Rh = np.stack([n, dw, np.cross(n, dw)], 1); Rh = putar(np.cross(n, dw), 0) @ Rh; Rh = putar(satuan(np.cross(dw, n)), a['tekuk']) @ putar(n, a['serong'] * sg) @ Rh; h1 = h
+            n_ref = satuan(np.cross(h, f)) * 0 + satuan(-Rd[:, 0] * sg - ((-Rd[:, 0] * sg) @ f) * f); dw = f; n = putar(f, -sg * a['pronasi']) @ n_ref; Rh = np.stack([n, dw, np.cross(n, dw)], 1); Rh = putar(satuan(np.cross(dw, n)), float(np.clip(a['tekuk'], -.70, .60))) @ putar(n, float(np.clip(a['serong'], -.42, .42)) * sg) @ Rh; h1 = h
         else:
             ruang = Rd if ik.get('ruang', 'dada') == 'dada' else np.eye(3); d = satuan(ruang @ np.asarray(ik['jari'], float)); n = np.asarray(ruang @ np.asarray(ik['telapak'], float)); n = satuan(n - (n @ d) * d); Rh = np.stack([n, d, np.cross(n, d)], 1); di = np.asarray(ik['di'], float) * s.k
             tgt = (X['dada'] + Rd @ di) if ik.get('ruang', 'dada') == 'dada' else np.asarray(ik['di'], float) * (s.k if ik.get('skala', True) else 1.)
             jk_ = ik.get('titik'); off = (np.asarray(jk_, float) if jk_ is not None else s.pusat_telapak[q]) - K['W']; W1 = tgt - (Rh @ K['Fh'].T) @ off
             S0 = X['dada'] + Rd @ (pos['lengan_atas_' + q] - pos['dada']); v = Rd.T @ (W1 - S0); L = np.linalg.norm(v); el = np.arccos(np.clip(-v[1] / max(L, 1e-6), -1, 1)); jauh = np.clip(L / (K['l1'] + K['l2']) - .80, 0, .3) * 1.1; naik = np.clip(el - 1.15, 0, 1.6) * .22 + jauh * .35 * (v[1] > 0); maju = np.clip(v[2] / max(L, 1e-6), -.5, 1) * jauh * 1.2
-            Rb = putar((0, 1, 0), -sg * maju) @ putar((0, 0, 1), sg * naik) @ euler(ik.get('bahu', (0, 0, 0))); R[B] = Rb; Rw[B] = Rd @ Rb; XB = X['dada'] + Rd @ (pos[B] - pos['dada']); S1 = XB + Rw[B] @ (pos['lengan_atas_' + q] - pos[B]); e = W1 - S1; L = np.linalg.norm(e); mx = (K['l1'] + K['l2']) * .996
-            if L > mx: e = e * mx / L; L = mx; W1 = S1 + e
-            e = e / L; hint = ruang @ np.asarray(ik.get('siku', (sg * .55, -1., -.35)), float); hint = satuan(hint - (hint @ e) * e); ca = np.clip((K['l1'] ** 2 + L ** 2 - K['l2'] ** 2) / (2 * K['l1'] * L), -1, 1); u = e * ca + hint * np.sqrt(1 - ca * ca); f = satuan(W1 - S1 - u * K['l1']); h1 = np.cross(u, f); h1 = satuan(h1) if np.linalg.norm(h1) > .02 else satuan(np.cross(u, -hint)); s.sisa = np.linalg.norm(e)
+            Rb = putar((0, 1, 0), -sg * maju) @ putar((0, 0, 1), sg * naik) @ euler(ik.get('bahu', (0, 0, 0))); R[B] = Rb; Rw[B] = Rd @ Rb; XB = X['dada'] + Rd @ (pos[B] - pos['dada']); S1 = XB + Rw[B] @ (pos['lengan_atas_' + q] - pos[B]); hint = ruang @ np.asarray(ik.get('siku', (sg * .55, -1., -.35)), float)
+            poros = satuan(ruang @ np.asarray(ik['poros'], float)) if ik.get('poros') is not None else None; Rh, h1, u, f = s._luwes(q, S1, tgt, off, Rh, hint, Rd, poros, ik.get('kaku', 1.), ik.get('longgar'))
         Fu = np.stack([h1, u, np.cross(h1, u)], 1); Ff = np.stack([h1, f, np.cross(h1, f)], 1); Ru = Fu @ K['Fu'].T; Rf = Ff @ K['Ff'].T; Rt = Rh @ K['Fh'].T
         # sebar puntiran: setengah atas lengan ikut sebagian, setengah bawah lengan bawah membawa pronasi
         Rel = Rw[B].T @ Ru; ay = dari_ke(K['u'], Rel @ K['u']); pt = ay.T @ Rel; tw = pelintir(pt, K['u']); R1 = ay @ putar(K['u'], tw * .35); R['lengan_atas_' + q] = R1; Rw['lengan_atas_' + q] = Rw[B] @ R1; R['lengan_atas2_' + q] = putar(K['u'], tw * .65); Rw['lengan_atas2_' + q] = Rw['lengan_atas_' + q] @ R['lengan_atas2_' + q]
@@ -131,15 +160,15 @@ class Gerak:
         for n, v in e.items():
             if n in s.r.idx: R[n] = R.get(n, np.eye(3)) @ (v if np.ndim(v) == 2 else euler(v))
         return dict(R=R, T=A['T'], _kw=A.get('_kw', {}))
-    def jalur(s, kunci_, loop=None):
-        """[(t, pose), ...] -> fungsi pose(t) dengan interpolasi kubik (Catmull-Rom pada kuaternion)."""
+    def jalur(s, kunci_, loop=None, jaga=True):
+        """[(t, pose), ...] -> fungsi pose(t) dengan interpolasi kubik (Catmull-Rom pada kuaternion, tanpa lonjakan melewati kunci)."""
         ts = np.array([k[0] for k in kunci_], float); Ps = [k[1] for k in kunci_]; names = sorted(set().union(*[set(p['R']) for p in Ps])); Q = np.array([[q_dari(p['R'].get(n, np.eye(3))) for n in names] for p in Ps]); Tn = sorted(set().union(*[set(p['T']) for p in Ps])); X = np.array([[p['T'].get(n, np.zeros(3)) for n in Tn] for p in Ps])
         for i in range(1, len(Q)): f = (Q[i] * Q[i - 1]).sum(1) < 0; Q[i][f] *= -1
         def grad(Y):
             M = np.zeros_like(Y)
             for i in range(len(ts)):
                 if loop and i in (0, len(ts) - 1): a, b = Y[-2], Y[1]; M[i] = ((b - Y[0]) + (Y[-1] - a)) / ((ts[1] - ts[0]) + (ts[-1] - ts[-2]))
-                elif 0 < i < len(ts) - 1: d1, d2 = (Y[i] - Y[i - 1]) / (ts[i] - ts[i - 1]), (Y[i + 1] - Y[i]) / (ts[i + 1] - ts[i]); M[i] = np.where(np.abs(d1) + np.abs(d2) < 1e-9, 0, (d1 * (ts[i + 1] - ts[i]) + d2 * (ts[i] - ts[i - 1])) / (ts[i + 1] - ts[i - 1])); M[i] = np.where((np.abs(Y[i] - Y[i - 1]) < 1e-7) | (np.abs(Y[i + 1] - Y[i]) < 1e-7), 0, M[i])
+                elif 0 < i < len(ts) - 1: d1, d2 = (Y[i] - Y[i - 1]) / (ts[i] - ts[i - 1]), (Y[i + 1] - Y[i]) / (ts[i + 1] - ts[i]); M[i] = np.where(np.abs(d1) + np.abs(d2) < 1e-9, 0, (d1 * (ts[i + 1] - ts[i]) + d2 * (ts[i] - ts[i - 1])) / (ts[i + 1] - ts[i - 1])); M[i] = M[i] if not jaga else np.where(d1 * d2 <= 0, 0, np.sign(M[i]) * np.minimum(np.abs(M[i]), 3 * np.minimum(np.abs(d1), np.abs(d2))))      # tidak melewati pose kunci: pergelangan tetap di antara dua pose yang sudah wajar
             return M
         MQ, MX = grad(Q), grad(X); kw = Ps[0].get('_kw', {})
         def fn(t):
@@ -201,8 +230,8 @@ class Gerak:
         e.update(kw); P0 = s.pose(**e); return s.klip(nama, D, lambda t: s.hidup(P0, t, D, .8), True, tapak=False)
     def lompat(s, D=1.25, nama='Lompat', tinggi=.26):
         def P(j, a, l=0.): return s.pose(geser=(0, -.30 * j, -.05 * j), pinggul=(.42 * j, 0, 0), badan=(.22 * j - .05 * l, 0, 0), dada=(.10 * j - .04 * l, 0, 0), kepala=(-.40 * j - .05 * l, 0, 0), **{'kaki_' + q: dict(di=(SISI[q] * .115, 0., 0.), jinjit=.12 * j + .75 * l) for q in SISI}, **{'lengan_' + q: dict(depan=a, samping=.18 + .15 * l, siku=.45 + .3 * j, putar=.2) for q in SISI})
-        f = s.jalur([(0, P(0, .05)), (.30, P(1., -.85)), (.47, P(.0, 1.9, 1.)), (.70, P(.12, 2.1, .7)), (.90, P(.55, .9, .1)), (D, P(0, .05))]); T = (.45, .86)
+        f = s.jalur([(0, P(0, .05)), (.30, P(1., -.85)), (.47, P(.0, 1.9, 1.)), (.70, P(.12, 2.1, .7)), (.90, P(.55, .9, .1)), (D, P(0, .05))], jaga=False); T = (.45, .86)
         return s.klip(nama, D, f, True, tinggi=lambda t: tinggi * s.k * max(0., 1 - ((t - sum(T) / 2) / ((T[1] - T[0]) / 2)) ** 2) if T[0] < t < T[1] else 0.)
 
 def tulis(o, path, nama=None, info=None):
-    r = tulis_glb(path, o.r, o.jala, o.klip, nama or o.nama, dict(nama=nama or o.nama, versi='3.0', **(info or {}))); print(os.path.basename(path), r); return r
+    r = tulis_glb(path, o.r, o.jala, o.klip, nama or o.nama, dict(nama=nama or o.nama, versi='3.1', **(info or {}))); print(os.path.basename(path), r); return r

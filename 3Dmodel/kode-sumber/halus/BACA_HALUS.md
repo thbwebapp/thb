@@ -17,6 +17,7 @@ Alat untuk membuat model 3D yang **halus di setiap bagian**. Sambungannya tidak 
 - `halus.py`: inti: bentuk (kapsul, elips, kotak, silinder, torus, kerucut_elips, tabung_jalur, daerah), `Model`, `Bagian` (aksesori kaku), kurva animasi, dan `tulis_glb`.
 - `manusia_halus.py`: tubuh manusia 18 tulang standar (sama dengan model orang lama), pakaian (lengan panjang/pendek, celana, celana pendek, rok, jas), rambut (pendek, sanggul, kuncir, panjang, botak), wajah dari cat. Klip: `diam`, `jalan`, `lari`, `lambai`, `aksi(...)`.
 - `hewan_halus.py`: kaki 3 ruas (`kaki_hewan`), pola `pola_sel` (jerapah) dan `pola_belang` (zebra/harimau), serta jalan 4 kaki (`pose_jalan4`, gaya `langkah`/`pace`).
+- `tangan_halus.py`: tangan menggenggam (`genggam`) dan IK lengan dengan batas pergelangan (`siapkan_ik`). Wajib dipakai untuk setiap orang yang memegang sesuatu. Contoh: `model/penjual_jamu.py`, `model/tukang_las.py`.
 - `orang_umum.py`: pembuat cepat orang (bahan, kaus kaki, kancing, sabuk, dasi, saku) dan peta klip `Diam/Jalan/Lari/Lompat/Lambai/Duduk`. Pilihan `tubuh()`: `tinggi_total` (sampai ujung rambut) dan `kepala` (1,3 untuk anak).
 - Contoh siap pakai: `dokter.py` (profesi), `jerapah.py` (hewan), `jam_dinding.py` (benda), dan `model/<id>.py` untuk model yang sudah diperbaiki.
 - `antrian_perbaikan.json`: antrean perbaikan model lama menjadi versi halus.
@@ -35,7 +36,7 @@ python3 cek_gerak.py ../../models/profesi/dokter.glb
 
 ## Membuat model baru
 
-- **Profesi**: salin `dokter.py`. Panggil `tubuh(m, dict(...))` untuk pakaian dan rambut, tambah detail seragam sebagai `m.cat(...)`, lalu alat kerja sebagai `Bagian` yang dipasang ke `tangan_kanan`/`tangan_kiri` (atau `badan`). Klip: `diam`, `jalan`, ditambah 1-2 `aksi(...)` kerja.
+- **Profesi**: salin `model/penjual_jamu.py` atau `model/tukang_las.py` (tangan menggenggam dan pergelangan sudah benar); `dokter.py` hanya contoh dasar pakaian. Panggil `tubuh(m, dict(...))` untuk pakaian dan rambut, tambah detail seragam sebagai `m.cat(...)`, lalu alat kerja sebagai `Bagian` yang dipasang ke `tangan_kanan`/`tangan_kiri` (atau `badan`). Klip: `diam`, `jalan`, ditambah 1-2 `aksi(...)` kerja.
 - **Hewan**: salin `jerapah.py`. Badan dibuat dari beberapa elips yang dilebur (k besar). Leher dan ekor berupa rantai tulang. Kaki memakai `kaki_hewan`. Pola bulu memakai `pola_sel`/`pola_belang`/`m.cat`. Jalan memakai `pose_jalan4`.
 - **Benda**: salin `jam_dinding.py`. Badan utama memakai `m.tambah(...)` pada tulang `akar`. Setiap bagian bergerak (roda, pintu, baling-baling, jarum) dibuat sebagai `Bagian` yang dipasang ke tulangnya. Beri poros atau engsel supaya tidak tampak lepas.
 
@@ -48,7 +49,8 @@ python3 cek_gerak.py ../../models/profesi/dokter.glb
 5. Rok atau jas panjang: `bobot_rok` membuat ujungnya ikut paha secara bertahap, jadi tidak tertembus kaki.
 6. Siku dan pergelangan memakai `kerangka_anggota` (sumbu engsel mengikuti arah lengan), jadi lengan miring tetap menekuk seperti engsel.
 7. Animasi: loop memakai `gel()` (sinus periodik) atau `kunci(..., loop=D)`. Klip aksi memakai `aksi()`/`amplop()`, yang masuk dan keluar lembut dan kembali ke pose Diam. Jangan memakai lompatan nilai atau ramp linear.
-8. Cek: `v.js` harus menunjukkan errors 0. Lihat 2 foto `render.py` (Diam dan aksi di tengah gerak). Di `cek_gerak.py`, "beda awal-akhir" untuk loop harus sekitar 0.
-9. Ukuran: orang sekitar 1,0-1,4 MB, hewan besar sekitar 1,5-1,8 MB, benda 0,5-1,2 MB. Atur dengan `segitiga=` dan `res=` di `tulis_glb`.
+8. **Pergelangan tangan harus lurus dan alami** (permintaan pengguna 25 Desember 2026). Orang yang memegang sesuatu memakai `genggam()` dan `ik()` dari `tangan_halus.py`; jangan menulis sudut `tangan_*` dengan tangan dan jangan melonggarkan `BATAS`. Lengan bawah harus menunjuk ke alat. Bila `ik()` menulis "SASARAN TIDAK TERCAPAI", pindahkan alatnya. `python3 ../nyata/cek_tangan.py file.glb` harus menulis "pergelangan ok".
+9. Cek: `v.js` harus menunjukkan errors 0. Lihat 2 foto `render.py` (Diam dan aksi di tengah gerak). Di `cek_gerak.py`, "beda awal-akhir" untuk loop harus sekitar 0.
+10. Ukuran: orang sekitar 1,0-1,4 MB, hewan besar sekitar 1,5-1,8 MB, benda 0,5-1,2 MB. Atur dengan `segitiga=` dan `res=` di `tulis_glb`.
 
 Konvensi: glTF 2.0, Y atas, menghadap +Z, 1 unit = 1 m, kaki di y = 0, kanan = -X, kiri = +X. Nama tulang dan klip dalam bahasa Indonesia.

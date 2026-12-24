@@ -155,7 +155,7 @@ class Tangan(Gerak):
         return best[1]
     def ik_alat(s, nama, di, y, z=None, ruang='dada', siku=None, q=None, lokal=None, telapak=None, jari=None, **kw):
         """Sasaran tangan supaya titik asal alat berada di 'di' dengan sumbu Y dan Z mengarah ke y dan z."""
-        a = s.A[nama]; q = q or a['q']; y = satuan(y); z = s.arah_alat(nama, y, telapak, jari) if z is None else z; z = np.asarray(z, float); z = satuan(z - (z @ y) * y); M = np.stack([np.cross(y, z), y, z], 1); Rt = M @ a['R'].T; K = s.K0[q]; e = dict(di=di, jari=Rt @ K['d'], telapak=Rt @ K['n'], ruang=ruang, titik=a['c'], **kw)
+        a = s.A[nama]; q = q or a['q']; y = satuan(y); bebas_ = z is None; z = s.arah_alat(nama, y, telapak, jari) if z is None else z; z = np.asarray(z, float); z = satuan(z - (z @ y) * y); M = np.stack([np.cross(y, z), y, z], 1); Rt = M @ a['R'].T; K = s.K0[q]; e = dict(di=di, jari=Rt @ K['d'], telapak=Rt @ K['n'], ruang=ruang, titik=a['c'], **{**(dict(poros=y) if bebas_ else {}), **kw})
         if siku is not None: e['siku'] = siku
         return e
 
