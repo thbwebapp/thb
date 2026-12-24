@@ -1,0 +1,27 @@
+"""Bodi Crush Bot: es. Bodi membeku bertudung salju, gugusan kristal es heksagonal bening di punggung, juntai es di tepi, bilah sorot, garis aksen. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tarung import *
+h = Bodi('Bodi Es', .45); h.sasis(.44, pegas=.190); h.soket(); h.roda_(6, m=20, dalam=.0075); hp = GELAP(); W_ = np.array([[0, 0, 1.], [0, 1., 0], [-1., 0, 0]])
+M = Medan().tambah(prisma(poli_bulat([(-.425, .110), (-.440, .185), (-.380, .262), (-.180, .292), (.060, .278), (.260, .238), (.385, .200), (.400, .150), (.390, .110)], .03, 4), -.292, .292, .020, 'x')); M.iris(prisma(poli_bulat([(-.45, -.200), (-.24, -.285), (.10, -.290), (.300, -.215), (.41, -.150), (.41, .150), (.300, .215), (.10, .290), (-.24, .285), (-.45, .200)], .06), 0, .6, .01, 'y', R=W_), .030); [M.kurang(kapsul((sg * .300, .200, -.17), (sg * .300, .190, .13), .022), .02) for sg in (-1, 1)]
+gp = [garis_poli([(-.150, .33), (-.170, .10), (.170, .10), (.150, .33)], 0, 2, .0026, .0032, lambda P: P[:, 1] > .18, False)]; cp, tg = h.cat_bodi(kasar=.14, garis=gp, R=0, y0=.10); h.sdf(M, .0080, 7000, cp, 'badan', tinggi=tg); K = KulitBodi(M, .010, 6000); c2 = cat_k('cat2', .16); h.stiker(K, lambda P: np.maximum.reduce([np.abs(P[:, 1] - .1620 - .02 * P[:, 2]) - .0110, .20 - np.abs(P[:, 0]), P[:, 2] - .25, -.40 - P[:, 2]]), c2)
+# tudung salju tebal bergelombang
+nz = lambda P: fbm(P * (1, .3, 1) / .085, 3, 8); T_ = lambda P: .0165 * np.clip(.62 + 1.5 * nz(P) + 3.2 * (P[:, 1] - .255) - 2.2 * np.clip(P[:, 2] - .10, 0, 1), -.6, 1.0)
+def slj(P): d = M.nilai(P, detail=False); return np.maximum(np.maximum(d - T_(P), -(d + .010)), .205 + .030 * nz(P * 1.7) - P[:, 1])
+S_ = Medan().tambah(bebas(slj, np.array([-.32, .17, -.47]), np.array([.32, .34, .42]))); ks = lambda P, N, px, info: (lambda g, v, n: dict(warna=np.clip(np.tile(lin('#eef5fb'), (n, 1)) * (.93 + .10 * v + .07 * g)[:, None] * (1 - np.array([.32, .16, .03]) * np.clip(1.05 - info['ao'], 0, 1)[:, None] * 1.6), 0, 1), kasar=np.full(n, .86) - .3 * (g > .55), logam=np.zeros(n)))(derau(P / .0024, 5), fbm(P / .03, 3, 4), len(P)); h.sdf(S_, .0080, 5200, ks, 'badan', tinggi=lambda P: .0022 * fbm(P / .018, 4, 6), sisa=.02, kepadatan=.8)
+# kristal es heksagonal bening: prisma + puncak miring, sisi rata tajam
+def kristal(a, d, L, r, p=0., rg=None):
+    d = satuan(d); Q = ke_sumbu(d, (.3, .2, .9)); an = np.arange(6) * TAU / 6 + p; k = 1 + rg.uniform(-.14, .14, 6); r0, r1 = r * .86, r; zz = [0, L * .62]; B0 = np.stack([np.cos(an) * r0 * k, np.sin(an) * r0 * k, 0 * an - L * .06], 1); B1 = np.stack([np.cos(an) * r1 * k, np.sin(an) * r1 * k, L * (.60 + rg.uniform(-.06, .06, 6))], 1); tp = np.array([r * rg.uniform(-.25, .25), r * rg.uniform(-.25, .25), L]); V, F = [], []
+    for i in range(6):
+        j = (i + 1) % 6
+        for t in ((B0[i], B0[j], B1[j]), (B0[i], B1[j], B1[i]), (B1[i], B1[j], tp)): F.append([len(V), len(V) + 1, len(V) + 2]); V += list(t)
+    V = np.array(V) @ Q.T + np.asarray(a, float); F = np.array(F); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); c = V.reshape(-1, 3, 3).mean(1) - (np.asarray(a, float) + d * L * .4); b = (n * c).sum(1) < 0; F[b] = F[b][:, ::-1]; n[b] *= -1; return Jala(V, F, np.repeat(satuan_baris(n), 3, 0), None)
+rg = np.random.default_rng(3); bk = Bahan('es', '#a8dcf2', .06, .0, tembus=.62, pancar='#0a2a38'); bi = Bahan('es_inti', '#e4f6ff', .25, .0, tembus=.55); CL = [((0, .272, -.060), (.0, 1, -.36), .200, .036), ((.052, .268, -.020), (.42, 1, .10), .130, .026), ((-.056, .268, -.030), (-.46, 1, -.02), .142, .027), ((.040, .272, -.115), (.35, 1, -.62), .150, .028), ((-.046, .272, -.125), (-.36, 1, -.70), .126, .025), ((.010, .272, .030), (.05, 1, .42), .096, .021), ((.135, .262, -.165), (.55, 1, -.36), .118, .025), ((.170, .254, -.120), (.95, 1, .02), .080, .019), ((.120, .262, -.215), (.28, 1, -.85), .092, .020), ((-.140, .262, -.180), (-.55, 1, -.45), .124, .026), ((-.175, .252, -.150), (-1.0, 1, .05), .078, .018), ((-.118, .262, -.235), (-.22, 1, -.9), .086, .019), ((.0, .262, -.300), (.05, 1, -.95), .130, .027), ((.045, .258, -.320), (.6, 1, -.8), .088, .020), ((-.042, .258, -.325), (-.6, 1, -.9), .080, .018)]
+for a, d, L, r in CL: h._bening(kristal(a, d, L, r, rg.uniform(0, 1), rg), 'badan', bk); h._bening(kristal(np.array(a), d, L * .70, r * .42, rg.uniform(0, 1), rg), 'badan', bi)
+# juntai es di tepi bawah
+JL = []
+for sg in (-1, 1):
+    for z in np.linspace(-.150, .150, 11): L = rg.uniform(.022, .052); JL.append(sapu([(sg * .284, .118, z), (sg * .285, .118 - L * .5, z), (sg * .2845, .118 - L, z)], lingkaran(1., 8), skala=[.0065 * rg.uniform(.8, 1.2), .0042, .0005]))
+for x in np.linspace(-.170, .170, 9): L = rg.uniform(.024, .056); JL.append(sapu([(x, .120, -.424), (x, .120 - L * .5, -.425), (x, .120 - L, -.4245)], lingkaran(1., 8), skala=[.0068 * rg.uniform(.8, 1.2), .0044, .0005]))
+h._bening(JL, 'badan', bk)
+[h.lampu_bulat((sg * .1420, .1980, depan_kulit(M, sg * .1420, .1980, .20, .45) + .008), (sg * .30, .25, 1), .0245, rumah=hp) for sg in (-1, 1)]; h.lampu([ubah(balok((.120, .0100, .0060), .003, 1), rotx(-.35), (0, .2300, .3300))]); h.tambah([ubah(balok((.136, .0180, .0080), .004, 1), rotx(-.35), (0, .2290, .3270))], hp, 'badan', kepadatan=.4); h.bara([balok((.060, .014, .006), .003, 1, c=(sg * .110, .185, -.4380)) for sg in (-1, 1)])
+h.rakit(1536, 1024); h.klip_baku(); h.simpan('crushbot_bodi_es', info=dict(game='Crush Bot'))

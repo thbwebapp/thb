@@ -1,5 +1,5 @@
 {
- "versi": "1.15.0",
+ "versi": "1.16.0",
  "model": [
   {
    "id": "prahara",
@@ -1156,9 +1156,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_kumbang.glb",
    "pratinjau": "models/karakter/crushbot_bodi_kumbang.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, antena. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_banteng",
@@ -1167,9 +1167,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_banteng.glb",
    "pratinjau": "models/karakter/crushbot_bodi_banteng.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_sriti",
@@ -1178,9 +1178,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_sriti.glb",
    "pratinjau": "models/karakter/crushbot_bodi_sriti.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_kura",
@@ -1189,9 +1189,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_kura.glb",
    "pratinjau": "models/karakter/crushbot_bodi_kura.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, antena. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_petir",
@@ -1200,9 +1200,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_petir.glb",
    "pratinjau": "models/karakter/crushbot_bodi_petir.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_pendorong",
@@ -1211,9 +1211,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_pendorong.glb",
    "pratinjau": "models/benda/crushbot_senjata_pendorong.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_baji",
@@ -1222,9 +1222,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_baji.glb",
    "pratinjau": "models/benda/crushbot_senjata_baji.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_gergaji",
@@ -1233,9 +1233,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_gergaji.glb",
    "pratinjau": "models/benda/crushbot_senjata_gergaji.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_palu",
@@ -1244,9 +1244,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_palu.glb",
    "pratinjau": "models/benda/crushbot_senjata_palu.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_capit",
@@ -1255,9 +1255,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_capit.glb",
    "pratinjau": "models/benda/crushbot_senjata_capit.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_bor",
@@ -1266,9 +1266,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_bor.glb",
    "pratinjau": "models/benda/crushbot_senjata_bor.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.0 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_jip",
@@ -1277,9 +1277,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_jip.glb",
    "pratinjau": "models/karakter/crushbot_bodi_jip.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, antena. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_pikap",
@@ -1288,9 +1288,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_pikap.glb",
    "pratinjau": "models/karakter/crushbot_bodi_pikap.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_sedan",
@@ -1299,9 +1299,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_sedan.glb",
    "pratinjau": "models/karakter/crushbot_bodi_sedan.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_formula",
@@ -1310,9 +1310,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_formula.glb",
    "pratinjau": "models/karakter/crushbot_bodi_formula.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_buldoser",
@@ -1321,9 +1321,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_buldoser.glb",
    "pratinjau": "models/karakter/crushbot_bodi_buldoser.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, cerobong. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_ekskavator",
@@ -1332,9 +1332,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_ekskavator.glb",
    "pratinjau": "models/karakter/crushbot_bodi_ekskavator.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, kabin, lengan_atas, lengan_bawah. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_lokomotif",
@@ -1343,9 +1343,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_lokomotif.glb",
    "pratinjau": "models/karakter/crushbot_bodi_lokomotif.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, cerobong. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_truktambang",
@@ -1354,9 +1354,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_truktambang.glb",
    "pratinjau": "models/karakter/crushbot_bodi_truktambang.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, bak. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_api",
@@ -1365,9 +1365,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_api.glb",
    "pratinjau": "models/karakter/crushbot_bodi_api.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, api_tengah, api_kiri, api_kanan. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_es",
@@ -1376,9 +1376,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_es.glb",
    "pratinjau": "models/karakter/crushbot_bodi_es.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_angin",
@@ -1387,9 +1387,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_angin.glb",
    "pratinjau": "models/karakter/crushbot_bodi_angin.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, turbin. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_batu",
@@ -1398,9 +1398,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_batu.glb",
    "pratinjau": "models/karakter/crushbot_bodi_batu.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_hovercraft",
@@ -1409,9 +1409,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_hovercraft.glb",
    "pratinjau": "models/karakter/crushbot_bodi_hovercraft.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, kipas. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_kapalselam",
@@ -1420,9 +1420,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_kapalselam.glb",
    "pratinjau": "models/karakter/crushbot_bodi_kapalselam.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4, periskop, baling. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_jet",
@@ -1431,9 +1431,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_jet.glb",
    "pratinjau": "models/karakter/crushbot_bodi_jet.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_bodi_roket",
@@ -1442,9 +1442,9 @@
    "grup": "Crush Bot",
    "glb": "models/karakter/crushbot_bodi_roket.glb",
    "pratinjau": "models/karakter/crushbot_bodi_roket.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, robot tarung mini game Crush Bot. Tulang: akar, badan, soket_senjata, roda x4. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_tombak",
@@ -1453,9 +1453,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_tombak.glb",
    "pratinjau": "models/benda/crushbot_senjata_tombak.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_rantai",
@@ -1464,9 +1464,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_rantai.glb",
    "pratinjau": "models/benda/crushbot_senjata_rantai.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_pisau",
@@ -1475,9 +1475,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_pisau.glb",
    "pratinjau": "models/benda/crushbot_senjata_pisau.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "crushbot_senjata_meriam",
@@ -1486,9 +1486,9 @@
    "grup": "Crush Bot",
    "glb": "models/benda/crushbot_senjata_meriam.glb",
    "pratinjau": "models/benda/crushbot_senjata_meriam.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-16",
-   "catatan": "v1.1 halus, senjata game Crush Bot (dipasang di tulang soket_senjata bodi). Klip: Diam, Serang"
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
   },
   {
    "id": "kereta_api",

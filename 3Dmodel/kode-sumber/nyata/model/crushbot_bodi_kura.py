@@ -1,0 +1,17 @@
+"""Bodi Crush Bot: kura-kura. Tempurung kubah berkeping timbul dengan alur tumbuh, keping tepi, rok karet, kepala bersisik berparuh dengan mata menyala. Klip: Diam, Maju, Mundur, Belok_Kiri, Belok_Kanan, Kena, Menang."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tarung import *
+h = Bodi('Bodi Kura', .45, antena=(0, .3830, -.050)); h.sasis(.44, pegas=.190); h.soket(); h.roda_(6)
+E = Medan().tambah(elips((0, .150, -.040), (.292, .235, .400))); E.iris(kotak((0, .446, -.04), (.9, .60, 1.2), .01), .012); K = KulitBodi(E, .010, 7000)
+ct = [(0, z) for z in (-.335, -.205, -.050, .110, .245)] + [(sg * x, z) for sg in (-1, 1) for x, z in ((.142, -.270), (.168, -.128), (.170, .030), (.140, .180))]; nt = 12
+for sg in (-1, 1): ct += [(sg * .272 * np.sin(a), -.040 + .378 * np.cos(a)) for a in (np.arange(nt) + .5) * np.pi / nt]
+uv = lambda P: np.stack([P[:, 0], P[:, 2]], 1) * (1 + .12 * ss((.27 - P[:, 1]) / .10))[:, None]; kp = Keping(ct, uv); rg = np.random.default_rng(3).uniform(-1, 1, len(ct))
+tg = lambda P: (lambda e: .0065 * (1 - np.exp(-(e[0] / .010) ** 1.3)) + .0010 * np.sin(e[0] / .0052 * 2.2) * ss((e[0] - .010) / .006) + .0010 * fbm(P / .02, 3, 3))(kp(P)); ck = cat_k('cat', .26, kotor=.5)
+def cat_t(P, N, px, info): r = ck(P, N, px, info); e, i, _ = kp(P); g = .5 + .5 * np.sin(e / .0052 * 2.2); r['warna'] = np.clip(r['warna'] * (.82 + .10 * rg[i] + .10 * g * ss((e - .010) / .006) - .25 * ss((e - .035) / .05))[:, None], 0, 1); return r
+cat_t.bahan = 'cat'; h.sdf(E, .0080, 9000, cat_t, 'badan', tinggi=tg); h.stiker(K, lambda P: np.maximum(kp(P)[0] - .0052, .152 - P[:, 1]), cat_k('cat2', .3, kotor=.4), naik=.0004)
+R_ = Medan().tambah(bebas(lambda P: np.maximum(np.abs(np.hypot(P[:, 0] / .292, (P[:, 2] + .04) / .400) - 1.0) * .33 - .0135, np.abs(P[:, 1] - .147) - .012) - .005, np.array([-.33, .12, -.47]), np.array([.33, .18, .40]))); h.sdf(R_, .0085, 2600, polos('#1d1f23', .75, 0, .06, .01), 'badan', kepadatan=.6); h.tambah(balok((.42, .026, .62), .008, 1, c=(0, .142, -.04)), GELAP(), 'badan', kepadatan=.3)
+# kepala bersisik
+HD = Medan().tambah(rantai([(0, .205, .240), (0, .248, .318), (0, .292, .376)], [.066, .047, .041])); HD.tambah(elips((0, .304, .402), (.054, .043, .061)), .025); HD.tambah(elips((0, .289, .436), (.039, .028, .036)), .020); [HD.tambah(elips((sg * .035, .324, .408), (.018, .015, .024)), .012) for sg in (-1, 1)]; HD.kurang(kotak((0, .2805, .450), (.12, .0032, .062), .001), .0015); vr = lambda P: voronoi(P / .013, 4, .7)
+def cat_h(P, N, px, info): n = len(P); d1, d2, c = vr(P); e = np.clip((d2 - d1) / .22, 0, 1); b = ss((P[:, 2] - .436) / .008) * ss((.319 - P[:, 1]) / .01); w = campur(np.tile(lin('#5c6b3c'), (n, 1)) * (.55 + .45 * e + .16 * (c - .5))[:, None], lin('#2d2f24'), b); w = campur(w, lin('#c9b56a'), ss((.286 - P[:, 1]) / .02) * (1 - b) * .7); return dict(warna=np.clip(w, 0, 1), kasar=.62 - .25 * b, logam=np.zeros(n))
+h.sdf(HD, .0062, 3200, cat_h, 'badan', tinggi=lambda P: .0011 * np.clip((lambda q: q[1] - q[0])(vr(P)) / .3, 0, 1) * (1 - ss((P[:, 2] - .436) / .008))); [h.lampu_bulat((sg * .0465, .320, .422), (sg * .9, .22, .55), .0125, rumah=polos('#1c1d1a', .4)) for sg in (-1, 1)]; [h.tambah(bola((.0024, .0020, .0020), (sg * .0095, .298, .4705), 8, 6), polos('#0e0f0c', .8), 'badan', kepadatan=.3) for sg in (-1, 1)]
+h.antena_(.120); h.rakit(1536, 1024); h.klip_baku(); h.simpan('crushbot_bodi_kura', info=dict(game='Crush Bot'))
