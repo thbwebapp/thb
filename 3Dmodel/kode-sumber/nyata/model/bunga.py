@@ -1,0 +1,30 @@
+"""Bunga: gerbera merah muda dengan tiga lapis kelopak berurat, cakram bunga tabung bersusun spiral, kelopak hijau, tangkai berbulu halus, dan dua daun bertulang menyirip. Klip: Diam, Angin, Mekar."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from tumbuhan import *
+h = Tumbuhan('Bunga'); rg = np.random.default_rng(6); TK = haluskan_jalur([(0, 0, 0), (.004, .12, .003), (.002, .26, -.002), (0, .372, .004), (0, .392, .010)], 6); TK = np.asarray(TK); h.tulang('akar', None, (0, 0, 0)); h.tulang('batang_1', 'akar', (0, .010, 0)); h.tulang('batang_2', 'batang_1', (.003, .195, 0)); K0 = np.array([0, .392, .012]); h.tulang('kepala_bunga', 'batang_2', K0); AX = satuan(np.array([0, .80, .60])); Q0 = ke_sumbu(AX, (0, 1, 0)); LK = lambda x, y, z: K0 + Q0 @ np.array([x, y, z], float)     # z = arah muka bunga
+wf = lambda V: h.bobot_rantai(['batang_1', 'batang_2'], V[:, 1] / .392, [0, .50]); bt = Bahan('tangkai', '#ffffff', .6); t = np.linspace(0, 1, len(TK)); j = sapu(TK, lingkaran(1., 12), skala=np.interp(t, [0, .5, .92, 1], [.0038, .0034, .0036, .0050])); h.warna_(j, bt, '#4e7a34', wf(j.V), '#7da24a', j.V[:, 1] / .392); bu = Bahan('bulu', '#ffffff', .8, dua_sisi=True); V, F = [], []
+for k in range(420): u = rg.uniform(.05, .97); i = min(int(u * (len(TK) - 1)), len(TK) - 2); a = rg.uniform(0, TAU); d = np.array([np.cos(a), rg.uniform(-.1, .35), np.sin(a)]); c = TK[i] + (TK[i + 1] - TK[i]) * rg.uniform() + d * (1, 0, 1) * .0034; z = np.array([-np.sin(a), 0, np.cos(a)]) * .00016; o = len(V); V += [c - z, c + z, c + d * rg.uniform(.0014, .0030)]; F.append((o, o + 1, o + 2))
+V, F = np.array(V), np.array(F); h.warna_(Jala(V, F, normal_jala(V, F), None), bu, '#dbe6c2', wf(V))
+# kelopak hijau di bawah bunga
+bs = Bahan('kelopak_hijau', '#ffffff', .6, dua_sisi=True); h.warna_(ubah(bubut([(.0050, -.0065), (.0105, -.0030), (.0135, .0030), (.0125, .0050), (0, .0050)], 24, tajam=60), Q0 @ rotx(np.pi / 2), K0), bs, '#5b8a3a', 'kepala_bunga')
+for k in range(26): a = TAU * k / 26; p = k % 2; o = Q0 @ np.array([np.cos(a), np.sin(a), 0]); q = np.linspace(0, 1, 6); PP = K0 + o * (.0100 + .0085 * np.sin(q * 1.4))[:, None] + AX * (-.0025 + .0110 * q ** 1.4 + .001 * p)[:, None]; H = helai(PP, np.cross(AX, o), .0019 * np.array([.8, 1., .95, .8, .5, .05]), 3, .3); h.warna_(Jala(H[0], H[1], H[2], None), bs, '#557f35', 'kepala_bunga', '#8db45c', H[4])
+# kelopak merah muda: 10 tulang, tiga lapis
+bk = bahan_helai('kelopak', 7, .03, .16, .42, 96, 320, bintik=.06); KL = []
+for k in range(10):
+    a = TAU * k / 10; o = Q0 @ np.array([np.cos(a), np.sin(a), 0]); p = K0 + o * .0125 + AX * .004; h.tulang('kelopak_%d' % (k + 1), 'kepala_bunga', p); KL.append((satuan(np.cross(o, AX)), a))
+    for lp, (da, L, w0, naik, c1, c2) in enumerate(((0., .0640, .0088, .06, '#f58fb4', '#ec5f95'), (.5, .0600, .0084, .16, '#f79dbd', '#ef6d9f'), (.25, .0400, .0060, .42, '#f9b0ca', '#f283ae'), (.78, .0385, .0058, .46, '#f9b0ca', '#f283ae'))):
+        b = a + da * TAU / 10 + rg.normal() * .02; o2 = Q0 @ np.array([np.cos(b), np.sin(b), 0]); q = np.linspace(0, 1, 12); L2 = L * rg.uniform(.94, 1.05); PP = K0 + o2 * (.0105 + L2 * np.sin(q * (1.5 - naik)) / np.sin(1.5 - naik) * (1 - .10 * naik))[:, None] + AX * (.0035 + .0016 * lp + L2 * (naik * q ** 1.1 * .9 - .16 * q ** 2.6 * (lp < 2)))[:, None]; H = helai(PP, np.cross(AX, o2), w0 * np.interp(q, [0, .12, .50, .80, .94, 1], [.32, .55, .96, 1., .72, .20]), 5, -.20, .03, 1.5, k); g = rg.uniform(.93, 1.06); h.daun(H, bk, lin(c1) * g, (lambda X, n='kelopak_%d' % (k + 1): (X.__setitem__((slice(None), h.r.idx[n]), 1.), X)[1])(np.zeros((len(H[0]), 32))), lin(c2) * g)
+# cakram: bunga tabung bersusun spiral emas
+bc = Bahan('cakram', '#ffffff', .6)
+for k in range(150): a, r = 2.39996 * k, .0128 * np.sqrt((k + .5) / 150); e = (r / .0128) ** 2; p = LK(np.cos(a) * r, np.sin(a) * r, .0056 + .0024 * (1 - e)); d = satuan(AX + (Q0 @ np.array([np.cos(a), np.sin(a), 0])) * e * .7); z = .0009 + .0004 * e; L = .0022 + .0016 * e; c = lerp(lin('#6d2a3e'), lin('#f0c24a'), e ** 1.3); h.warna_(sapu([p - d * .001, p + d * L * .7, p + d * L], lingkaran(1., 5), skala=[z * .8, z, z * .55]), bc, c, 'kepala_bunga')
+# dua daun menyirip
+bd = bahan_helai('daun', 11, .06, .26, .55, 160, 352, miring=1.7, bintik=.12)
+for q, sg, y0, L in (('kanan', -1, .055, .105), ('kiri', 1, .085, .118)):
+    p = np.array([.001, y0, 0]); h.tulang('daun_' + q, 'batang_1', p); o = satuan(np.array([sg, .85, .28 * sg])); s = np.linspace(0, 1, 16); PP = lengkung(p, o, L, .55, 16, 2.1); w = .0190 * np.interp(s, [0, .10, .22, .45, .72, 1], [.06, .10, .55, 1., .66, .02]) * (1 + .10 * np.sin(s * 34)); H = helai(PP, np.cross(o, (0, 1, 0)), w, 7, .24, .05, 2.2, sg); h.daun(H, bd, '#3e7429', (lambda X, n='daun_' + q: (X.__setitem__((slice(None), h.r.idx[n]), 1.), X)[1])(np.zeros((len(H[0]), 32))), '#6a9c3c'); h.warna_(sapu(PP[:11] - np.array([0, .0006, 0]), lingkaran(1., 6), skala=np.linspace(.0017, .0006, 11)), bt, '#88ad5a', 'daun_' + q)
+h.tanah(.045, .045, .010, '#5a4129', 9, 15, segitiga=700); h.rakit(256, 256, ukuran_orm=128)
+def ayun(u, A, mr=0., buka=1., kn=0.):
+    R = {'batang_1': euler((gab(u, (1, A * .6, .3)), 0, -mr * .45 + gab(u, (1, A * .7, 0)))), 'batang_2': euler((gab(u, (1, A * .9, 1.)), 0, -mr * .55 + gab(u, (1, A, .6), (2, A * .3, 1)))), 'kepala_bunga': euler((gab(u, (1, A * 1.2, 1.6)) + kn, 0, -mr * .3 + gab(u, (1, A * 1.3, 1.3), (2, A * .5, 0))))}
+    for k, (ax, a) in enumerate(KL): R['kelopak_%d' % (k + 1)] = putar(ax, (1 - buka) * (1.32 + .06 * (k % 3)) + gab(u, (1, A * .9, k * .9), (2, A * .5, k * 1.7)))
+    for q, f in (('kanan', 0.), ('kiri', 1.8)): s = 1 if q == 'kiri' else -1; R['daun_' + q] = euler((gab(u, (1, A * .8, f)), 0, gab(u, (1, A * 1.6, f + .7), (2, A * .8, f)) - s * (1 - buka) * .0))
+    return R, {}
+MK = kunci_((0, 0), (.30, -1.), (.50, -1.), (2.40, .05), (2.70, 0), (3., 0)); KN = kunci_((0, 0), (.30, .18), (.60, .18), (2.2, 0), (3., 0)); h.angin('Diam', 3., lambda t, u: ayun(u, .022)); h.angin('Angin', 1.5, lambda t, u: ayun(u, .075, .10)); h.angin('Mekar', 3., lambda t, u: ayun(0., .022, 0., 1 + MK(t), KN(t)), False); h.simpan('bunga')
