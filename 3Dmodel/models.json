@@ -1,5 +1,5 @@
 {
- "versi": "1.18.0",
+ "versi": "1.19.0",
  "model": [
   {
    "id": "prahara",
@@ -1829,6 +1829,94 @@
    "grup": "Model harian",
    "glb": "models/profesi/pembatik.glb",
    "pratinjau": "models/profesi/pembatik.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "kerbau",
+   "nama": "Kerbau",
+   "kategori": "hewan",
+   "grup": "Model harian",
+   "glb": "models/hewan/kerbau.glb",
+   "pratinjau": "models/hewan/kerbau.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "babi",
+   "nama": "Babi",
+   "kategori": "hewan",
+   "grup": "Model harian",
+   "glb": "models/hewan/babi.glb",
+   "pratinjau": "models/hewan/babi.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "monyet",
+   "nama": "Monyet",
+   "kategori": "hewan",
+   "grup": "Model harian",
+   "glb": "models/hewan/monyet.glb",
+   "pratinjau": "models/hewan/monyet.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "naga",
+   "nama": "Naga",
+   "kategori": "hewan",
+   "grup": "Model harian",
+   "glb": "models/hewan/naga.glb",
+   "pratinjau": "models/hewan/naga.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "rakit_bambu",
+   "nama": "Rakit Bambu",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/rakit_bambu.glb",
+   "pratinjau": "models/benda/rakit_bambu.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "gerbang_merah",
+   "nama": "Gerbang Merah",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/gerbang_merah.glb",
+   "pratinjau": "models/benda/gerbang_merah.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "rumah_desa",
+   "nama": "Rumah Desa",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/rumah_desa.glb",
+   "pratinjau": "models/benda/rumah_desa.jpg",
+   "versi": "3.0",
+   "tanggal": "2026-12-24",
+   "catatan": "v3.0 nyata"
+  },
+  {
+   "id": "palung_pakan",
+   "nama": "Palung Pakan",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/palung_pakan.glb",
+   "pratinjau": "models/benda/palung_pakan.jpg",
    "versi": "3.0",
    "tanggal": "2026-12-24",
    "catatan": "v3.0 nyata"
