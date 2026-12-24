@@ -1,5 +1,5 @@
 {
- "versi": "1.17.0",
+ "versi": "1.18.0",
  "model": [
   {
    "id": "prahara",
@@ -139,9 +139,10 @@
    "kategori": "tanaman",
    "grup": "Tumbuhan",
    "glb": "models/tanaman/pohon.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/pohon.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "pohon_kelapa",
@@ -149,9 +150,10 @@
    "kategori": "tanaman",
    "grup": "Tumbuhan",
    "glb": "models/tanaman/pohon_kelapa.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/pohon_kelapa.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "bunga",
@@ -159,9 +161,10 @@
    "kategori": "tanaman",
    "grup": "Tumbuhan",
    "glb": "models/tanaman/bunga.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/bunga.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "rumput",
@@ -169,9 +172,10 @@
    "kategori": "tanaman",
    "grup": "Tumbuhan",
    "glb": "models/tanaman/rumput.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/rumput.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "kupu_kupu",
@@ -438,9 +442,10 @@
    "kategori": "tanaman",
    "grup": "Model harian",
    "glb": "models/tanaman/kaktus.gltf",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/kaktus.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "petani",
@@ -493,8 +498,9 @@
    "grup": "Model harian",
    "glb": "models/tanaman/pohon_pisang.glb",
    "pratinjau": "models/tanaman/pohon_pisang.jpg",
-   "versi": "2.0",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "versi": "3.0",
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "ayunan",
@@ -612,9 +618,10 @@
    "kategori": "tanaman",
    "grup": "Rantai makanan",
    "glb": "models/tanaman/padi.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/padi.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "ganggang",
@@ -622,9 +629,10 @@
    "kategori": "tanaman",
    "grup": "Rantai makanan",
    "glb": "models/tanaman/ganggang.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/ganggang.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "rumput_laut",
@@ -632,9 +640,10 @@
    "kategori": "tanaman",
    "grup": "Rantai makanan",
    "glb": "models/tanaman/rumput_laut.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/rumput_laut.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "fitoplankton",
@@ -642,9 +651,10 @@
    "kategori": "tanaman",
    "grup": "Rantai makanan",
    "glb": "models/tanaman/fitoplankton.glb",
-   "versi": "2.0",
+   "versi": "3.0",
    "pratinjau": "models/tanaman/fitoplankton.jpg",
-   "catatan": "v2.0 halus (perbaikan 2026-12-06)"
+   "catatan": "v3.0 nyata (perbaikan 2026-12-24)",
+   "tanggal": "2026-12-24"
   },
   {
    "id": "pemadam_kebakaran",
