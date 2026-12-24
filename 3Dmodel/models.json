@@ -1,5 +1,5 @@
 {
- "versi": "1.20.1",
+ "versi": "1.20.2",
  "model": [
   {
    "id": "prahara",
@@ -927,9 +927,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_pos.glb",
    "pratinjau": "models/profesi/tukang_pos.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "pelukis",
@@ -938,9 +938,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pelukis.glb",
    "pratinjau": "models/profesi/pelukis.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "harimau",
@@ -982,9 +982,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/fotografer.glb",
    "pratinjau": "models/profesi/fotografer.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "petugas_kebersihan",
@@ -993,9 +993,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/petugas_kebersihan.glb",
    "pratinjau": "models/profesi/petugas_kebersihan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "jungkat_jungkit",
@@ -1037,9 +1037,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/polisi_lalu_lintas.glb",
    "pratinjau": "models/profesi/polisi_lalu_lintas.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "penari_tradisional",
@@ -1048,9 +1048,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penari_tradisional.glb",
    "pratinjau": "models/profesi/penari_tradisional.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "mikroskop",
@@ -1092,9 +1092,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pilot.glb",
    "pratinjau": "models/profesi/pilot.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "astronaut",
@@ -1103,9 +1103,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/astronaut.glb",
    "pratinjau": "models/profesi/astronaut.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "traktor",
@@ -1147,9 +1147,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pustakawan.glb",
    "pratinjau": "models/profesi/pustakawan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "satpam",
@@ -1158,9 +1158,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/satpam.glb",
    "pratinjau": "models/profesi/satpam.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "crushbot_bodi_kumbang",
@@ -1543,9 +1543,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/masinis.glb",
    "pratinjau": "models/profesi/masinis.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "ilmuwan",
