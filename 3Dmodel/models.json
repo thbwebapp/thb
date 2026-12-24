@@ -1,5 +1,5 @@
 {
- "versi": "1.21.2",
+ "versi": "1.21.5",
  "model": [
   {
    "id": "prahara",
@@ -1972,9 +1972,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_las.glb",
    "pratinjau": "models/profesi/tukang_las.jpg",
-   "versi": "2.1",
+   "versi": "3.2",
    "tanggal": "2026-12-25",
-   "catatan": "v2.1 halus, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2 nyata (perbaikan 2026-12-25)"
   },
   {
    "id": "domba",

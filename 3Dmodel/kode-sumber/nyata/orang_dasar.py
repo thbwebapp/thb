@@ -21,10 +21,10 @@ def janggut(o, jenis='kumis', warna=None, tebal=1., lebar=1.):
     def cat_kulit(P, N, px, info, c): a = np.clip(.5 - (dr(P) + .10 * jm * (derau(P / (.0022 * k), 3))) / (.22 * jm), 0, 1) * (N[:, 2] > -.4) * (contoh(o.d['topeng_lips'], info['uv0']) < .3); c['warna'] = campur(c['warna'], w * 1.0, (.42 if jenis == 'tipis' else .72) * a); c['kasar'] = np.maximum(c['kasar'], .62 * a); return c
     o.wajah.append(cat_kulit)
     if jenis == 'tipis': return
-    tk = tengkorak(o); T = {'kumis': .085, 'kumis_tebal': .19, 'jenggot': .30, 'lebat': .40}[jenis] * jm * tebal; ar = lambda P: np.arctan2(P[:, 0], K.y(P) * jm - (ym + 1.1) * jm)
+    tk = tengkorak(o); tipis = jenis == 'kumis'; T = {'kumis': .10, 'kumis_tebal': .19, 'jenggot': .30, 'lebat': .40}[jenis] * jm * tebal; ar = lambda P: np.arctan2(P[:, 0], K.y(P) * jm - (ym + 1.1) * jm)
     def helai(P): x = P[:, 0] / jm; y = K.y(P); u = np.where(d_kumis(P) < d_dagu(P), x * 9 + y * 3 * np.sign(x), ar(P) * 9); v = np.where(d_kumis(P) < d_dagu(P), y * 1.4 - np.abs(x) * .8, np.hypot(x, y - ym - 1)); return bukit(np.stack([u * 2.2, v * .9, u * 0], 1), 2, 4)
-    def fn(P): j = -dr(P) / jm; t = T * ss(np.clip(j / .34, 0, 1)) * (1. + .35 * ss((ym - 1.3 - K.y(P)) / .8) * (jenis == 'lebat')); return Medan().tambah(tk).nilai(P) - t - .0011 * k * (helai(P) - .5) * ss(j / .2) + .0008 * k
-    lo, hi = K.titik(-2.9, ym - 3.0, -.2), K.titik(2.9, ym + 3.0, 4.2); M = Medan().tambah(bebas(fn, lo, hi)); V, F = jala_medan(M, .0026 * k, lo, hi); V, F = potong(V, F, lambda P: np.maximum(dr(P) + .02 * jm, -(Medan().tambah(tk).nilai(P)) - .0004 * k)); V, F = bersihkan(V, F)
+    def fn(P): j = -dr(P) / jm; t = T * ss(np.clip(j / (.13 if tipis else .34), 0, 1)) * (1. + .35 * ss((ym - 1.3 - K.y(P)) / .8) * (jenis == 'lebat')); return Medan().tambah(tk).nilai(P) - t - .0011 * k * (helai(P) - .5) * ss(j / .2) + (.0003 if tipis else .0008) * k
+    lo, hi = K.titik(-2.9, ym - 3.0, -.2), K.titik(2.9, ym + 3.0, 4.2); M = Medan().tambah(bebas(fn, lo, hi)); V, F = jala_medan(M, (.0013 if tipis else .0026) * k, lo, hi); V, F = potong(V, F, lambda P: np.maximum(dr(P) + .02 * jm, -(Medan().tambah(tk).nilai(P)) - .0004 * k)); V, F = bersihkan(V, F)
     if len(F) == 0: return
     V, F = kurangi(V, F, 900 if jenis != 'lebat' else 1900, tepi=True); F = arah_luar(V, F, M); N = M.normal(V, h=.0010 * k); Wb = bobot_dari(V, o.V, o.Wb, k=4); J, W = empat(Wb)
     def cat(P, Nn, px, i): g = helai(P) * .6 + .4 * bukit(np.stack([P[:, 0] / (.0010 * k), P[:, 1] / (.006 * k), P[:, 2] / (.004 * k)], 1), 2, 9); return dict(warna=w * (.62 + .75 * g)[:, None], kasar=np.full(len(P), .7), logam=np.zeros(len(P)))
