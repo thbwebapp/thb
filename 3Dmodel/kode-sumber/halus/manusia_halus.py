@@ -13,6 +13,7 @@ Pose ikat (bind) = A-pose (lengan 30 derajat dari badan) agar lengan tidak meleb
 Klip Diam menurunkan lengan ke posisi santai."""
 import numpy as np
 from halus import *
+from scipy.spatial.transform import Rotation
 
 SISI = {'kanan': -1, 'kiri': 1}
 
@@ -225,18 +226,36 @@ def aksi(cfg, nama, D, kunci_tulang, dasar=pose_diam, masuk=.5, keluar=.5, loop=
         return off
     return (nama, D, fn, loop)
 
-def lambai(cfg, D=2.6, sisi='kanan'):
-    s = SISI[sisi]
-    T = [(0, 0), (D * .5, 0), (D, 0)]
-    w = [(i * D / 10, (.32 if i % 2 else -.32) if 2 <= i <= 8 else 0) for i in range(11)]
-    return aksi(cfg, 'Lambai', D, {
-        'lengan_atas_' + sisi: {'rz': [(0, 0), (D * .25, s * 1.5), (D * .75, s * 1.5), (D, 0)],
-                                'rx': [(0, 0), (D * .25, -.25), (D * .75, -.25), (D, 0)]},
-        'lengan_bawah_' + sisi: {'rz': [(t, (s * 1.3 + v) if 0 < t < D else 0) for t, v in w]},
-        'tangan_' + sisi: {'rz': [(t + .08, v * .6) for t, v in w[:-1]] + [(D, 0)]},
-        'kepala': {'rz': [(0, 0), (D * .3, -s * .08), (D * .7, -s * .08), (D, 0)], 'rx': [(0, 0), (D * .4, -.05), (D, 0)]},
-        'badan': {'rz': [(0, 0), (D * .3, -s * .03), (D * .7, -s * .03), (D, 0)]},
-    }, masuk=.45, keluar=.55)
+def _bingkai(a, b): a = a / np.linalg.norm(a); b = b - (b @ a) * a; b = b / np.linalg.norm(b); return np.stack([b, a, np.cross(b, a)], 1)
+def lambai_arah(sisi, u0, f0, d0, n0):
+    """Rotasi lengan untuk melambai yang benar: siku di samping badan sedikit di bawah bahu, lengan bawah tegak, telapak terbuka menghadap DEPAN.
+    u0, f0, d0, n0 = arah lengan atas, lengan bawah, jari, dan telapak pada pose ikat. Keluaran: f(Rb, x, w) -> offset 4x4 lengan_atas, lengan_bawah, tangan
+    (Rb = rotasi dunia bahu, x = ayunan lengan bawah, w = susulan pergelangan; rad, + = ke luar)."""
+    s = SISI[sisi]; X = np.array([-1., 0, 0]); u0, f0, d0, n0 = (np.asarray(v, float) for v in (u0, f0, d0, n0))
+    def f(Rb, x=0., w=0.):
+        u = np.array([s * np.sin(1.02) * np.cos(.34), -np.cos(1.02), np.sin(1.02) * np.sin(.34)]); c = .06 + x; b = np.array([s * np.sin(c) * np.cos(.10), np.cos(c) * np.cos(.10), np.sin(.10)]); h = np.cross(u, b); n = np.array([-s * .10, 0, 1.]); n = n - (n @ b) * b; n = n / np.linalg.norm(n)
+        Ru = _bingkai(u, h) @ _bingkai(u0, X).T; Rf = _bingkai(b, h) @ _bingkai(f0, X).T; Rh = AA(n, -s * float(np.clip(w, -.35, .28)))[:3, :3] @ _bingkai(b, n) @ _bingkai(d0, n0).T; out = {}
+        for k_, R in (('lengan_atas_', Rb.T @ Ru), ('lengan_bawah_', Ru.T @ Rf), ('tangan_', Rf.T @ Rh)): M = np.eye(4); M[:3, :3] = R; out[k_ + sisi] = M
+        return out
+    return f
+def _antara(A, B, e):
+    """Slerp dua offset 4x4 (geseran ikut A)."""
+    if e <= 0: return A
+    V = Rotation.from_matrix(A[:3, :3].T @ B[:3, :3]).as_rotvec(); M = A.copy(); M[:3, :3] = A[:3, :3] @ Rotation.from_rotvec(V * min(e, 1.)).as_matrix(); return M
+def lambai(cfg, D=2.6, sisi='kanan', dasar=pose_diam, D_dasar=4.0, arah=None, naik=.62, turun=.66, tempo=.56, ayun=.36, nama='Lambai', tambahan=None, loop=False):
+    """Melambai dengan tangan KOSONG. arah = (u0, f0, d0, n0) untuk rangka selain tubuh(); tambahan = fungsi(e, t) -> sudut tulang lain; loop=True: tangan terus terangkat dan klip berulang mulus."""
+    s = SISI[sisi]; ker = (cfg or {}).get('kerangka')
+    if arah is None: sh, el, wr, d, d2 = cfg['arah_lengan'][sisi]; a = cfg['sudut_a']; arah = (d, d2, d2, (-s * np.cos(a), -np.sin(a), 0.))
+    F = lambai_arah(sisi, *arah); t1, t2 = (0., D) if loop else (naik, D - turun); n = max(1, round((t2 - t1) / tempo)); T = (t2 - t1) / n
+    def fn(t):
+        e = 1. if loop else float(ss(t / naik) * ss((D - t) / turun)); e2 = 1. if loop else float(ss((t - .10) / naik) * ss((D - .04 - t) / turun)); p = 2 * np.pi * (t - t1) / T; k_ = 1. if loop else float(ss((t - t1 + .12) / .30) * ss((t2 + .12 - t) / .30)); x = ayun * k_ * np.sin(p); w = -.42 * ayun * k_ * np.sin(p + .75)
+        off = gabung(dasar(t if loop else t * D_dasar / D), {'kepala': (-.05 * e, 0, -s * (.07 * e + .012 * np.sin(p) * k_)), 'badan': (0, 0, s * (.03 * e + .010 * np.sin(p) * k_)), 'bahu_' + sisi: (0, 0, s * .10 * e2)}, tambahan(e, t) if tambahan else {}, kerangka=ker)
+        Rb = np.eye(3)
+        for b in ('akar', 'pinggul', 'badan', 'bahu_' + sisi): Rb = Rb @ off.get(b, np.eye(4))[:3, :3]
+        L = F(Rb, x, w)
+        for b, M in L.items(): off[b] = _antara(off.get(b, np.eye(4)), M, e2 if b.startswith('lengan_atas') else e)
+        return off
+    return (nama, D, fn, loop)
 
 
 def lompat(cfg, D=1.0, tinggi=.22):

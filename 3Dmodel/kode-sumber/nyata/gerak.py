@@ -1,4 +1,4 @@
-"""gerak.py v3.1 - pose dan animasi alami: IK lengan dan kaki, tulang belakang, jari, kedipan, langkah manusia, dan klip.
+"""gerak.py v3.2 - pose dan animasi alami: IK lengan dan kaki, tulang belakang, jari, kedipan, langkah manusia, dan klip.
 
 Pose = {tulang: rotasi lokal 3x3} + geser pinggul. Dibuat dengan P = o.pose(...):
     pinggul=(rx, ry, rz), geser=(x, y, z), badan=.., dada=.., leher=.., kepala=(rx, ry, rz) (rad; rx + = menunduk, ry + = menoleh ke kiri, rz + = miring)
@@ -110,7 +110,10 @@ class Gerak:
         Rh, h1, u, f, lebih = lengan(x); s.luwes = dict(q=q, siku=float(np.degrees(x[0])), tangan=float(np.degrees(np.linalg.norm(x[1:]))), sudut=s.sudut_pergelangan(q, h1, f, Rh), lebih=float(lebih / s.k)); s.riwayat.append(s.luwes); s.sisa = lebih; return Rh, h1, u, f
     def _lengan(s, q, ik, fk, R, Rw, X):
         K = s.K0[q]; pos = s.r.pos; sg = K['sg']; Rd = Rw['dada']; B = 'bahu_' + q
-        if ik is None:                                            # sudut anatomi: 0 = lengan tergantung di sisi badan, telapak menghadap paha
+        if ik is None and (fk or {}).get('atas') is not None:     # arah langsung di ruang dada (melambai, memberi isyarat): atas, bawah = arah lengan atas dan lengan bawah; telapak; serong = tangan ke sisi (+ = ke luar)
+            u, f = satuan(Rd @ np.asarray(fk['atas'], float)), satuan(Rd @ np.asarray(fk['bawah'], float)); angkat = np.clip(np.arccos(np.clip(-(Rd[:, 1] @ u), -1, 1)) - .5, 0, 2.2) * .24; Rb = putar((0, 0, 1), sg * angkat); R[B] = Rb; Rw[B] = Rd @ Rb; h1 = satuan(np.cross(u, f))
+            n = Rd @ np.asarray(fk.get('telapak', (0, 0, 1)), float); n = satuan(n - (n @ f) * f); Rh = np.stack([n, f, np.cross(n, f)], 1); Rh = putar(satuan(np.cross(f, n)), float(np.clip(fk.get('tekuk', 0.), -.45, .35))) @ putar(n, -float(np.clip(fk.get('serong', 0.), -.35, .28)) * sg) @ Rh
+        elif ik is None:                                            # sudut anatomi: 0 = lengan tergantung di sisi badan, telapak menghadap paha
             a = dict(depan=.06, samping=.10, putar=0., siku=.22, pronasi=.0, tekuk=.0, serong=0.); a.update(fk or {}); u = Rd @ roty(0) @ rotx(-a['depan']) @ rotz(sg * a['samping']) @ np.array([0, -1., 0]); z0 = Rd @ rotx(-a['depan']) @ rotz(sg * a['samping']) @ roty(sg * -a['putar']) @ np.array([0, 0, 1.])
             h = satuan(np.cross(u, z0)); f = putar(h, a['siku']) @ u; el = a['depan'] + a['samping']; angkat = np.clip(el - .5, 0, 2.2) * .24; Rb = putar((0, 0, 1), sg * angkat); R[B] = Rb; Rw[B] = Rd @ Rb
             n_ref = satuan(np.cross(h, f)) * 0 + satuan(-Rd[:, 0] * sg - ((-Rd[:, 0] * sg) @ f) * f); dw = f; n = putar(f, -sg * a['pronasi']) @ n_ref; Rh = np.stack([n, dw, np.cross(n, dw)], 1); Rh = putar(satuan(np.cross(dw, n)), float(np.clip(a['tekuk'], -.70, .60))) @ putar(n, float(np.clip(a['serong'], -.42, .42)) * sg) @ Rh; h1 = h
@@ -138,6 +141,9 @@ class Gerak:
         Ft = np.stack([satuan(hk - (hk @ t) * t), t, np.cross(satuan(hk - (hk @ t) * t), t)], 1); Fb = np.stack([satuan(hk - (hk @ b) * b), b, np.cross(satuan(hk - (hk @ b) * b), b)], 1); Rt = Ft @ K['Ft'].T; Rb = Fb @ K['Fb'].T
         R['paha_' + q] = Rp.T @ Rt; Rw['paha_' + q] = Rt; R['betis_' + q] = Rt.T @ Rb; R['kaki_' + q] = Rb.T @ Rk; Rw['kaki_' + q] = Rk; hj = np.cross((0, 1, 0), K['dp']); R['ujung_kaki_' + q] = putar(hj, jr)
     # ------------------------------------------------ dunia dan klip
+    def tinggi_tapak(s, W):
+        """Tinggi titik telapak terendah (lembut) pada pose dunia W sebelum badan didudukkan ke lantai."""
+        y = np.array([(W[b] @ np.append(p - s.r.pos[b], 1))[1] for b, p in s.tumpu]); e = .006 * s.k; return -e * np.log(np.exp(-(y - y.min()) / e).sum()) + y.min()
     def dunia(s, P, tapak=True, tinggi=0.):
         """Pose -> matriks dunia; tapak = telapak terendah menyentuh lantai (transisi lembut)."""
         W = s.r.fk(P['R'], P['T'])
@@ -148,7 +154,7 @@ class Gerak:
                 if dt is not None: T[n] = W[p][:3, :3].T @ np.asarray(dt, float)
                 W = s.r.fk(R, T)
         if tapak:
-            y = np.array([(W[b] @ np.append(p - s.r.pos[b], 1))[1] for b, p in s.tumpu]); e = .006 * s.k; m = -e * np.log(np.exp(-(y - y.min()) / e).sum()) + y.min(); D = Tm(0, tinggi - m - e * np.log(1.0), 0); W = {n: D @ M for n, M in W.items()}
+            D = Tm(0, tinggi - s.tinggi_tapak(W), 0); W = {n: D @ M for n, M in W.items()}
         elif tinggi: W = {n: Tm(0, tinggi, 0) @ M for n, M in W.items()}
         return W
     def campur(s, A, B, t):
@@ -221,9 +227,23 @@ class Gerak:
             for q, ph in (('kanan', 0.), ('kiri', .5)): x = u + ph; c = np.cos(2 * np.pi * x); e['tungkai_' + q] = dict(depan=f('pinggul', x), lutut=f('lutut', x), kaki=f('kaki', x), jari=f('jari', x), samping=.03, putar=.06); e['lengan_' + q] = dict(depan=-.10 - .78 * c, samping=.16, putar=.35, siku=1.45 - .25 * c, pronasi=.35); e['jari_' + q] = s.genggaman(q, (.75, .9, .5), (.85, .95, .5), (.9, 1., .5), (.95, 1., .5), (.35, .45, .4), oposisi=.45)
             e.update(kw); return s.pose(**e)
         return s.klip(nama, D, fn, True, tinggi=lambda t: .045 * s.k * (.5 - .5 * np.cos(4 * np.pi * (t / D) - 2.6)))
-    def lambai(s, D=3.2, nama='Lambai', sisi='kanan', dasar=None, **kw):
-        sg = SISI[sisi]; A = s.pose(dasar, **kw); buka = s.genggaman(sisi, (.05, .08, .05), (.04, .08, .05), (.06, .1, .05), (.10, .12, .06), (.0, .05, .05), renggang=(.16, .03, -.08, -.20)); B = lambda x: s.pose(A, **{'lengan_' + sisi: dict(depan=.35, samping=1.18, putar=-1.45 + .0 * x, siku=1.75 + .24 * x, pronasi=.25, serong=.18 * x), 'jari_' + sisi: buka, 'dada': (-.02, .04 * sg, -.05 * sg), 'kepala': (-.03, .05 * sg, .07 * sg)}); ks = [(0, A), (.75, B(-.4))] + [(1.05 + i * .28, B((-1) ** i)) for i in range(5)] + [(2.42, B(-.2)), (D, A)]; f = s.jalur(ks)
-        return s.klip(nama, D, lambda t: s.hidup(f(t), t, D, .8))
+    def pose_lambai(s, A, sisi, x=0., w=0., angkat=1., jari=None, **e):
+        """Pose melambai yang benar: siku di samping badan sedikit di bawah bahu, lengan bawah tegak, telapak terbuka menghadap DEPAN, jari ke atas, tangan setinggi wajah.
+        x = ayunan lengan bawah (rad, + = ke luar), w = susulan pergelangan (rad, + = ke luar), angkat < 1 = pose antara saat naik dan turun."""
+        sg = SISI[sisi]; m = 1. - angkat; a_, b_ = 1.02 - .52 * m, .34 + .06 * m; atas = (sg * np.sin(a_) * np.cos(b_), -np.cos(a_), np.sin(a_) * np.sin(b_)); c = .06 + x - .42 * m; d = .10 + .75 * m; bawah = (sg * np.sin(c) * np.cos(d), np.cos(c) * np.cos(d), np.sin(d))
+        buka = s.genggaman(sisi, (.06, .10, .06), (.05, .10, .06), (.07, .12, .07), (.10, .15, .08), (.02, .06, .06), renggang=(.13, .03, -.07, -.17)) if jari is None else jari
+        return s.pose(A, **{**{'tangan_' + sisi: None, 'lengan_' + sisi: dict(atas=atas, bawah=bawah, telapak=(-sg * .10 - sg * .55 * m, -.35 * m, 1.), serong=w, tekuk=-.06), 'jari_' + sisi: buka}, **e})
+    def kunci_lambai(s, A, D=2.6, sisi='kanan', jari=None, ayun=.36, tempo=.56, naik=.62, turun=.66, badan=None, t0=0., akhir=None):
+        """Daftar kunci [(t, pose)] satu lambaian penuh mulai detik t0 selama D: A -> tangan terangkat, berayun -> akhir (bawaan A). badan = pose dasar selama tangan terangkat."""
+        sg = SISI[sisi]; At = A if badan is None else s.pose(badan); kd = lambda k_: np.asarray(At['_kw'].get(k_, (0, 0, 0)), float); d0, h0 = kd('dada'), kd('kepala'); t1, t2 = naik, D - turun; n = max(1, round((t2 - t1) / tempo)); T = (t2 - t1) / n
+        def B(t, m=1.):
+            p = 2 * np.pi * (t - t1) / T; e = ss((t - t1 + .12) / .30) * ss((t2 + .12 - t) / .30); x = ayun * e * np.sin(p); w = -.42 * ayun * e * np.sin(p + .75)      # tangan tertinggal dari lengan bawah
+            return s.pose_lambai(At, sisi, x, w, m, jari, dada=d0 + (-.02, .03 * sg, -.030 * sg - .012 * sg * e * np.sin(p)), kepala=h0 + (-.02, .06 * sg, .055 * sg + .012 * sg * e * np.sin(p)))
+        ks = [(0, A), (naik * .52, B(t1 - .12, .30))] + [(t, B(t)) for t in np.linspace(t1, t2, 8 * n + 1)] + [(t2 + turun * .45, B(t2 + .12, .30)), (D, A if akhir is None else akhir)]; return [(t0 + t, P) for t, P in ks]
+    def lambai(s, D=2.6, nama='Lambai', sisi='kanan', dasar=None, olah=None, tapak=True, **kw):
+        """Melambai: telapak menghadap ke depan, lengan bawah berayun kiri-kanan di siku, pergelangan menyusul lembut. Tangan yang melambai harus KOSONG;
+        bila memegang alat, alatnya dititipkan dulu (lambai_titip di orang_dasar.py: koki, guru, dokter, perawat; nelayan.py menaruh ember di lantai). olah = fungsi yang diterapkan pada setiap pose kunci (mis. menempelkan badan ke lantai)."""
+        k_ = {n: kw.pop(n) for n in ('jari', 'ayun', 'tempo', 'naik', 'turun', 'badan') if n in kw}; ks = s.kunci_lambai(s.pose(dasar, **kw), D, sisi, **k_); f = s.jalur([(t, olah(P)) for t, P in ks] if olah else ks); return s.klip(nama, D, lambda t: s.hidup(f(t), t, D, .6), tapak=tapak)
     def duduk(s, D=4.0, nama='Duduk', tinggi=.46, **kw):
         h = s.r.pos['pinggul'][1]; y = tinggi * s.k + .085 * s.k; e = dict(geser=(0, (y - h) / s.k, -.10), pinggul=(-.10, 0, 0), badan=(.08, 0, 0), dada=(.04, 0, 0), kaki_kanan=dict(di=(-.115, 0., .33), lutut=(-.05, .6, 1.)), kaki_kiri=dict(di=(.115, 0., .33), lutut=(.05, .6, 1.)))
         for q, sg in SISI.items(): e['tangan_' + q] = dict(di=(sg * .125, .625 + .0, .235), ruang='dunia', telapak=(0, -1, .1), jari=(-sg * .12, -.12, 1.), siku=(sg * .8, -.6, -.4)); e['jari_' + q] = s.genggaman(q, (.16, .22, .12), (.18, .24, .14), (.20, .26, .14), (.22, .28, .16), (.05, .1, .1), oposisi=.1)
@@ -234,4 +254,4 @@ class Gerak:
         return s.klip(nama, D, f, True, tinggi=lambda t: tinggi * s.k * max(0., 1 - ((t - sum(T) / 2) / ((T[1] - T[0]) / 2)) ** 2) if T[0] < t < T[1] else 0.)
 
 def tulis(o, path, nama=None, info=None):
-    r = tulis_glb(path, o.r, o.jala, o.klip, nama or o.nama, dict(nama=nama or o.nama, versi='3.1', **(info or {}))); print(os.path.basename(path), r); return r
+    r = tulis_glb(path, o.r, o.jala, o.klip, nama or o.nama, dict(nama=nama or o.nama, versi='3.2', **(info or {}))); print(os.path.basename(path), r); return r

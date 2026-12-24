@@ -33,7 +33,7 @@ Saat menjalankan dua model sekaligus, pakai `NUMBA_NUM_THREADS=1` supaya cepat (
 | `model/<id>.py` | satu berkas untuk satu model |
 | `foto.py`, `view.html` | foto cek dengan pencahayaan yang sama dengan galeri |
 | `cek.py` | validator Khronos, lompatan gerak, dan kelim klip berulang |
-| `cek_tangan.py` | pemeriksa pergelangan tangan pada setiap klip (untuk model v3 dan v2) |
+| `cek_tangan.py` | pemeriksa pergelangan tangan pada setiap klip dan arah telapak saat melambai (untuk model v3 dan v2) |
 
 ## Contoh paling pendek
 
@@ -50,6 +50,7 @@ g = Tangan(o); G = pakai(g, 'kanan', 'penunjuk', tongkat_tunjuk()); g.diam(4., j
 - Menghadap +Z, berdiri di y = 0, 1 satuan = 1 meter, kanan = -X.
 - Benda di tangan dipasang lewat `pakai()` supaya jari benar-benar menyentuhnya. Alat yang dipegang dua tangan: daftarkan genggaman kedua dengan `g.alat('kiri', ..., [], bentuk)`.
 - **Pergelangan tangan tidak boleh bengkok** (permintaan pengguna 25 Desember 2026). `python3 cek_tangan.py keluar/<id>.glb` harus menulis "pergelangan ok" sebelum model dikirim. Aturannya di bagian "Pergelangan tangan".
+- **Melambai: telapak menghadap depan, tangan kosong** (permintaan pengguna 25 Desember 2026). Aturannya di bagian "Melambai".
 - `cek.py` harus: galat 0, gerak ok. Lalu lihat fotonya dari depan, dekat, dan pada tiap klip.
 - Tubuh selalu berpakaian. Kulit di bawah pakaian dibuang dari jala.
 - Tanpa merek, lambang resmi, atau tokoh terkenal.
@@ -62,6 +63,14 @@ g = Tangan(o); G = pakai(g, 'kanan', 'penunjuk', tongkat_tunjuk()); g.diam(4., j
 - `kaku=2` atau lebih pada `ik_alat(...)` mempertahankan arah alat (nampan, palet, papan jepit tetap datar); siku yang menyesuaikan.
 - `longgar=dict(punggung=95)` hanya untuk tangan yang menumpu badan (merangkak, mendorong), tidak pernah untuk memegang alat.
 - `g.riwayat` mencatat koreksi tiap pose. Koreksi arah tangan di atas 40° berarti pose yang diminta tidak wajar; tulis ulang posenya.
+
+## Melambai
+
+Lambaian yang benar: telapak terbuka menghadap **depan** (+Z, ke arah penonton), jari ke atas setinggi wajah, siku di samping badan sedikit di bawah bahu, lengan bawah berayun kiri-kanan di siku, dan pergelangan menyusul lembut. `cek_tangan.py` memeriksanya pada klip `Lambai` dan `Melambai`.
+
+- Tangan kosong: `g.lambai(2.6, sisi='kanan', dasar=P0)`. Jangan menulis pose melambai sendiri.
+- Tangan yang melambai tidak boleh memegang alat. Pilih tangan yang kosong. Bila kedua tangan terisi, titipkan dulu alatnya: pasang dengan `pakai(..., lepas=True)`, tentukan tempatnya dengan `g.titip(...)` (di alat lain) atau `g.titip_saku(...)` (saku dada), lalu `lambai_titip(g, alat, sisi, P0, K)`. Contoh: `koki.py` (spatula ke wajan), `guru.py` (penunjuk ke buku), `dokter.py` dan `perawat.py` (pena dan termometer ke saku). `nelayan.py` menaruh ember di lantai dengan `g.kunci_lambai`.
+- Robot (`robot.py`): `P['lambai_kanan'] = dict(e=.., x=.., w=..)`, contoh `botika.py`.
 
 ## Sumber data
 
