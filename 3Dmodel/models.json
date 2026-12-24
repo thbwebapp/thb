@@ -1,5 +1,5 @@
 {
- "versi": "1.20.3",
+ "versi": "1.21.0",
  "model": [
   {
    "id": "prahara",
@@ -1975,6 +1975,50 @@
    "versi": "2.1",
    "tanggal": "2026-12-25",
    "catatan": "v2.1 halus, pergelangan tangan alami (perbaikan 2026-12-25)"
+  },
+  {
+   "id": "domba",
+   "nama": "Domba Emas",
+   "kategori": "hewan",
+   "grup": "Rasi bintang",
+   "glb": "models/hewan/domba.glb",
+   "pratinjau": "models/hewan/domba.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-25",
+   "catatan": "Model baru untuk video legenda rasi bintang"
+  },
+  {
+   "id": "kalajengking",
+   "nama": "Kalajengking",
+   "kategori": "hewan",
+   "grup": "Rasi bintang",
+   "glb": "models/hewan/kalajengking.glb",
+   "pratinjau": "models/hewan/kalajengking.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-25",
+   "catatan": "Model baru untuk video legenda rasi bintang"
+  },
+  {
+   "id": "kambing_laut",
+   "nama": "Kambing Laut",
+   "kategori": "hewan",
+   "grup": "Rasi bintang",
+   "glb": "models/hewan/kambing_laut.glb",
+   "pratinjau": "models/hewan/kambing_laut.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-25",
+   "catatan": "Model baru untuk video legenda rasi bintang"
+  },
+  {
+   "id": "centaurus",
+   "nama": "Centaurus Pemanah",
+   "kategori": "hewan",
+   "grup": "Rasi bintang",
+   "glb": "models/hewan/centaurus.glb",
+   "pratinjau": "models/hewan/centaurus.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-25",
+   "catatan": "Model baru untuk video legenda rasi bintang"
   }
  ]
 }
