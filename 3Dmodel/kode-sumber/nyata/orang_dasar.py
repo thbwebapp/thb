@@ -1,4 +1,4 @@
-"""orang_dasar.py v3.0 - bahan bersama untuk model orang: wajah beragam, bulu wajah, motif batik, stetoskop, anting, gelang, jam, dan klip pegang alat."""
+"""orang_dasar.py v3.2.1 - bahan bersama untuk model orang: wajah beragam, bulu wajah, motif batik, stetoskop, anting, gelang, jam, dan klip pegang alat."""
 from alat import *
 import inspect
 

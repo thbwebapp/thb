@@ -1,5 +1,5 @@
 {
- "versi": "1.21.5",
+ "versi": "1.21.6",
  "model": [
   {
    "id": "prahara",
@@ -476,8 +476,8 @@
    "grup": "Model harian",
    "glb": "models/profesi/koki.glb",
    "pratinjau": "models/profesi/koki.jpg",
-   "versi": "3.2",
-   "catatan": "v3.2 nyata, lambaian telapak ke depan (perbaikan 2026-12-25)",
+   "versi": "3.2.1",
+   "catatan": "v3.2.1 nyata, kumis utuh, syal rapi (perbaikan 2026-12-25)",
    "tanggal": "2026-12-24"
   },
   {
@@ -1037,9 +1037,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/polisi_lalu_lintas.glb",
    "pratinjau": "models/profesi/polisi_lalu_lintas.jpg",
-   "versi": "3.1",
+   "versi": "3.2.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.1 nyata, kumis utuh, tali peluit rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "penari_tradisional",
@@ -1543,9 +1543,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/masinis.glb",
    "pratinjau": "models/profesi/masinis.jpg",
-   "versi": "3.1",
+   "versi": "3.2.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.1 nyata, kumis utuh (perbaikan 2026-12-25)"
   },
   {
    "id": "ilmuwan",
@@ -1609,9 +1609,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pedagang_sayur.glb",
    "pratinjau": "models/profesi/pedagang_sayur.jpg",
-   "versi": "3.2",
+   "versi": "3.2.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.2 nyata, lambaian telapak ke depan (perbaikan 2026-12-25)"
+   "catatan": "v3.2.1 nyata, kumis utuh (perbaikan 2026-12-25)"
   },
   {
    "id": "pesawat_baling",
