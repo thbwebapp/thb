@@ -210,7 +210,7 @@ class Hewan:
                 return g
             kl = [(n, D, kecil(f), l) for n, D, f, l in s.klip]
         else: rk, kl = s.r, s.klip
-        d = os.environ.get('KELUAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keluar')); os.makedirs(d, exist_ok=True); r = tulis_glb(os.path.join(d, id_ + '.glb'), rk, s.jala, kl, nama or s.nama, dict(nama=nama or s.nama, versi='3.0', **(info or {}))); print(id_, r); return r
+        d = os.environ.get('KELUAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keluar')); os.makedirs(d, exist_ok=True); r = tulis_glb(os.path.join(d, id_ + '.glb'), rk, s.jala, kl, nama or s.nama, dict(nama=nama or s.nama, versi='3.0', **(info or {})), fps=getattr(s, 'fps', 30)); print(id_, r); return r
 def jalur_pose(kunci_, loop=None):
     """[(t, {tulang: (rx, ry, rz), 'T:tulang': (x, y, z)})] -> fungsi(t) -> (R, T) halus."""
     ts = np.array([k[0] for k in kunci_], float); nm = sorted(set().union(*[set(k[1]) for k in kunci_])); f = {}
