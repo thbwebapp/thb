@@ -62,13 +62,13 @@ def _lorong(P, C, G, X, Y, R, H, L, rm, k0, k1):
                 if d < best: best = d
         o[q] = best
     return o
-def lorong(bagian, bulat=(0, 0), n=60, x=0., datar=False):
+def lorong(bagian, bulat=(0, 0), n=60, x=0., datar=False, acuan=(1., 0, 0)):
     """bagian = [(pusat, rx, r_atas[, r_bawah[, pangkat]]), ...]; pusat = (y, z) pada bidang tengah atau (x, y, z).
     'atas' penampang = arah kiri badan x garis singgung: untuk badan ke depan (+z) = +y, untuk kaki ke bawah = +z (depan).
-    bulat = panjang tutup setengah elipsoid di luar penampang pertama dan terakhir (kemiringan di sana dibuat nol). Bentuk punya .pusat (jalur padat) dan .S (0..1)."""
+    acuan = arah sumbu samping penampang (bukan sejajar jalur). bulat = panjang tutup setengah elipsoid di luar penampang pertama dan terakhir (kemiringan di sana dibuat nol). Bentuk punya .pusat (jalur padat) dan .S (0..1)."""
     C = np.array([(x, *b[0]) if len(b[0]) == 2 else b[0] for b in bagian], float); K = np.array([(b[1], b[2], b[3] if len(b) > 3 and b[3] is not None else b[2], b[4] if len(b) > 4 else 2.) for b in bagian], float); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); s = np.linspace(0, d[-1], n)
     c = (CubicSpline(d, C, bc_type='natural') if len(C) > 2 and not datar else PchipInterpolator(d, C) if len(C) > 2 else (lambda q: C[0] + (C[1] - C[0]) * (q / d[-1])[:, None]))(s); r = np.maximum(PchipInterpolator(d, K)(s), (1e-4, 1e-4, 1e-4, 1.3)); z = satuan_baris(np.gradient(c, axis=0))
-    z = satuan_baris(np.gradient(c, axis=0)); X = np.array([1., 0, 0]) - z * z[:, :1]; X = satuan_baris(X); Y = np.cross(z, X); rm = np.maximum(r[:, :3].max(1)[:-1], r[:, :3].max(1)[1:]) * 1.02; L = np.linalg.norm(np.diff(c, axis=0), axis=1); sl = np.concatenate([[0], np.cumsum(L)]); G = np.gradient(c, sl, axis=0); H = np.gradient(r, sl, axis=0); k0, k1 = float(bulat[0]), float(bulat[1]); H[0] = 0 if k0 else H[0]; H[-1] = 0 if k1 else H[-1]; rm[0] = max(rm[0], k0); rm[-1] = max(rm[-1], k1); A = [np.ascontiguousarray(q) for q in (c, G, X, Y, r, H, L, rm)] + [k0, k1]; e = np.abs(X) * r[:, :1] + np.abs(Y) * np.maximum(r[:, 1:2], r[:, 2:3])
+    z = satuan_baris(np.gradient(c, axis=0)); ac = np.asarray(acuan, float); X = ac - z * (z @ ac)[:, None]; X = satuan_baris(X); Y = np.cross(z, X); rm = np.maximum(r[:, :3].max(1)[:-1], r[:, :3].max(1)[1:]) * 1.02; L = np.linalg.norm(np.diff(c, axis=0), axis=1); sl = np.concatenate([[0], np.cumsum(L)]); G = np.gradient(c, sl, axis=0); H = np.gradient(r, sl, axis=0); k0, k1 = float(bulat[0]), float(bulat[1]); H[0] = 0 if k0 else H[0]; H[-1] = 0 if k1 else H[-1]; rm[0] = max(rm[0], k0); rm[-1] = max(rm[-1], k1); A = [np.ascontiguousarray(q) for q in (c, G, X, Y, r, H, L, rm)] + [k0, k1]; e = np.abs(X) * r[:, :1] + np.abs(Y) * np.maximum(r[:, 1:2], r[:, 2:3])
     ku = np.array([c[0] - z[0] * k0, c[-1] + z[-1] * k1]); b = bebas(lambda P: _lorong(np.ascontiguousarray(P, float), *A), np.minimum((c - e).min(0), ku.min(0)) - 1e-3, np.maximum((c + e).max(0), ku.max(0)) + 1e-3); b.pusat = c; b.jari = r; b.ats = Y; b.s = sl / sl[-1]; return b
 def posisi_lorong(b, P):
     """Letak titik P pada lorong b: (s 0..1, jarak samping x, jarak atas y) mulus."""
@@ -357,7 +357,7 @@ class Berkaki4(Hewan):
     """Hewan berkaki empat: kerangka standar + mesin langkah."""
     def kaki4(s, depan, belakang, nama_depan=('lengan_atas_%s', 'lengan_bawah_%s', 'telapak_depan_%s', 'jari_depan_%s'), nama_belakang=('paha_%s', 'betis_%s', 'telapak_belakang_%s', 'jari_belakang_%s'), induk_depan='bahu_%s', induk_belakang='pinggul'):
         """depan/belakang = 5 titik kaki kiri [pangkal, siku/lutut, pergelangan/tumit, bola kaki, ujung jari]."""
-        s.kk = {}; s.nd, s.nb = nama_depan, nama_belakang; s.pd, s.pb = np.asarray(depan, float), np.asarray(belakang, float)
+        s.kk = {}; s.nd, s.nb = nama_depan, nama_belakang; s.pd, s.pb = (None if depan is None else np.asarray(depan, float)), (None if belakang is None else np.asarray(belakang, float))
         for kode, P, nm, ind, tk in (('d', depan, nama_depan, induk_depan, -1), ('b', belakang, nama_belakang, induk_belakang, 1)):
             if P is None: continue
             for q, sg in SISI.items():

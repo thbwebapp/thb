@@ -1,0 +1,27 @@
+"""Bebek: bulu putih krem, paruh dan kaki jingga berselaput. Klip: Diam, Jalan, Makan, Mengepak."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from unggas import *
+h = Unggas('Bebek'); h.sigma = .012
+KK = [(.056, .180, -.018), (.078, .136, .036), (.064, .068, -.018), (.064, .0120, .012), (.064, .0080, .060)]
+h.rangka_std((.212, -.050), (.224, .060), [(.250, .122), (.302, .148), (.352, .152)], (.398, .156), (.392, .178), (.222, -.188), KK)
+M = Medan(); M.tambah(lorong([((.218, -.200), .032, .030, .032), ((.206, -.150), .068, .054, .067), ((.195, -.070), .097, .071, .096), ((.195, .020), .103, .075, .102), ((.206, .088), .086, .071, .088), ((.222, .124), .064, .060, .066)], (.035, .028)), .018, h.tb); M.tambah(lorong([((.226, .108), .060, .060, .064), ((.274, .142), .041, .039, .043), ((.326, .153), .031, .029, .032), ((.382, .154), .028, .026, .029)], (.02, .01)), .055, h.tl_)
+M.tambah(lorong([((.398, .138), .028, .026, .029), ((.409, .160), .0325, .0300, .0325), ((.403, .187), .0270, .0230, .0265), ((.394, .206), .0165, .0140, .0165)], (.013, .006)), .012, 'kepala')
+h.celana(M, [((.052, .185, -.020), .040, .050, .046), ((.070, .150, .012), .034, .038, .038), ((.074, .120, .016), .022, .025, .027), ((.068, .090, -.004), .0120, .0130, .0150)], .024); dua(lambda sg: M.kurang(elips((sg * .0285, .4100, .1735), (.0062, .0062, .0066)), .0015))
+pt, kr, jg = lin('#f3eee0'), lin('#e6d6ad'), lin('#e88a1e')
+jl = lorong([((.218, -.205), .032, .030, .032), ((.195, -.070), .097, .071, .096), ((.200, .060), .096, .073, .096), ((.240, .125), .055, .054, .058), ((.300, .148), .036, .034, .037), ((.365, .153), .029, .027, .030), ((.405, .165), .029, .027, .030)], n=80)
+def warna(P, N, px, info, b): x, y, z = P.T; n = len(P); w = campur(np.tile(pt, (n, 1)), kr, np.clip(.10 + .5 * ss((.23 - y) / .1) * .5 + .15 * fbm(P / .05, 3, 4), 0, .6)); return dict(warna=w, kasar=np.full(n, .82))
+cat, tg = kat_unggas(jl, warna, .0200, .0150, maju=True, kontras=.30, relief=.0012, halus=lambda P: ss((P[:, 1] - .27) / .05)); h.kulit(M, .0046, 9000, cat, tg, halus_bobot=7, fokus=[((0, .405, .175), .06, 1.8)], sisa=.01)
+dsr = lambda c: (lambda u, v: np.tile(c, (len(u), 1))); bh = bahan_bulu([dsr(pt * .98), dsr(pt), dsr(pt * 1.0), dsr(pt * .98)]); lg = kat_unggas(lorong([((0, .25, .08), .04, .04), ((.4, .25, .08), .04, .04)], n=20), lambda P, N, px, info, b: np.tile(pt, (len(P), 1)), .016, .014, relief=.0010, kontras=.3)
+h.sayap((.086, .252, .078), (.088, .104, .066), (.145, .200, .70), (.130, .145), bh, np_=10, ns=10, w_p=.17, w_s=.26, tertial=3, jenis=(0, 1, 2), cat_lengan=lg, tebal=.0088, lipat=dict(n=(1, .70, -.05), turun=.02, atas=(.10, -.12, -.98), bawah=(.10, .08, .98), tangan=(.0, -.04, -1.), kipas=(.12, .02, .10, .06)))
+h.ekor((.222, -.176), .092, .030, bh, n=5, sebar=.70, jenis=3, jenis_tutup=2, turun=-.22, camber=-.06)
+j = [lembar_bulu((0, .240, -.196 + .004 * i), (.04 * (i - 1), .55, -.85), (0, 1, .3), .075, .020, bh, 3, 6, camber=-.85) for i in range(3)]; [h.jala.append(q.kaku(h.r.idx['ekor'])) for q in j]
+bk = polos(jg, .36, 0, .07, .006, motif=((lambda P, i: P[:, 2] * -1 + .2775, '#c9ab7a'),)); h.paruh([((.3975, .2000), .0140, .0140, .0060), ((.3925, .2250), .0150, .0085, .0050, 2.5), ((.3865, .2520), .0175, .0058, .0045, 2.8), ((.3850, .2700), .0160, .0046, .0040, 2.8)], [((.3895, .1990), .0125, .0028, .0060), ((.3860, .2250), .0135, .0022, .0040, 2.5), ((.3812, .2510), .0155, .0018, .0030, 2.8), ((.3800, .2670), .0138, .0014, .0026, 2.8)], bk, bulat=(.006, .010), lubang=((.0068, .4010, .2200), (.0028, .0020, .0050)), res=.0018, segitiga=(700, 420))
+h.mata((.0238, .4100, .1728), .0060, (.94, .08, .30), iris='#2a1a10', pupil='penuh', kelopak='#d9cfae', tutup=.26, bawah=.18, sklera='#1a100a', besar_iris=1.2, tepi='#b98a4a')
+sk = kat_sisik(lambda P, N, px, info: np.tile(jg, (len(P), 1)), .0050, .50, .0004, .30); h.tarsus(.0066, *sk); sl = lambda P, N, px, info: dict(warna=np.tile(jg * .95, (len(P), 1)) * (1 + .10 * derau(P / .003, 3))[:, None], kasar=np.full(len(P), .50), logam=np.zeros(len(P))); h.jari_kaki(.0056, .066, sk[0], '#6b4a22', pc=.16, sudut=(-.50, 0, .50), belakang=.30, tinggi=sk[1], selaput=sl); h.rakit(1280, 1024)
+h.klip_diam(2.5, napas=.003, toleh=.60, angguk=.10); h.klip_jalan(.9, .125, .026, naik=.005, goyang=.10, guling=.14, belakang=(.30, .70, .9), cengkeram=.4, maju_kepala=.030)
+ds = {'badan': .34, 'dada': .16, 'leher1': .95, 'leher2': .62, 'leher3': .40, 'kepala': -.85}; pt_ = h.tunduk((.3815, .280), .004, ds)
+def nyosor(t, u, R, T): e = jendela(t, .55, 1.9, .2); R['rahang'] = rotx(.16 * e * (.5 - .5 * np.cos(TAU * 5 * t))); R['leher2'] = R['leher2'] @ euler((.03 * e * np.sin(TAU * 5 * t), .16 * e * np.sin(TAU * .8 * t), 0)); R['ekor'] = R['ekor'] @ roty(.22 * e * np.sin(TAU * 4 * t))
+h.klip_kunci('Makan', 2.4, [(0, {}), (.6, pt_), (1.2, {**pt_, 'leher1': pt_['leher1'] * .94}), (1.8, pt_), (2.4, {})], extra=nyosor)
+def kepak(t):
+    e = jendela(t, .05, 1.15, .22); p = t * 4.1667; c = np.cos(TAU * p); R = h.sayap_pose(e, (e * (.40 * c + .22), e * .20 * np.cos(TAU * (p - .08)), e * .26 * np.cos(TAU * (p - .15))), siku=.35 * e * ss((np.sin(TAU * p + np.pi) + .1) / 1.05)); R.update(h.ekor_pose(.05 + .6 * e, .10 * e)); R['badan'] = rotx(-.42 * e); R['leher1'] = rotx(-.06 * e); R['leher2'] = rotx(.05 * e); R['kepala'] = rotx(.34 * e); return h.berdiri(R, {'badan': np.array([0, .020 * e + .004 * e * c, 0])})
+h.tambah_klip('Mengepak', 1.2, kepak); h.simpan('bebek')
