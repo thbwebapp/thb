@@ -1,0 +1,15 @@
+"""Petani v3.0 (nyata): caping anyaman, rambut disanggul, kemeja hijau berkancing, celemek kain cokelat, sabuk, celana cokelat tua digulung, sandal; gembor merah di tangan kanan. Klip: Diam, Jalan, Menyiram."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from orang_dasar import *
+o = Orang('Petani', 1.60, 0, usia=.60, otot=.62, kulit='#a87450', detail=wajah(381, 'round'), seed=381, senyum=.45, bibir='#9c564a'); rambut(o, 'sanggul', warna='#1c1310', topi=(1.7, .20)); o.B = B = Busana(o); k = B.k
+cl = celana(o, '#5a4230', y_hem=.20 * k, lurus=.85, ujung=.070); bj = kemeja(o, '#5c8f45', lengan=1.62, masuk=False, y_hem=B.y_pinggul - .07 * k, lapis=[cl], kancing_='#efe6cf', motif=[(lambda P, i: np.abs((uv_kain(o, P)[0] / (.030 * k)) % 1. - .5) * .030 * k - .0016 * k, '#7fae62'), (lambda P, i: np.abs((uv_kain(o, P)[1] / (.030 * k)) % 1. - .5) * .030 * k - .0016 * k, '#7fae62')]); celemek(o, '#8a6a45', tali='#5f4629', lebar=.36, lebar_dada=.20, y_bawah=B.y_sela - .10 * k); sepatu(o, 'datar', '#6b4a2c', sol='#3a2817', kasar=.7); caping(o); o.rakit()
+g = rig_awal(o); a = gembor('#c0392f'); air = Bahan('air', '#bfe3f2', .05, 0., tembus=.55); GR = pakai(g, 'kanan', 'gembor', a); GL = g.alat('kiri', 'topang', [], [kapsul((0, -.05, 0), (0, .05, 0), .016)], 'jinjing', r=.016); g.r.tulang('air', 'tangan_kanan', g.A['gembor']['c'] + g.A['gembor']['R'] @ np.array([0, .262, .040]) * k); rg = np.random.default_rng(5); J = []
+for i in range(34): a_, q = rg.random() * 6.28, np.sqrt(rg.random()); v = np.array([np.cos(a_) * q * .16, .55 + .10 * np.sin(a_) * q, 0]); t = np.linspace(0, .33 + .05 * rg.random(), 7); P = np.stack([np.cos(a_) * q * .022 + v[0] * t, .0 + .02 * np.sin(a_) * q - .5 * 9.8 * t ** 2 * .62 - .12 * t, .02 + v[1] * t], 1); J.append(sapu(P, lingkaran(.0016, 4), skala=np.linspace(1, .7, 7)))
+j = gabung(J); j = Jala(g.r.pos['air'] + j.V * k, j.F, j.N, air); o.jala.append(j.kaku(g.r.idx['air'])); g.gantung['air'] = lambda W, P: roty(P['_kw'].get('yair', 0.)) * max(1e-3, P['_kw'].get('air', 0.))
+kn = dict(depan=.02, samping=.17, siku=.12); kr = dict(depan=.05, samping=.12, siku=.28); P0 = dasar_klip(g, dict(jari=GR, lengan=kn), None)
+def T(m, x=0., **e):
+    """Gembor terangkat dan miring m (rad); x = ayunan kiri-kanan."""
+    Y = satuan((.10 + x, -np.sin(m), np.cos(m))); Z = satuan(np.array([0, -1., 0]) - Y * -Y[1]); return g.pose(P0, tangan_kanan=g.ik_alat('gembor', (-.12 + x * .3, -.02, .34), Y, Z, siku=(-.8, -1, -.4)), kepala=(.20, -x * .8, 0), pandang=(0, -.12), badan=(.08, -x * .5, 0), dada=(.03, -x * .5, 0), lengan_kiri=dict(depan=.05, samping=.30, siku=.5, pronasi=.3), **e)
+f = g.jalur([(0, P0), (.9, T(.05)), (1.4, T(.55, .10)), (2.1, T(.60, -.25)), (2.8, T(.60, .22)), (3.5, T(.55, -.15)), (4.0, T(.10)), (5.2, P0)])
+def siram(t): P = f(t); u = ss((t - 1.05) / .30) * ss((3.95 - t) / .30); P['_kw'] = {**P['_kw'], 'air': u, 'yair': .2 * np.sin(2 * np.pi * t / 1.4)}; return g.hidup(P, t, 5.2, .5)
+g.klip('Menyiram', 5.2, siram); simpan(o, 'petani', 'Petani')
