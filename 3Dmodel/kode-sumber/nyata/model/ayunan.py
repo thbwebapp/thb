@@ -1,0 +1,22 @@
+"""Ayunan taman: rangka pipa baja berbentuk A dengan las dan baut, rantai bermata asli, dudukan karet cetak. Klip: Diam, Berayun."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from mesin import *
+h = Mesin('Ayunan'); YA = 2.000; XR = .235; h.tulang('akar', None, (0, 0, 0)); h.tulang('ayunan', 'akar', (0, YA, 0)); h.tulang('dudukan', 'ayunan', (0, .560, 0))
+mr, bi = polos('#cf2f2a', .34, 0, .05, .04, kotor=.55), polos('#2363b0', .32, 0, .05, .04, kotor=.4); bj, gl = logam('#b4b9be', .34, .08, kotor=.35), logam('#7d8389', .42, .10, kotor=.5)
+h.tambah(silin((-.985, YA, 0), (.985, YA, 0), .0420, bevel=.004, sisi=36), bi); h.tambah([bubut([(.0420, -.004), (.0455, 0), (.0455, .016), (.036, .030), (0, .036)], 28, (sg * .985, YA, 0), (sg, 0, 0), tajam=50) for sg in (-1, 1)], karet('#22252a'), kepadatan=.6)
+for sg in (-1, 1):
+    x0 = sg * .900
+    for sz in (-1, 1):
+        a, b = np.array([x0, YA - .010, sz * .020]), np.array([sg * .955, .012, sz * .690]); h.tambah(silin(a, b, .0300, bevel=.003, sisi=30), mr); d = satuan(b - a); h.tambah(sapu([a + d * .030, a + d * .052], lingkaran(1., 22), skala=[.0355, .0315], ujung=False), mr, kepadatan=.5)
+        h.tambah(balok((.130, .010, .110), .003, c=(b[0], .005, b[2])), gl); [h.tambah(baut((b[0] + dx, .010, b[2] + sz * .012), (0, 1, 0), .0095), bj, kepadatan=.6) for dx in (-.048, .048)]; h.tambah(ubah(ekstrusi(poli_bulat([(-.020, 0), (.020, 0), (0, .060)], .004), .005, .001), roty(np.pi / 2), (b[0], .009, b[2] + sz * .036)), gl, kepadatan=.5)
+    y = .78; t = (YA - .010 - y) / (YA - .022); z = .020 + .670 * t; x = x0 + sg * .055 * t; h.tambah(silin((x, y, -z), (x, y, z), .0190, bevel=.002, sisi=22), mr); [h.tambah(sapu([(x, y, s * (z - .046)), (x, y, s * (z - .026))], lingkaran(1., 18), skala=[.0195, .0250], ujung=False), mr, kepadatan=.5) for s in (-1, 1)]
+    h.tambah(ubah(ekstrusi(poli_bulat([(-.115, -.150), (-.090, -.150), (0, -.030), (.090, -.150), (.115, -.150), (.050, .020), (-.050, .020)], .010), .010, .002), roty(np.pi / 2), (x0 - sg * .034, YA - .020, 0)), mr, kepadatan=.7); [h.tambah(baut((x0 - sg * .029, YA - .055 - .058 * k, s * (.030 + .028 * k)), (-sg, 0, 0), .0085), bj, kepadatan=.6) for k in (0, 1) for s in (-1, 1)]
+# gantungan: klem pada palang, bantalan, kait, rantai
+for sg in (-1, 1):
+    x = sg * XR; h.tambah([ring((x, YA, 0), (1, 0, 0), .0465, .0045, 36, 8, (3.4, 1.)), ubah(balok((.030, .034, .018), .003), None, (x, YA - .058, 0))], bj); [h.tambah(baut((x + dx, YA + .048, 0), (0, 1, 0), .0070), bj, kepadatan=.5) for dx in (0,)]
+    h.tambah([silin((x, YA - .072, -.020), (x, YA - .072, .020), .0065, bevel=.001, sisi=14)], gl, kepadatan=.5); h.tambah(ring((x, YA - .092, 0), (1, 0, 0), .0165, .0048, 22, 8), bj, 'ayunan', kepadatan=.6, bayang=False); h.tambah(mata_rantai([(x, YA - .104, 0), (x, .652, 0)], .0040, .038, .0235, 7, 5), logam('#a9aeb3', .30, .05, kotor=.3), 'ayunan', kepadatan=.42, bayang=False)
+    h.tambah(ubah(sapu(haluskan_jalur([(0, .062, 0), (0, .046, .022), (0, .018, .034), (0, -.010, .030), (0, -.040, .010), (0, -.052, 0), (0, -.040, -.010), (0, -.010, -.030), (0, .018, -.034), (0, .046, -.022)], 4, True), lingkaran(.0055, 8), tutup=True), None, (x, .592, 0)), bj, 'dudukan', kepadatan=.6, bayang=False)
+# dudukan karet cetak: melengkung mengikuti tubuh, tepi menebal, alur antiselip
+M = Medan().tambah(lorong([((sg_ * .252, .560 + .030 * 1, 0), .062, .017, .017, 4) for sg_ in (-1,)] + [((-.150, .548, 0), .086, .017, .017, 4), ((0, .540, 0), .092, .017, .017, 4), ((.150, .548, 0), .086, .017, .017, 4), ((.252, .590, 0), .062, .017, .017, 4)], (.012, .012), acuan=(0, 0, 1))); M.geser(lambda P: .0026 * ss((np.sin(P[:, 0] * 260.) + .2) / .5) * ss((.066 - np.abs(P[:, 2])) / .006) * ss((.190 - np.abs(P[:, 0])) / .01)); h.sdf(M, .0075, 3600, karet('#e3b21f', .62), 'dudukan', bayang=False); [h.tambah(ubah(balok((.052, .008, .046), .003), rotz(sg * .22), (sg * .222, .592 - .012, 0)), bj, 'dudukan', kepadatan=.6, bayang=False) for sg in (-1, 1)]; [h.tambah(baut((sg * .222 + dx, .590, dz), (-sg * .2, 1, 0), .0065), bj, 'dudukan', kepadatan=.5, bayang=False) for sg in (-1, 1) for dx, dz in ((.012, .0), (-.014, .0))]
+h.rakit(1280, 1024)
+klip(h, 'Diam', 3., lambda t, u: ({'ayunan': euler((.035 * np.sin(TAU * u), 0, 0)), 'dudukan': rotx(.02 * np.sin(TAU * u - .5))}, {})); klip(h, 'Berayun', 2.4, lambda t, u: ({'ayunan': rotx(-.62 * np.sin(TAU * u)), 'dudukan': rotx(-.10 * np.sin(TAU * u - .4))}, {})); h.simpan('ayunan')

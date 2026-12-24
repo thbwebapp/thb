@@ -1,0 +1,33 @@
+"""Kipas angin berdiri: alas berat, tiang teleskop, rumah motor berventilasi, kurungan kawat asli, tiga bilah terpuntir. Klip: Diam, Berputar, Menoleh."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from mesin import *
+h = Mesin('Kipas Angin'); PY = 1.115; h.tulang('akar', None, (0, 0, 0)); h.tulang('tiang', 'akar', (0, .55, 0)); h.tulang('kepala', 'tiang', (0, .985, -.030)); h.tulang('baling', 'kepala', (0, PY, .105))
+pt, ab, bi, ch = polos('#eef0ee', .30, 0, .02, .05, kotor=.25), polos('#8a9096', .42, 0, .03), polos('#2f86c9', .24, 0, .03), logam('#c8ccd0', .22, .05, 1)
+h.tambah(bubut([(.200, 0), (.208, .006), (.208, .016), (.198, .026), (.150, .040), (.085, .052), (.050, .062), (.043, .085), (.038, .100)], 72, tajam=45), pt); h.tambah(bubut([(.196, -.0005), (.200, .004), (.150, .004), (0, .004)], 48, tajam=40), karet('#2a2b2d'), kepadatan=.5)
+h.tambah(silin((0, .085, 0), (0, .640, 0), .0215, bevel=.002, sisi=28), pt); h.tambah(bubut([(.0215, .610), (.0300, .616), (.0310, .655), (.0270, .664), (.0150, .668)], 30, tajam=45), ab, 'tiang'); h.tambah(silin((0, .640, 0), (0, .960, 0), .0135, bevel=.001, sisi=22), ch, 'tiang'); h.tambah([silin((.028, .636, 0), (.052, .636, 0), .0060, bevel=.001, sisi=14), ubah(bubut([(.0155, -.006), (.0170, 0), (.0155, .007), (0, .008)], 12, tajam=30), rotz(-np.pi / 2), (.055, .636, 0))], ab, 'tiang')
+# kotak tombol pada tiang
+h.tambah(ubah(balok((.080, .120, .042), .010), rotx(-.25), (0, .735, .012)), pt, 'tiang'); [h.tambah(ubah(balok((.013, .022, .010), .003), rotx(-.25), (x, .738 + .0, .036)), polos(w, .35), 'tiang', kepadatan=1.2) for x, w in ((-.027, '#d23a34'), (-.009, '#7f868c'), (.009, '#7f868c'), (.027, '#7f868c'))]; h.tambah(ubah(silin((0, 0, 0), (0, 0, .003), .004, bevel=.0008, sisi=12), rotx(-.25), (0, .778, .024)), polos('#46c05a', .3), 'tiang')
+# leher dan rumah motor
+M = Medan().tambah(urat([(0, .945, 0), (0, .990, -.012), (0, 1.045, -.040)], [.026, .026, .030])); M.tambah(lorong([((PY, -.110), .046, .046), ((PY, -.085), .066, .066), ((PY, -.020), .076, .076), ((PY, .040), .072, .072), ((PY, .058), .060, .060)], (.03, .006)), .015); M.kurang([kotak((0, PY + np.cos(a) * .078, -.012), (.30, .0045, .058), .002, None) for a in ()] or [elips((9, 9, 9), (.01,) * 3)]); ven = lambda P: -.0035 * ss((np.abs(P[:, 2] + .018) - .036) / -.004) * ss((np.abs((np.arctan2(P[:, 0], P[:, 1] - PY) / TAU * 28) % 1 - .5) - .24) / .06) * ss((np.hypot(P[:, 0], P[:, 1] - PY) - .066) / .003) * ss((P[:, 1] - 1.075) / .01); M.geser(ven)
+cm = polos('#eef0ee', .30, 0, .02, .05, kotor=.25)
+def cat_m(P, N, px, info): r = cm(P, N, px, info); r['warna'] = campur(r['warna'], lin('#1c1f22'), ss(-ven(P) / .0035) * .85); return r
+h.sdf(M, .0045, 3600, cat_m, 'kepala'); h.tambah([silin((0, PY + .070, -.030), (0, PY + .098, -.030), .0060, bevel=.001, sisi=14), silin((0, PY + .094, -.030), (0, PY + .108, -.030), .0125, .0115, bevel=.002, sisi=22)], ab, 'kepala'); h.tambah(silin((-.030, 1.000, -.016), (.030, 1.000, -.016), .010, bevel=.0015, sisi=16), ab, 'kepala'); h.tambah(silin((0, PY, .055), (0, PY, .118), .0055, bevel=.001, sisi=14), ch, 'kepala')
+# kurungan kawat: jari-jari melengkung spiral, cincin, lencana
+RC = .262; kw = logam('#d4d7da', .26, .03); J = []
+def jari(z0, zk, balik, m, r0): 
+    for i in range(m):
+        a0 = TAU * i / m; t = np.linspace(0, 1, 9); r = r0 + (RC - r0) * t; a = a0 + balik * .34 * t ** 1.2; z = z0 + zk * (1 - (r / RC) ** 2.4); J.append(sapu(np.stack([np.cos(a) * r, PY + np.sin(a) * r, z], 1), lingkaran(.00125, 5), ujung=False))
+ZT = .078; jari(ZT + .006, .052, 1, 60, .046); jari(ZT - .006, -.040, -1, 48, .070); zf = lambda r: ZT + .006 + .052 * (1 - (r / RC) ** 2.4); zb = lambda r: ZT - .006 - .040 * (1 - (r / RC) ** 2.4); h.tambah(gabung(J), kw, 'kepala', kepadatan=.35)
+h.tambah([ring((0, PY, zf(r) + .001), (0, 0, 1), r, .0018, 72, 6) for r in (.105, .180)] + [ring((0, PY, zb(r) - .001), (0, 0, 1), r, .0018, 64, 6) for r in (.150,)] + [ring((0, PY, ZT), (0, 0, 1), RC + .001, .0050, 90, 10, (1.5, 1.))], kw, 'kepala', kepadatan=.5); h.tambah(ubah(bubut([(.049, -.004), (.050, .002), (.046, .007), (.030, .009), (0, .0095), (0, -.004)], 40, tajam=40), rotx(np.pi / 2), (0, PY, zf(.04))), bi, 'kepala'); h.tambah(ubah(bubut([(.026, 0), (.026, .002), (0, .0026)], 32), rotx(np.pi / 2), (0, PY, zf(.04) + .0088)), pt, 'kepala'); h.tambah(ring((0, PY, zb(.07) + .001), (0, 0, 1), .070, .004, 40, 8), ab, 'kepala', kepadatan=.6); h.tambah([ubah(balok((.026, .012, .014), .003), rotz(a), (np.sin(-a) * (RC + .004), PY + np.cos(a) * (RC + .004), ZT)) for a in (0, 2.1, -2.1)], ab, 'kepala', kepadatan=.7)
+# bilah: lempeng terpuntir melengkung
+def bilah(a0):
+    n, m = 18, 12; V = []
+    for sg in (1, -1):
+        for i in range(n):
+            s = i / (n - 1); r = .036 + .194 * s; lb = .62 * (.55 + .75 * np.sin(np.pi * min(s * .62 + .20, 1))) * (1 - .38 * max(0, (s - .72) / .28) ** 2); pt_ = .62 * (1 - .38 * s); sap = .30 * s
+            for k in range(m): c = k / (m - 1) - .5; a = c * lb + sap; z = -np.sin(pt_) * c * lb * r * .85 + .016 * (1 - 4 * c * c) * .5; th = .0013 * np.sqrt(max(1 - (2 * abs(c)) ** 6, .02)); V.append((np.cos(a) * r, np.sin(a) * r, z + sg * th))
+    V = np.array(V); o = n * m; q = np.arange((n - 1) * m).reshape(n - 1, m)[:, :-1].ravel(); F = np.vstack([np.stack([q, q + m, q + m + 1], 1), np.stack([q, q + m + 1, q + 1], 1)]); F = np.vstack([F, F[:, ::-1] + o]); e = np.concatenate([np.arange(n) * m, (n - 1) * m + np.arange(1, m), (np.arange(n - 1)[::-1]) * m + m - 1, np.arange(1, m - 1)[::-1]]); e2 = np.roll(e, -1); G = np.vstack([np.stack([e, e + o, e2 + o], 1), np.stack([e, e2 + o, e2], 1)]); F = np.vstack([F, G]); N = normal_jala(V, F)
+    if (N[:o] @ (0, 0, 1)).mean() < 0: F = F[:, ::-1].copy(); N = -N
+    return ubah(Jala(V, F, N, None), rotz(a0), (0, PY, .098))
+bl = [bilah(TAU * i / 3) for i in range(3)]; h.kaca(bl, 'baling', '#2f8fd6', .72, .16); h.tambah(ubah(bubut([(.040, -.016), (.041, .004), (.036, .018), (.020, .026), (0, .028), (0, -.016)], 36, tajam=40), rotx(np.pi / 2), (0, PY, .098)), bi, 'baling'); h.tambah(pipa([(-.02, .012, -.200), (-.06, .008, -.26), (-.02, .007, -.275), (.10, .007, -.262)], .0042, 7, 6), karet('#26272a'), kepadatan=.4); h.rakit(1024, 1024)
+pt_ = lambda a: rotz(-a); klip(h, 'Diam', 4., lambda t, u: ({'baling': pt_(TAU * 2 * u), 'kepala': rotx(.012 * np.sin(TAU * u))}, {})); klip(h, 'Berputar', 2., lambda t, u: ({'baling': pt_(TAU * 9 * u), 'kepala': rotx(.004 * np.sin(TAU * 6 * u))}, {})); klip(h, 'Menoleh', 4., lambda t, u: ({'baling': pt_(TAU * 16 * u), 'kepala': roty(.75 * np.sin(TAU * u))}, {})); h.simpan('kipas_angin')

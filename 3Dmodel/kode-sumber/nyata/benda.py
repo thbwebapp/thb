@@ -218,9 +218,9 @@ def tulisan(teks, tinggi=64, tebal=True, font=None):
 # ---------------------------------------------------------------- rakitan
 class Benda:
     def __init__(s, nama='benda'): s.nama, s.L, s.jala, s.bening = nama, [], [], []; s.kol = []
-    def tambah(s, j, cat, tulang=None, kepadatan=1., tinggi=None, uv=None, buka=None):
-        """j = Jala atau daftar Jala. tulang = nama tulang (untuk benda berangka) atau fungsi bobot(V) -> (n, tulang)."""
-        for q in (j if isinstance(j, (list, tuple)) else [j]): s.L.append(dict(j=q, cat=cat, tulang=tulang, kp=kepadatan, tinggi=tinggi, uv=uv, medan=getattr(q, 'medan', None), buka=buka))
+    def tambah(s, j, cat, tulang=None, kepadatan=1., tinggi=None, uv=None, buka=None, bayang=True):
+        """j = Jala atau daftar Jala. bayang=False = bagian bergerak yang tidak menggelapkan (AO) bagian lain. tulang = nama tulang (untuk benda berangka) atau fungsi bobot(V) -> (n, tulang)."""
+        for q in (j if isinstance(j, (list, tuple)) else [j]): s.L.append(dict(j=q, cat=cat, tulang=tulang, kp=kepadatan, tinggi=tinggi, uv=uv, medan=getattr(q, 'medan', None), buka=buka, bayang=bayang))
         return s
     def kaca(s, j, warna='#dfeef5', tembus=.22, kasar=.05, tulang=None, nama='kaca', dua_sisi=True, logam=0.):
         b = Bahan(nama, warna, kasar, logam, tembus=tembus, dua_sisi=dua_sisi)
@@ -231,7 +231,7 @@ class Benda:
     def rakit(s, ukuran=512, ukuran_normal=None, rangka=None, q=84, ukuran_orm=None, alas=None, tambahan_ao=(), dua_sisi=False, jarak=4, ao_kuat=.55):
         """Panggang semua bagian ke satu atlas. rangka: Rangka bila bagian punya tulang."""
         A = Atlas(ukuran, jarak); grup = {}
-        for b in s.L: A.bagian(b['j'], b['cat'], medan=b['medan'], tinggi=b['tinggi'], kepadatan=b['kp'], uv=b['uv'], buka=b['buka'], info=dict(tulang=b['tulang']))
+        for b in s.L: A.bagian(b['j'], b['cat'], medan=b['medan'], tinggi=b['tinggi'], kepadatan=b['kp'], uv=b['uv'], buka=b['buka'], info=dict(tulang=b['tulang']), tutup=b.get('bayang', True))
         A.kemas(); js, bh = A.panggang(s.nama, q=q, ukuran_normal=ukuran_normal or ukuran, ukuran_orm=ukuran_orm or max(256, ukuran // 2), alas=alas, tambahan_ao=tambahan_ao, ao_kuat=ao_kuat, ao_teksel=min(512, ukuran // 2)); bh.dua_sisi = dua_sisi; s.atlas, s.bahan = A, bh
         if rangka is not None:
             for j, b in zip(js + s.bening, [x['tulang'] for x in s.L] + [x.tulang for x in s.bening]):
