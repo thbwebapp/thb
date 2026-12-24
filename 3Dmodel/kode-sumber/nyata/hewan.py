@@ -14,43 +14,73 @@ TAU = 2 * np.pi
 def euler(r): return rotx(r[0]) @ roty(r[1] if len(r) > 1 else 0) @ rotz(r[2] if len(r) > 2 else 0)
 def sn(x): return np.sin(TAU * x)
 def cs(x): return np.cos(TAU * x)
+def jendela(t, a, b, r=.3):
+    """0 -> 1 -> 0: naik mulai a, turun sampai b, lama peralihan r."""
+    return float(ss((t - a) / r) * ss((b - t) / r))
 
 # ---------------------------------------------------------------- lorong: tubuh dari penampang elips sepanjang jalur
+@njit(cache=True, fastmath=True)
+def _ruas_d(px, py, pz, i, C, G, X, Y, R, H, L, k0, k1):
+    """Jarak ke satu ruas lorong (interpolasi Hermite: permukaan mulus tanpa gelang)."""
+    l = L[i]; ex, ey, ez = C[i + 1, 0] - C[i, 0], C[i + 1, 1] - C[i, 1], C[i + 1, 2] - C[i, 2]; t = ((px - C[i, 0]) * ex + (py - C[i, 1]) * ey + (pz - C[i, 2]) * ez) / max(ex * ex + ey * ey + ez * ez, 1e-18); t = 0. if t < 0 else (1. if t > 1 else t)
+    for _ in range(4):
+        t2 = t * t; t3 = t2 * t; a0, a1, b0, b1 = 2 * t3 - 3 * t2 + 1, -2 * t3 + 3 * t2, (t3 - 2 * t2 + t) * l, (t3 - t2) * l; da, d0, d1 = 6 * t2 - 6 * t, (3 * t2 - 4 * t + 1) * l, (3 * t2 - 2 * t) * l
+        dx = px - (a0 * C[i, 0] + a1 * C[i + 1, 0] + b0 * G[i, 0] + b1 * G[i + 1, 0]); dy = py - (a0 * C[i, 1] + a1 * C[i + 1, 1] + b0 * G[i, 1] + b1 * G[i + 1, 1]); dz = pz - (a0 * C[i, 2] + a1 * C[i + 1, 2] + b0 * G[i, 2] + b1 * G[i + 1, 2])
+        zx, zy, zz = -da * ex + d0 * G[i, 0] + d1 * G[i + 1, 0], -da * ey + d0 * G[i, 1] + d1 * G[i + 1, 1], -da * ez + d0 * G[i, 2] + d1 * G[i + 1, 2]
+        if _ == 3: break
+        t += (dx * zx + dy * zy + dz * zz) / max(zx * zx + zy * zy + zz * zz, 1e-18); t = 0. if t < 0 else (1. if t > 1 else t)
+    u = 1 - t; zl = np.sqrt(max(zx * zx + zy * zy + zz * zz, 1e-18)); a = dx * (X[i, 0] * u + X[i + 1, 0] * t) + dy * (X[i, 1] * u + X[i + 1, 1] * t) + dz * (X[i, 2] * u + X[i + 1, 2] * t); b = dx * (Y[i, 0] * u + Y[i + 1, 0] * t) + dy * (Y[i, 1] * u + Y[i + 1, 1] * t) + dz * (Y[i, 2] * u + Y[i + 1, 2] * t); e = (dx * zx + dy * zy + dz * zz) / zl
+    rx = max(a0 * R[i, 0] + a1 * R[i + 1, 0] + b0 * H[i, 0] + b1 * H[i + 1, 0], 1e-5); k = 1 if b > 0 else 2; ry = max(a0 * R[i, k] + a1 * R[i + 1, k] + b0 * H[i, k] + b1 * H[i + 1, k], 1e-5); p = R[i, 3] * u + R[i + 1, 3] * t; a = abs(a) / rx; b = abs(b) / ry
+    if p == 2.: r = np.sqrt(a * a + b * b)
+    else: r = (a ** p + b ** p) ** (1. / p)
+    gr = 0.
+    if r < 1e-6: d = -min(rx, ry)
+    else:
+        if p == 2.: gr = np.sqrt((a / rx) ** 2 + (b / ry) ** 2) / r
+        else: gr = np.sqrt((a ** (p - 1) / rx) ** 2 + (b ** (p - 1) / ry) ** 2) * r ** (1 - p)
+        d = (r - 1) / max(gr, 1e-9)
+    if (t <= 0. or t >= 1.) and abs(e) > 1e-7:
+        kp = k0 if i == 0 and t <= 0. and e < 0 else (k1 if i == len(L) - 1 and t >= 1. and e > 0 else 0.)
+        if kp > 0:                                                # tutup ujung = setengah elipsoid
+            q = e / kp; Q = np.sqrt(r * r + q * q); g1 = gr * r if r > 1e-6 else 0.; return (Q - 1) * Q / max(np.sqrt(g1 * g1 + (q / kp) ** 2), 1e-9)
+        d = np.sqrt(d * d + e * e) if d > 0 else (max(d, abs(e)) if (i == 0 and t <= 0.) or (i == len(L) - 1 and t >= 1.) else max(d, 4 * abs(e) - l))
+    return d
 @njit(cache=True, fastmath=True, parallel=True)
-def _lorong(P, C, X, Y, Z, R, rm):
-    n = len(P); m = len(C); o = np.empty(n)
+def _lorong(P, C, G, X, Y, R, H, L, rm, k0, k1):
+    n = len(P); m = len(C) - 1; o = np.empty(n)
     for q in prange(n):
-        px, py, pz = P[q, 0], P[q, 1], P[q, 2]; best = 1e9
-        for i in range(m - 1):
-            ex, ey, ez = C[i + 1, 0] - C[i, 0], C[i + 1, 1] - C[i, 1], C[i + 1, 2] - C[i, 2]; L2 = ex * ex + ey * ey + ez * ez; mx, my, mz = px - C[i, 0] - .5 * ex, py - C[i, 1] - .5 * ey, pz - C[i, 2] - .5 * ez; g = np.sqrt(mx * mx + my * my + mz * mz) - .5 * np.sqrt(L2) - rm[i]
-            if g > best: continue
-            t = ((px - C[i, 0]) * ex + (py - C[i, 1]) * ey + (pz - C[i, 2]) * ez) / L2; t = 0. if t < 0 else (1. if t > 1 else t)
-            for _ in range(2):
-                zx, zy, zz = Z[i, 0] * (1 - t) + Z[i + 1, 0] * t, Z[i, 1] * (1 - t) + Z[i + 1, 1] * t, Z[i, 2] * (1 - t) + Z[i + 1, 2] * t; dx, dy, dz = px - C[i, 0] - t * ex, py - C[i, 1] - t * ey, pz - C[i, 2] - t * ez; t += (dx * zx + dy * zy + dz * zz) / max(ex * zx + ey * zy + ez * zz, 1e-12); t = 0. if t < 0 else (1. if t > 1 else t)
-            u = 1 - t; dx, dy, dz = px - C[i, 0] - t * ex, py - C[i, 1] - t * ey, pz - C[i, 2] - t * ez; a = dx * (X[i, 0] * u + X[i + 1, 0] * t) + dy * (X[i, 1] * u + X[i + 1, 1] * t) + dz * (X[i, 2] * u + X[i + 1, 2] * t); b = dx * (Y[i, 0] * u + Y[i + 1, 0] * t) + dy * (Y[i, 1] * u + Y[i + 1, 1] * t) + dz * (Y[i, 2] * u + Y[i + 1, 2] * t); e = dx * (Z[i, 0] * u + Z[i + 1, 0] * t) + dy * (Z[i, 1] * u + Z[i + 1, 1] * t) + dz * (Z[i, 2] * u + Z[i + 1, 2] * t)
-            rx = R[i, 0] * u + R[i + 1, 0] * t; ry = (R[i, 1] * u + R[i + 1, 1] * t) if b > 0 else (R[i, 2] * u + R[i + 1, 2] * t); p = R[i, 3] * u + R[i + 1, 3] * t; a = abs(a) / rx; b = abs(b) / ry
-            if p == 2.: r = np.sqrt(a * a + b * b)
-            else: r = (a ** p + b ** p) ** (1. / p)
-            if r < 1e-6: d = -min(rx, ry)
-            else:
-                if p == 2.: gr = np.sqrt((a / rx) ** 2 + (b / ry) ** 2) / r
-                else: gr = np.sqrt((a ** (p - 1) / rx) ** 2 + (b ** (p - 1) / ry) ** 2) * r ** (1 - p)
-                d = (r - 1) / max(gr, 1e-9)
-            if abs(e) > 1e-7: d = np.sqrt(max(d, 0.) ** 2 + e * e) if d > 0 else max(d, abs(e) - 1e-9)
-            if d < best: best = d
+        px, py, pz = P[q, 0], P[q, 1], P[q, 2]; gm = 1e9; i0 = 0
+        for i in range(m):
+            mx, my, mz = px - .5 * (C[i, 0] + C[i + 1, 0]), py - .5 * (C[i, 1] + C[i + 1, 1]), pz - .5 * (C[i, 2] + C[i + 1, 2]); g = np.sqrt(mx * mx + my * my + mz * mz)
+            if g < gm: gm = g; i0 = i
+        best = _ruas_d(px, py, pz, i0, C, G, X, Y, R, H, L, k0, k1)
+        for i in range(m):
+            if i == i0: continue
+            mx, my, mz = px - .5 * (C[i, 0] + C[i + 1, 0]), py - .5 * (C[i, 1] + C[i + 1, 1]), pz - .5 * (C[i, 2] + C[i + 1, 2]); g = np.sqrt(mx * mx + my * my + mz * mz) - .5 * L[i] - rm[i]
+            if g < best:
+                d = _ruas_d(px, py, pz, i, C, G, X, Y, R, H, L, k0, k1)
+                if d < best: best = d
         o[q] = best
     return o
-def lorong(bagian, bulat=(0, 0), n=56, x=0., datar=False):
+def lorong(bagian, bulat=(0, 0), n=60, x=0., datar=False):
     """bagian = [(pusat, rx, r_atas[, r_bawah[, pangkat]]), ...]; pusat = (y, z) pada bidang tengah atau (x, y, z).
     'atas' penampang = arah kiri badan x garis singgung: untuk badan ke depan (+z) = +y, untuk kaki ke bawah = +z (depan).
-    bulat = panjang tutup membulat di pangkal dan ujung. Bentuk punya .pusat (jalur padat) dan .S (0..1)."""
+    bulat = panjang tutup setengah elipsoid di luar penampang pertama dan terakhir (kemiringan di sana dibuat nol). Bentuk punya .pusat (jalur padat) dan .S (0..1)."""
     C = np.array([(x, *b[0]) if len(b[0]) == 2 else b[0] for b in bagian], float); K = np.array([(b[1], b[2], b[3] if len(b) > 3 and b[3] is not None else b[2], b[4] if len(b) > 4 else 2.) for b in bagian], float); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); s = np.linspace(0, d[-1], n)
     c = (CubicSpline(d, C, bc_type='natural') if len(C) > 2 and not datar else PchipInterpolator(d, C) if len(C) > 2 else (lambda q: C[0] + (C[1] - C[0]) * (q / d[-1])[:, None]))(s); r = np.maximum(PchipInterpolator(d, K)(s), (1e-4, 1e-4, 1e-4, 1.3)); z = satuan_baris(np.gradient(c, axis=0))
-    for sisi, b in ((0, bulat[0]), (1, bulat[1])):
-        if b <= 0: continue
-        th = np.radians([14, 28, 42, 55, 67, 77, 85, 89.5]); e, w = (c[0], -z[0]) if sisi == 0 else (c[-1], z[-1]); rr = r[0] if sisi == 0 else r[-1]; c2 = e + w * b * np.sin(th)[:, None]; r2 = np.column_stack([np.maximum(rr[:3] * np.cos(th)[:, None], 1e-4), np.full(len(th), rr[3])]); c, r = (np.vstack([c2[::-1], c]), np.vstack([r2[::-1], r])) if sisi == 0 else (np.vstack([c, c2]), np.vstack([r, r2]))
-    z = satuan_baris(np.gradient(c, axis=0)); X = np.array([1., 0, 0]) - z * z[:, :1]; X = satuan_baris(X); Y = np.cross(z, X); rm = np.maximum(r[:, :3].max(1)[:-1], r[:, :3].max(1)[1:]); A = [np.ascontiguousarray(q) for q in (c, X, Y, z, r, rm)]; e = np.abs(X) * r[:, :1] + np.abs(Y) * np.maximum(r[:, 1:2], r[:, 2:3])
-    b = bebas(lambda P: _lorong(np.ascontiguousarray(P, float), *A), (c - e).min(0) - 1e-3, (c + e).max(0) + 1e-3); b.pusat = c; b.jari = r; b.ats = Y; return b
+    z = satuan_baris(np.gradient(c, axis=0)); X = np.array([1., 0, 0]) - z * z[:, :1]; X = satuan_baris(X); Y = np.cross(z, X); rm = np.maximum(r[:, :3].max(1)[:-1], r[:, :3].max(1)[1:]) * 1.02; L = np.linalg.norm(np.diff(c, axis=0), axis=1); sl = np.concatenate([[0], np.cumsum(L)]); G = np.gradient(c, sl, axis=0); H = np.gradient(r, sl, axis=0); k0, k1 = float(bulat[0]), float(bulat[1]); H[0] = 0 if k0 else H[0]; H[-1] = 0 if k1 else H[-1]; rm[0] = max(rm[0], k0); rm[-1] = max(rm[-1], k1); A = [np.ascontiguousarray(q) for q in (c, G, X, Y, r, H, L, rm)] + [k0, k1]; e = np.abs(X) * r[:, :1] + np.abs(Y) * np.maximum(r[:, 1:2], r[:, 2:3])
+    ku = np.array([c[0] - z[0] * k0, c[-1] + z[-1] * k1]); b = bebas(lambda P: _lorong(np.ascontiguousarray(P, float), *A), np.minimum((c - e).min(0), ku.min(0)) - 1e-3, np.maximum((c + e).max(0), ku.max(0)) + 1e-3); b.pusat = c; b.jari = r; b.ats = Y; b.s = sl / sl[-1]; return b
+def posisi_lorong(b, P):
+    """Letak titik P pada lorong b: (s 0..1, jarak samping x, jarak atas y) mulus."""
+    c = b.pusat; d, i = cKDTree(c).query(P); i = np.clip(i, 1, len(c) - 2); best = np.full(len(P), 1e9); S = np.zeros(len(P)); X = np.zeros(len(P)); Y = np.zeros(len(P))
+    for k in (-1, 0): a = i + k; e = c[a + 1] - c[a]; t = np.clip(((P - c[a]) * e).sum(1) / np.maximum((e * e).sum(1), 1e-15), 0, 1); q = P - c[a] - e * t[:, None]; r = (q * q).sum(1); m = r < best; best[m] = r[m]; S[m] = (b.s[a] * (1 - t) + b.s[a + 1] * t)[m]; y = b.ats[a] * (1 - t)[:, None] + b.ats[a + 1] * t[:, None]; X[m] = q[m, 0]; Y[m] = (q * y).sum(1)[m]
+    return S, X, Y
+def di_kulit(M, P, masuk=0.):
+    """Proyeksikan titik ke permukaan medan M (lalu masukkan sedalam 'masuk')."""
+    Q = tempel(np.atleast_2d(np.asarray(P, float)), M, 8, detail=False); return Q - M.normal(Q, detail=False) * masuk
+def depan_kulit(M, x, y, z0, z1, n=200):
+    """Letak z permukaan terdepan (arah +z) pada garis (x, y)."""
+    z = np.linspace(z1, z0, n); d = M.nilai(np.stack([0 * z + x, 0 * z + y, z], 1), detail=False); i = np.flatnonzero(d < 0); return z[i[0]] if len(i) else z0
 def urat(titik, jari, n=6):
     """Rantai kapsul halus lewat titik-titik (jari-jari ikut dihaluskan)."""
     T = np.asarray(titik, float); J = np.asarray(jari, float); m = len(T); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]); t = np.unique(np.concatenate([np.linspace(d[i], d[i + 1], n) for i in range(m - 1)])); P = (CubicSpline(d, T, bc_type='natural') if m > 2 else PchipInterpolator(d, T))(t); R = PchipInterpolator(d, J)(t); return rantai(P, np.maximum(R, 1e-4))
@@ -74,9 +104,9 @@ class Hewan:
     # ------------------------------------------------ bobot
     def ruas_bobot(s, nm, akhir=None, lebar=.38):
         """Tag bobot untuk rantai tulang: tiap ruas kaku, membaur di sekitar sendi. lebar = lebar baur (bagian ruas terpendek di sekitarnya) atau daftar per sendi (m)."""
-        P = [s.r.pos[n] for n in nm]; akhir = P[-1] + (P[-1] - P[-2]) if akhir is None else np.asarray(akhir, float); Q = np.array(P + [akhir]); L = np.linalg.norm(np.diff(Q, axis=0), axis=1); d = np.concatenate([[0], np.cumsum(L)]); idx = [s.r.idx[n] for n in nm]; nb = len(s.r.nama); B = [lebar * min(L[i - 1], L[i]) if np.ndim(lebar) == 0 else lebar[i - 1] for i in range(1, len(nm))]
+        P = [s.r.pos[n] for n in nm]; akhir = P[-1] + (P[-1] - P[-2]) if akhir is None else np.asarray(akhir, float); Q = np.array(P + [akhir]); L = np.linalg.norm(np.diff(Q, axis=0), axis=1); d = np.concatenate([[0], np.cumsum(L)]); idx = [s.r.idx[n] for n in nm]; B = [lebar * min(L[i - 1], L[i]) if np.ndim(lebar) == 0 else lebar[i - 1] for i in range(1, len(nm))]
         def f(V):
-            best = np.full(len(V), 1e9); t = np.zeros(len(V))
+            nb = len(s.r.nama); best = np.full(len(V), 1e9); t = np.zeros(len(V))
             for i in range(len(Q) - 1): e = Q[i + 1] - Q[i]; u = ((V - Q[i]) @ e) / max(e @ e, 1e-12); r = np.linalg.norm(V - Q[i] - np.clip(u, 0, 1)[:, None] * e, axis=1); m = r < best - 1e-9; best[m] = r[m]; t[m] = d[i] + np.clip(u[m], 0 if i else -9, 1 if i < len(Q) - 2 else 9) * L[i]
             c = [np.ones(len(V))] + [ss((t - d[i]) / (2 * B[i - 1]) + .5) for i in range(1, len(nm))] + [np.zeros(len(V))]; W = np.zeros((len(V), nb))
             for i, j in enumerate(idx): W[:, j] += np.clip(c[i] - c[i + 1], 0, 1)
@@ -95,9 +125,9 @@ class Hewan:
                 W += w[:, None] * sudah[id(t)]
             else: W[:, s.r.idx[t]] += w
         return W / np.maximum(W.sum(1, keepdims=True), 1e-9)
-    def kulit(s, M, res, segitiga, cat, tinggi=None, kepadatan=1., halus_bobot=6, sigma=None, detail_geo=False, lo=None, hi=None, bobot=None, sisa=.01, kunci_rahang=None):
+    def kulit(s, M, res, segitiga, cat, tinggi=None, kepadatan=1., halus_bobot=6, sigma=None, detail_geo=False, lo=None, hi=None, bobot=None, sisa=.01, kunci_rahang=None, fokus=()):
         """Jala kulit dari medan M (bentuk ber-tag tulang), dengan bobot halus. Relief M.geser masuk ke peta normal (dan bentuk bila detail_geo)."""
-        V, F = jala_medan(M, res, lo, hi, detail=detail_geo); V, F = kurangi(V, F, segitiga); V = tempel(V, M, 2, detail=detail_geo, maks=res); F = arah_luar(V, F, M); V, F = bersihkan(V, F, 1e-6); V, F = buang_serpihan(V, F, sisa); N = M.normal(V, h=res * .30, detail=detail_geo); G = normal_jala(V, F); q = (N * G).sum(1) < .2; N[q] = G[q]
+        V, F = jala_medan(M, res, lo, hi, detail=detail_geo); V, F = kurangi(V, F, segitiga, fokus=fokus); V = tempel(V, M, 2, detail=detail_geo, maks=res); F = arah_luar(V, F, M); V, F = bersihkan(V, F, 1e-6); V, F = buang_serpihan(V, F, sisa); N = M.normal(V, h=res * .30, detail=detail_geo); G = normal_jala(V, F); q = (N * G).sum(1) < .2; N[q] = G[q]
         W = bobot(V) if bobot else s.bobot_medan(M, V, sigma)
         if kunci_rahang is not None: W0 = W.copy(); kr = kunci_rahang(V)
         W = haluskan_bobot(W, F, halus_bobot) if halus_bobot else W
@@ -137,7 +167,7 @@ class Hewan:
                 e_awal = np.radians(90 * (1 - tt * 1.1)); V, F = [], []; na, nb_ = 15, 7; lebar = np.radians(np.linspace(-92, 92, na)); el = np.linspace(e_awal, np.radians(130), nb_); jr = [1.075, 1.095, 1.10, 1.10, 1.09, 1.08, 1.07]
                 for lp in (0, 1):
                     for i in range(nb_):
-                        for w in lebar: e0 = el[i] * np.cos(w) ** .55 if i == 0 else el[i]; e = np.array([np.sin(w), np.cos(w) * np.sin(e0) * sisi_, np.cos(w) * np.cos(e0)]); V.append(cc + R @ (e / np.linalg.norm(e)) * r * (jr[i] if lp == 0 else 1.015))
+                        for w in lebar: e0 = el[i] * max(np.cos(w), 0.) ** .55 if i == 0 else el[i]; e = np.array([np.sin(w), np.cos(w) * np.sin(e0) * sisi_, np.cos(w) * np.cos(e0)]); V.append(cc + R @ (e / np.linalg.norm(e)) * r * (jr[i] if lp == 0 else 1.015))
                 n0 = na * nb_
                 for i in range(nb_ - 1):
                     for w in range(na - 1): a_, b_, c_, d_ = i * na + w, i * na + w + 1, (i + 1) * na + w + 1, (i + 1) * na + w; F += [(a_, b_, c_), (a_, c_, d_), (n0 + a_, n0 + c_, n0 + b_), (n0 + a_, n0 + d_, n0 + c_)]
@@ -163,13 +193,24 @@ class Hewan:
         return R
     def kedipan(s, t, D, waktu=None):
         b = 0.
-        for t0 in (waktu or ([D * .27, D * .74] if D > 3 else [D * .45])): b = max(b, ss((t - t0) / .07) * ss((t0 + .20 - t) / .11))
+        for t0 in (waktu or ([D * .27, D * .74] if D > 3 else [D * .45])): b = max(b, ss((t - t0) / .10) * ss((t0 + .28 - t) / .15))
         return s.kedip(b)
     def lirik(s, x=0., y=0.): return {'mata_' + q: roty(x) @ rotx(-y) for q in s.kedip_}
-    def mulut(s, b): return {'rahang': rotx(s.buka_mulut * (b - 1))}                      # b 0 = rapat, 1 = terbuka seperti pose ikat, > 1 lebih lebar
+    def mulut(s, b): return {'rahang': rotx(s.buka_mulut * (b - 1) - getattr(s, 'rapat', 0.) * (1 - min(b, 1)))}                      # b 0 = rapat, 1 = terbuka seperti pose ikat, > 1 lebih lebar
     def tambah_klip(s, nama, D, fn, loop=True): s.klip.append((nama, D, fn, loop)); return s
-    def simpan(s, id_, nama=None, info=None):
-        d = os.environ.get('KELUAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keluar')); os.makedirs(d, exist_ok=True); r = tulis_glb(os.path.join(d, id_ + '.glb'), s.r, s.jala, s.klip, nama or s.nama, dict(nama=nama or s.nama, versi='3.0', **(info or {}))); print(id_, r); return r
+    def simpan(s, id_, nama=None, info=None, skala=1.):
+        if skala != 1:
+            for j in s.jala: j.V = j.V * skala
+            import copy; rk = copy.copy(s.r); rk.pos = {n: p * skala for n, p in s.r.pos.items()}
+            def kecil(f):
+                def g(t):
+                    W = {}
+                    for n, w in f(t).items(): w = w.copy(); w[:3, 3] *= skala; W[n] = w
+                    return W
+                return g
+            kl = [(n, D, kecil(f), l) for n, D, f, l in s.klip]
+        else: rk, kl = s.r, s.klip
+        d = os.environ.get('KELUAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keluar')); os.makedirs(d, exist_ok=True); r = tulis_glb(os.path.join(d, id_ + '.glb'), rk, s.jala, kl, nama or s.nama, dict(nama=nama or s.nama, versi='3.0', **(info or {}))); print(id_, r); return r
 def jalur_pose(kunci_, loop=None):
     """[(t, {tulang: (rx, ry, rz), 'T:tulang': (x, y, z)})] -> fungsi(t) -> (R, T) halus."""
     ts = np.array([k[0] for k in kunci_], float); nm = sorted(set().union(*[set(k[1]) for k in kunci_])); f = {}
@@ -303,8 +344,8 @@ class Kaki:
     def __init__(s, tulang, titik, tekuk): s.tl, s.P, s.tekuk = tulang, np.asarray(titik, float), tekuk; d = np.diff(s.P[:, 1:], axis=0); s.L = np.linalg.norm(d, axis=1); s.a0 = np.arctan2(d[:, 1], d[:, 0])
     def ik(s, H, U, a3, a4):
         """H = pangkal, U = sasaran ujung kaki (y, z). a3, a4 = simpangan sudut dunia ruas telapak dan jari. Hasil simpangan rotx dunia tiap ruas."""
-        d4 = s.a0[3] + a4; d3 = s.a0[2] + a3; T = np.asarray(U) - s.L[3] * np.array([np.cos(d4), np.sin(d4)]); A = T - s.L[2] * np.array([np.cos(d3), np.sin(d3)]); e = A - H; L = np.hypot(*e); L1, L2 = s.L[0], s.L[1]; mx = (L1 + L2) * .9992
-        if L > mx: e = e * mx / L; L = mx
+        d4 = s.a0[3] + a4; d3 = s.a0[2] + a3; T = np.asarray(U) - s.L[3] * np.array([np.cos(d4), np.sin(d4)]); A = T - s.L[2] * np.array([np.cos(d3), np.sin(d3)]); e = A - H; L = np.hypot(*e); L1, L2 = s.L[0], s.L[1]; ds = (L1 + L2) * .045; m0 = L1 + L2 - ds
+        if L > m0: q = m0 + ds * .985 * (1 - np.exp(-(L - m0) / ds)); e = e * q / L; L = q
         L = max(L, abs(L1 - L2) * 1.03); c = np.clip((L1 * L1 + L * L - L2 * L2) / (2 * L1 * L), -1, 1); b = np.arctan2(e[1], e[0]); a1 = b - s.tekuk * np.arccos(c); K = H + L1 * np.array([np.cos(a1), np.sin(a1)]); A2 = H + e; a2 = np.arctan2(A2[1] - K[1], A2[0] - K[0]); w = lambda q: (q + np.pi) % TAU - np.pi; return [w(a1 - s.a0[0]), w(a2 - s.a0[1]), a3, a4]
 def jejak(u, duty, S, h):
     """Lintasan ujung kaki: (z, y, ayun 0..1, bagian tapak 0..1). Fase 0 = menapak di depan."""
@@ -339,9 +380,9 @@ class Berkaki4(Hewan):
             if kd not in s.kk: continue
             dp = kd[0] == 'd'; S_ = (Sd or S) if dp else S; z, y, v, st = jejak(u + 1 - f, duty, S_, (hd or h) if dp else h); c, l, j = depan if dp else belakang; ay = 0 < v < 1; b = np.sin(np.pi * v ** .82) if ay else 0.; ak = ss((st - .70) / .30) if not ay else (1 - ss(v / .55)); cd = (-c * z / max(S_, 1e-6) if not tapak else 0.); a3 = cd + l * b * (1 - .55 * v) + (tumit * ak if tapak else 0.); a4 = j * b * (1 - .6 * v) + (.55 * ak if not tapak else 0.); out[kd] = (z + rentang[0 if dp else 1], y, a3, a4)
         return out
-    def berdiri(s, R, T=None, geser=None, tambahan=None):
-        """Pose berdiri: telapak diam di tanah; geser = {kode: (dz, dy, a3, a4)}; tambahan = rotasi sesudah IK (digabung)."""
-        R = dict(R); T = T or {}; s.pose_kaki(R, T, {k: (geser or {}).get(k, (0., 0., 0., 0.)) for k in s.kk}); R = gab(R, tambahan) if tambahan else R; return s.fk(R, T)
+    def berdiri(s, R, T=None, geser=None, tambahan=None, lepas=()):
+        """Pose berdiri: telapak diam di tanah; geser = {kode: (dz, dy, a3, a4)}; tambahan = rotasi sesudah IK (digabung); lepas = kode kaki yang tidak diatur IK."""
+        R = dict(R); T = T or {}; s.pose_kaki(R, T, {k: (geser or {}).get(k, (0., 0., 0., 0.)) for k in s.kk if k not in lepas}); R = gab(R, tambahan) if tambahan else R; return s.fk(R, T)
 def gelombang(nm, t, D, amp, sumbu_=1, k=1, fase=.5, naik=1.):
     """Ayunan berombak pada rantai tulang (ekor, leher): amp rad pangkal, bertambah 'naik' kali di ujung."""
     R = {}

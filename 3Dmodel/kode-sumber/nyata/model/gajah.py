@@ -1,0 +1,53 @@
+"""Gajah asia: kulit abu-abu berkerut, belalai lentur, gading, telinga lebar, kuku kaki. Klip: Diam, Jalan, Menyemprot (semburan air dari belalai)."""
+import sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+from mamalia import *
+h = Mamalia('Gajah'); h.sigma = .06
+D = [(.36, 1.50, .60), (.40, 1.10, .42), (.36, .48, .56), (.36, .13, .58), (.36, .02, .74)]; B = [(.30, 1.52, -.78), (.40, 1.00, -.58), (.36, .42, -.86), (.36, .12, -.82), (.36, .02, -.66)]
+h.rangka_std((1.72, -.86), (1.82, -.30), (1.78, .28), [(1.80, .74)], (1.96, 1.02), (1.58, 1.10), [(1.98, -1.28), (1.76, -1.40), (1.46, -1.45), (1.16, -1.46), (.90, -1.44)], (.32, 1.84, .46), D, B, (.30, 2.02, .98)); BL = [(1.62, 1.44), (1.34, 1.54), (1.06, 1.58), (.80, 1.58), (.56, 1.555), (.35, 1.55), (.18, 1.60)]; h.blr = h.deret('belalai', 'kepala', [np.array([0, *p]) for p in BL])
+M = Medan(); sc = [(p[0], *p[1:]) for p in [((.26, 1.62, .52), .20, .34, .34), ((.36, 1.34, .52), .225, .27, .30), ((.385, 1.08, .49), .205, .225, .245), ((.375, .80, .52), .180, .19, .20), ((.365, .52, .555), .172, .180, .180), ((.36, .28, .565), .172, .182, .172), ((.36, .12, .60), .190, .205, .185), ((.36, .035, .62), .198, .215, .190)]]
+sb = [((.24, 1.62, -.80), .20, .40, .40), ((.35, 1.32, -.76), .235, .33, .33), ((.385, 1.02, -.72), .210, .255, .255), ((.375, .74, -.76), .172, .185, .195), ((.365, .48, -.815), .160, .165, .175), ((.36, .26, -.81), .162, .172, .165), ((.36, .12, -.78), .178, .195, .180), ((.36, .035, -.76), .186, .205, .186)]
+h.tubuh(M, [((1.68, -.92), .40, .40, .44), ((1.68, -.60), .52, .52, .62), ((1.66, -.18), .60, .62, .74), ((1.66, .22), .575, .56, .72), ((1.68, .52), .46, .50, .58), ((1.70, .70), .37, .44, .48)], [((1.74, .58), .36, .42, .46), ((1.82, .84), .33, .36, .38), ((1.92, 1.00), .31, .28, .30)], sc, sb, k_badan=.06, k_leher=.12, k_kaki=.12, bulat=(.32, .16), bulat_kaki=(.08, .03), otot=[((.28, 1.74, .50), (.14, .36, .24), (.2, 0, .1), .10, 'bahu_%s'), ((.0, 2.13, -.30), (.16, .10, .55), None, .12)], lebar_sendi=.42)
+kep = lorong([((2.02, .88), .27, .24, .30), ((2.03, 1.06), .32, .27, .36), ((1.94, 1.24), .285, .235, .33), ((1.76, 1.38), .215, .20, .24), ((1.60, 1.455), .165, .150, .165)], (.12, .05)); M.tambah(kep, .08, 'kepala')
+dua(lambda sg: (M.tambah(elips((sg * .125, 2.245, 1.09), (.145, .13, .17)), .09, 'kepala'), M.tambah(elips((sg * .215, 1.72, 1.16), (.10, .22, .16), rotx(.35)), .07, 'kepala'), M.tambah(elips((sg * .150, 1.545, 1.42), (.075, .12, .075), rotx(-.55)), .05, 'kepala'), M.tambah(elips((sg * .245, 1.905, 1.25), (.062, .055, .075)), .045, 'kepala')))
+rj = [(.175, .165, .170), (.150, .135, .142), (.128, .115, .122), (.108, .097, .103), (.090, .082, .086), (.076, .070, .072), (.066, .062, .062)]; bt = [((1.74, 1.40), .19, .16, .18)] + [(BL[i], *rj[i]) for i in range(7)] + [((.13, 1.645), .058, .050, .056)]; bl = lorong(bt, (.05, .030), n=110); tg_b = h.ruas_bobot(['kepala'] + h.blr, (0, .13, 1.65), .5); M.tambah(bl, .06, tg_b); M.tambah(elips((0, .150, 1.690), (.022, .022, .036), rotx(.5)), .02, 'belalai7')
+M.tambah(lorong([((1.62, 1.08), .16, .06, .12), ((1.50, 1.24), .115, .045, .095), ((1.44, 1.36), .070, .035, .065)], (.08, .05)), .05, 'rahang'); M.kurang(urat([(-.10, 1.49, 1.30), (0, 1.475, 1.40), (.10, 1.49, 1.30)], [.012, .016, .012]), .02)
+dua(lambda sg: (M.kurang(elips((sg * .305, 1.905, 1.268), (.036, .032, .042)), .012), M.kurang(kapsul((sg * .018, .125, 1.60), (sg * .020, .115, 1.68), .013), .006)))
+ab, gl, mr = lin('#8b8681'), lin('#5d5853'), lin('#b7988c')
+def warna(P, N, px, info):
+    x, y, z = P.T; n = len(P); v = fbm(P / .5, 3, 3); w = np.tile(ab, (n, 1)) * (1 + .12 * v)[:, None]; w = campur(w, gl, ss((.7 - y) / .7) * .35 + np.clip(-N[:, 1], 0, 1) * .25); t = fbm(P / .035, 3, 9); s = np.maximum(ss((1.95 - np.linalg.norm((P - (0, 1.55, 1.50)) / (.17, .45, .25), axis=1)) / .8) * (z > 1.25), 0); w = campur(w, mr, np.clip(s * ss((t - .05) / .2), 0, .55)); s, a, b = posisi_lorong(bl, P); bk = (z > 1.40) & (y < 1.6); g = .5 + .5 * np.cos(TAU * s * 46 + 1.2 * fbm(P / .06, 2, 5)); w = w * (1 - .16 * g * bk * (np.abs(N[:, 0]) < .9))[:, None]; Q = P * np.where(x[:, None] < 0, [[-1, 1, 1]], [[1, 1, 1]]); d = np.linalg.norm((Q - (.292, 1.905, 1.268)) * (1, 1.15, 1), axis=1); w = campur(w, gl * .7, np.clip(1 - (d - .040) / .020, 0, 1) * .8); return w
+cat, tg0 = kat_kulit(warna, sk=.055, relief=.0042, kontras=.24, regang=(1, .55, 1)); bl_g = lambda P: .0045 * np.cos(TAU * posisi_lorong(bl, P)[0] * 46) * ((P[:, 2] > 1.40) & (P[:, 1] < 1.62)); lipat = lambda P: -.010 * np.exp(-(derau(P / (.34, .10, .34) + (0, 0, 3.), 6) / .10) ** 2) * ss((1.35 - P[:, 1]) / .2) * ss((P[:, 1] - .10) / .1) - .004 * (1 - np.abs(fbm(P / (.13, .26, .13) + (4., 0, 3.), 3, 8))) ** 6 * ss((P[:, 1] - 1.2) / .2)
+h.kulit(M, .0175, 17000, cat, lambda P: tg0(P) + bl_g(P) + lipat(P), halus_bobot=12, fokus=[((0, 1.5, 1.38), .75, 1.7)], sisa=.002, kepadatan=1.)
+for (P0, tl, q) in ((D, 'jari_depan_%s', 1.), (B, 'jari_belakang_%s', .95)):                       # kuku kaki
+    c = np.array([P0[4][0], 0, P0[3][2] + .035]); J = []
+    for a in (-62, -31, 0, 31, 62)[(0 if q == 1. else 0):]: t = np.radians(a); d = np.array([np.sin(t), 0, np.cos(t)]); J.append(ubah(bola((.040, .046, .018), sisi=16, baris=9), roty(t), c + d * np.array([.195, 0, .213]) * q + (0, .046, 0)))
+    h.keras(J, cat_tanduk('#c9bda6', '#a99a82', sk=.02, kasar=.55), tl, dua=True, kepadatan=.7)
+gd = [(.150, 1.50, 1.44), (.172, 1.34, 1.58), (.186, 1.22, 1.76), (.178, 1.19, 1.96), (.150, 1.24, 2.12)]; h.keras(duri(gd, .043, .010, 16, 7), cat_tanduk('#efe6d0', '#e2d4b2', sk=.05, kasar=.32, titik=gd[0], panjang=.7), 'kepala', dua=True)
+# telinga lebar (dua ruas lentur)
+def daun(sg=1):
+    U = np.linspace(0, 1, 15); th = np.linspace(0, 1, 17); ats = PchipInterpolator([0, .25, .6, .85, 1], [2.22, 2.32, 2.30, 2.20, 2.04])(U); bw = PchipInterpolator([0, .2, .45, .72, 1], [1.74, 1.56, 1.46, 1.50, 1.74])(U); V, Vd = [], []
+    for i, u in enumerate(U):
+        for t in th: y = lerp(bw[i], ats[i], t); xx = .275 + .43 * u ** .9 + .030 * np.sin(u * 7 + t * 3) * u + .05 * np.cos(np.pi * (t - .5)) * u; zz = 1.02 - .43 * u ** 1.2 + .030 * np.sin(t * 9 + u * 2) * u; tb = .016 * (1 - .55 * u); V.append((xx + tb * .7, y, zz + tb * .7)); Vd.append((xx - tb * .7, y, zz - tb * .7))
+    nu, nt = len(U), len(th); r = np.arange((nu - 1) * nt).reshape(nu - 1, nt)[:, :-1].ravel(); G = np.vstack([np.stack([r, r + 1, r + nt + 1], 1), np.stack([r, r + nt + 1, r + nt], 1)]); V, Vd = np.array(V), np.array(Vd); n0 = len(V); tp = np.concatenate([np.arange(nu) * nt, (nu - 1) * nt + np.arange(nt), (np.arange(nu) * nt + nt - 1)[::-1]]); k = np.arange(len(tp) - 1); a, b = tp[k], tp[k + 1]; F = np.vstack([G, G[:, ::-1] + n0, np.stack([a, b, b + n0], 1), np.stack([a, b + n0, a + n0], 1)]); W = np.vstack([V, Vd]); N = normal_jala(W, F); m = N[(nu // 2) * nt + nt // 2]
+    if m @ np.array([1, 0, .4]) < 0: F = F[:, ::-1].copy(); N = -N
+    return Jala(W, F, N, None)
+h.pasang('telinga2_%s', 'telinga_%s', (.48, 1.92, .84)); dn = daun(); ct, tt = kat_kulit(lambda P, N, px, info: campur(warna(P * (0, 0, 0) + (0, 1.6, 0), N, px, info), mr, np.clip(ss((fbm(P / .06, 3, 5) - .0) / .3) * ss((np.abs(P[:, 0]) - .33) / .12) * .75, 0, 1)), sk=.045, relief=.0022, kontras=.2)
+for q, sg in SISI.items(): h.b.tambah(dn if sg > 0 else cermin(dn), ct, tulang=h.ruas_bobot(['telinga_' + q, 'telinga2_' + q], np.array([.72, 1.86, .58]) * (sg, 1, 1), .7), tinggi=tt)
+e = lorong([((2.00, -1.10), .075, .07), ((1.94, -1.30), .052, .052), ((1.72, -1.41), .036, .036), ((1.40, -1.455), .025, .025), ((1.02, -1.45), .018, .018)], (.03, .02)); h.lentur(dari_medan(Medan().tambah(e), .012, 600), cat, h.ne, (0, .70, -1.43), tinggi=tg0)
+h.mata((.268, 1.905, 1.262), .034, (.90, .02, .42), iris='#6b4320', kelopak='#5d5853', tutup=.46, bawah=.32, sklera='#1a100b', besar_iris=1.1); h.rakit(1536, 1024)
+rg = np.random.default_rng(5); T_ = [np.array([rg.normal() * .008, rg.uniform(.98, 1.16), -1.452]) for _ in range(24)]; j = jumbai(T_, [(rg.normal() * .12, -1, -.25 + .5 * rg.integers(0, 2)) for _ in range(24)], .26, .018, '#1d1917', n=3, lengkung=.6, seed=7, acak=.2); h.jala.append(j.kaku(h.r.idx['ekor4']))
+# air semburan
+h.tulang('air', 'belalai7', (0, .10, 1.70)); rg = np.random.default_rng(8); bt_ = []
+for i in range(26): s = rg.random() ** .8; bt_.append(bola((.022 + .022 * rg.random(),) * 3, (rg.normal() * .11 * s, .10 + rg.normal() * .11 * s, 1.72 + .85 * s), 8, 5))
+for a in (0, 1, 2): bt_.append(pipa([(np.cos(a * 2.1) * .012 * (1 + 5 * u), .10 + np.sin(a * 2.1) * .012 * (1 + 5 * u), 1.70 + .62 * u) for u in np.linspace(0, 1, 8)],   .020, 8, skala=np.linspace(1, .5, 8)))
+ak = Jala(*(lambda g: (g.V, g.F, g.N))(gabung(bt_)), Bahan('air', '#cfe8f5', .06, 0., tembus=.55)); h.jala.append(ak.kaku(h.r.idx['air']))
+sembunyi = lambda W: {**W, 'air': W['air'] @ np.diag([1e-3, 1e-3, 1e-3, 1.])}
+def kibas(t, D_, a=.16):
+    R = {}
+    for q, sg in SISI.items(): f = .5 - .5 * np.cos(TAU * 2 * t / D_ + (0 if sg > 0 else .5)); R['telinga_' + q] = euler((0, sg * a * 1.6 * f, 0)); R['telinga2_' + q] = euler((0, sg * a * np.sin(TAU * 2 * t / D_ - .9), 0))
+    return R
+def ayun(t, D_, a=.07): return {n: euler((a * np.sin(TAU * t / D_ - .45 * i) + (.02 * i if i > 3 else 0), a * .9 * np.sin(TAU * t / D_ - .5 * i + 1), 0)) for i, n in enumerate(h.blr)}
+h.klip_diam(4., napas=.008, ekor=.14, toleh=.05, kepala=(.02, .03), extra=lambda t, u, R, T: R.update({**ayun(t, 4.), **kibas(t, 4.)})); f0 = h.klip[-1]; h.klip[-1] = (f0[0], f0[1], lambda t, f=f0[2]: sembunyi(f(t)), True)
+h.klip_jalan(2., 1.05, .13, naik=.016, goyang=.025, angguk=.05, ekor=.14, depan=(0, .30, .35), belakang=(0, .22, .3), tapak=True, tumit=.45, guling=.022, extra=lambda t, u, R, T: R.update({**ayun(t, 2., .09), **kibas(t, 2., .10)})); f1 = h.klip[-1]; h.klip[-1] = (f1[0], f1[1], lambda t, f=f1[2]: sembunyi(f(t)), True)
+def semprot(t):
+    e = jendela(t, .3, 2.75, .7); s = jendela(t, 1.15, 2.05, .12); R = {n: rotx(-a * e) for n, a in zip(h.blr, (.62, .62, .52, .42, .30, .18, .05))}; R['kepala'] = rotx(-.14 * e); R['leher1'] = rotx(-.06 * e); R['rahang'] = rotx(.12 * e); R = gab(R, kibas(t, 3., .22), gelombang(h.ne, t, 3., .14, 1, 2, .4, 1.4), h.kedipan(t, 3.), {n: euler((.012 * s * np.sin(TAU * 8 * t + i), 0, 0)) for i, n in enumerate(h.blr)}); W = h.berdiri(R, {'pinggul': np.array([0, -.004 * np.sin(TAU * t / 1.5), 0])}); k = max(s, 1e-3) * (1 + .06 * np.sin(TAU * 9 * t)); return {**W, 'air': W['air'] @ np.diag([k, k, k * (1 + .12 * np.sin(TAU * 6 * t)), 1.])}
+h.tambah_klip('Menyemprot', 3., semprot); h.simpan('gajah')

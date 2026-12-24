@@ -1,0 +1,60 @@
+"""kucing_dasar.py v3.0 - tubuh keluarga kucing (singa, harimau, kucing). Ukuran dasar = singa, tinggi bahu 1,05 m."""
+from mamalia import *
+def bangun(nama, warna, bulu=None, ks=1., mcg=1., mata_=dict(), telinga_=None, badan_=1., kaki_=1., leher_=1., iris='#c98f2d', pupil='bulat', r_mata=.0165, cakar=(.020, .0045), ekor_r=.022, ekor_pj=1., tajuk=0., hidung='#7a4a42', gigi=1., segitiga=15000, res=.0072, sigma=.022, telinga_warna=None, dalam_warna='#d9bfa3', kelopak='#5c4326', kumis_pj=.16, pipi=1., brewok=0., dada_=1., belikat=1.):
+    """ks = besar kepala; mcg = panjang moncong; badan_/kaki_/leher_ = ketebalan."""
+    h = Mamalia(nama); h.sigma = sigma; b, g, l = badan_, kaki_, leher_; e = ekor_pj
+    D_ = [(.112, .73, .42), (.125, .535, .275), (.114, .185, .335), (.114, .035, .385), (.114, .012, .470)]; B_ = [(.085, .80, -.50), (.128, .565, -.33), (.105, .275, -.665), (.105, .035, -.590), (.105, .012, -.505)]
+    kp = np.array([0, 1.005, .735]); K = lambda y, z, m=1.: (kp[1] + (y - kp[1]) * ks, kp[2] + ((z if z < .90 else .90 + (z - .90) * mcg) - kp[2]) * ks); K3 = lambda x, y, z: (x * ks, *K(y, z)); sz = lambda *r: tuple(q * ks for q in r)
+    h.rangka_std((.80, -.50), (.80, -.18), (.80, .16), [(.86, .42), (.94, .59)], kp[1:], K(.958, .815), [(.885, -.72), (.885 - .10 * e, -.72 - .15 * e), (.885 - .28 * e, -.72 - .25 * e), (.885 - .46 * e, -.72 - .29 * e), (.885 - .60 * e, -.72 - .38 * e)], (.105, .93, .33), D_, B_, K3(.078, 1.092, .775)); h.K, h.K3, h.sz, h.ks = K, K3, sz, ks
+    M = Medan(); h.tubuh(M, [((.80, -.60), .135 * b, .150, .150), ((.79, -.46), .150 * b, .172, .172), ((.778, -.26), .145 * b, .168, .165), ((.772, -.04), .160 * b, .180, .200), ((.772, .17), .170 * b, .205, .235), ((.785, .33), .150 * b, .240, .235, 1.95), ((.80, .44), .125 * b, .200, .205)],
+        [((.835, .38), .125 * l, .165 * l, .175 * l), ((.915, .55), .105 * l, .130 * l, .150 * l), ((.985, .68), .096 * l, .105 * l, .120 * l), ((1.012, .745), .090 * ks, .085 * ks, .10 * ks)],
+        [((.105, .76, .385), .062 * g, .11, .11), ((.120, .645, .335), .070 * g, .090 * g, .100 * g), ((.126, .54, .300), .062 * g, .068 * g, .078 * g), ((.121, .42, .302), .051 * g, .054 * g, .052 * g), ((.117, .30, .318), .043 * g, .045 * g, .042 * g), ((.115, .205, .332), .044 * g, .043 * g, .042 * g), ((.114, .125, .350), .043 * g, .039 * g, .037 * g), ((.114, .078, .368), .045 * g, .036 * g, .036 * g), ((.114, .046, .388), .042 * g, .032, .032)],
+        [((.090, .80, -.52), .085 * b, .15, .14), ((.120, .68, -.47), .085 * g, .150 * g, .140 * g), ((.130, .56, -.445), .068 * g, .105 * g, .100 * g), ((.122, .45, -.525), .050 * g, .062 * g, .064 * g), ((.111, .355, -.605), .038 * g, .040 * g, .046 * g), ((.105, .285, -.660), .036 * g, .036 * g, .046 * g), ((.105, .205, -.652), .034 * g, .033 * g, .036 * g), ((.105, .125, -.628), .037 * g, .034 * g, .034 * g), ((.105, .078, -.608), .041 * g, .034 * g, .033 * g), ((.105, .044, -.588), .039 * g, .030, .030)],
+        k_badan=.03, k_leher=.05, k_kaki=.04, bulat=(.115, .10), otot=[((.100 * b, .90 - .04 * (1 - belikat), .335), (.050, .155 * belikat, .095), (.30, 0, .12), .04, 'bahu_%s'), ((.118 * b, .72, .24), (.050, .095, .085), (.25, 0, 0), .04, 'bahu_%s'), ((.055, .68, .50 - .06 * (1 - dada_)), (.060, .085 * dada_ + .02, .055 * dada_ + .01), None, .05), ((.085, .84, -.50), (.085, .105, .155), (.15, 0, 0), .045, 'pinggul'), ((.128 * b, .64, -.35), (.034, .10, .085), (-.5, 0, 0), .07)])
+    h.tapak(M, 'd', .112 * g, .090, tinggi=.062, k=.012, cakar=cakar); h.tapak(M, 'b', .100 * g, .085, tinggi=.056, k=.012, cakar=cakar)
+    # kepala atas
+    kep = lorong([(K(1.022, .705), *sz(.080, .068, .085)), (K(1.034, .765), *sz(.108, .084, .095)), (K(1.030, .830), *sz(.111, .076, .090), 2.15), (K(1.006, .895), *sz(.082, .058, .058), 2.3), (K(.986, .955), *sz(.063, .046, .040), 2.5), (K(.975, 1.008), *sz(.056, .040, .034), 2.5)], (.045 * ks, .024 * ks)); h.kep = kep; kk = .022 * ks; M.tambah(kep, .035 * ks, 'kepala')
+    for q, sg in SISI.items():
+        E = lambda c, r, R=None, k=.018, tg='kepala': M.tambah(elips(np.array(K3(*c)) * (sg, 1, 1), sz(*r), R), k * ks, tg); E((.084 * pipi, .990, .835), (.036, .045, .060), None, .025); E((.050, 1.072, .885), (.030, .015, .034), rotx(.25), .016); E((.0325, .949, 1.004), (.0335, .034, .044 * mcg), None, .014); E((.056, 1.028, .905), (.024, .024, .026), None, .014)
+        if brewok: E((.098, .955, .800), (.040, .085, .050), None, .03)
+    M.tambah(elips(K3(0, .986, 1.034), sz(.032, .021, .022)), .012 * ks, 'kepala'); M.tambah(elips(K3(0, .946, 1.030), sz(.024, .020, .017)), .010 * ks, 'kepala'); h.rapat = .10 + .16 * (1 - mcg)
+    # rahang (dibuat terbuka)
+    J = h.rahang_buka(.34); rh = lorong([(J(K(.952, .800)), *sz(.070, .030, .048)), (J(K(.928, .880)), *sz(.056, .022, .040)), (J(K(.916, .945)), *sz(.044, .018, .034)), (J(K(.914, .992)), *sz(.036, .016, .030))], (.03 * ks, .020 * ks)); M.tambah(rh, .012 * ks, 'rahang'); h.rh = rh
+    for q, sg in SISI.items():
+        X = lambda *p: np.array(K3(*p)) * (sg, 1, 1); M.tambah(urat([X(.040, .938, .995), X(.050, .932, .945), X(.057, .932, .895), X(.060, .940, .850)], sz(.017, .0165, .017, .018)), .014 * ks, 'kepala'); Y_ = lambda *p: np.array(J(K3(*p))) * (sg, 1, 1); M.tambah(urat([Y_(.026, .915, .992), Y_(.040, .914, .945), Y_(.047, .918, .895), Y_(.052, .930, .850)], sz(.012, .0125, .0135, .016)), .012 * ks, 'rahang')
+    lg1 = elips(K3(0, .926, .955), sz(.040, .020, .072)); lg2 = elips(J(K3(0, .936, .945)), sz(.031, .017, .066), J.R); M.kurang(lg1, .005 * ks); M.kurang(lg2, .005 * ks); h.rongga = Medan().tambah(lg1).tambah(lg2)
+    for q, sg in SISI.items():
+        X = lambda *p: np.array(K3(*p)) * (sg, 1, 1); M.kurang(elips(X(.058, 1.030, .921), sz(.019 * r_mata / .0165, .0135 * r_mata / .0165, .019 * r_mata / .0165), rotz(sg * .16) @ roty(sg * .35)), .004 * ks); M.kurang(elips(X(.0155, .983, 1.058), sz(.0075, .0052, .010), rotz(sg * -.5)), .003 * ks); M.kurang(urat([X(.017, .980, 1.058), X(.027, .984, 1.050), X(.031, .989, 1.038)], [.0024 * ks, .0018 * ks, .0006 * ks]), .002 * ks)
+    M.kurang(kapsul(K3(0, .968, 1.060), K3(0, .934, 1.052), .0020 * ks), .003 * ks)
+    f = lambda P, N, px, info: _mulut(h, P, N, warna(h, P, N, px, info), hidung); bl = dict(sk=.0024, kontras=.34, relief=.0007); bl.update(bulu or {}); cat, tg = kat_bulu(f, kaki=lambda P: ss((.62 - P[:, 1]) / .15), panjang=10, **bl)
+    c = np.array([0, *K(.99, .92)]); h.kulit(M, res, segitiga, cat, tg, halus_bobot=8, fokus=[(c, .30 * ks, 2.1)], sisa=.004)
+    # telinga
+    t = telinga_ or dict(pj=.095, lebar=[(0, .085), (.35, .100), (.7, .082), (.92, .040), (1, .012)], cekung=[(0, 3.4), (.4, 2.5), (1, 1.3)], arah=(.40, 1, -.12), hadap=(.35, .15, 1)); a = np.array(K3(.074, 1.082, .775)); luar, dalam = telinga(a, a + satuan(t['arah']) * t['pj'] * ks, [(u, v * ks) for u, v in t['lebar']], t['cekung'], t['hadap'], .006 * ks, lentik=t.get('lentik', .08))
+    sisi_ = lambda P: np.ones(len(P)); h.keras(luar, kat_bulu(telinga_warna or (lambda P, N, px, info: warna(h, P * 0 + np.array([.05, .95, .2]), N, px, info)), sk=bl['sk'], kaki=sisi_)[0], 'telinga_%s', dua=True); h.keras(dalam, kat_bulu(lambda P, N, px, info: np.tile(lin(dalam_warna), (len(P), 1)), sk=bl['sk'] * 1.4, kaki=sisi_)[0], 'telinga_%s', dua=True)
+    h.mata(K3(.0500, 1.0295, .9055), r_mata * 1.10 * ks, (.36, .06, .93), iris=iris, pupil=pupil, kelopak=kelopak, sklera='#2b1b10', besar_iris=1.18, tutup=mata_.get('tutup', .44), bawah=mata_.get('bawah', .30), miring=mata_.get('miring', .15))
+    # gigi dan lidah
+    G = gigi; ga = [(K3(.0245, .938, .999), np.array([.001, -.037, .003]) * ks * G, .0068 * ks)] + [(K3(x, .938, 1.009 - .002 * i), np.array([0, -.009, .001]) * ks, .0034 * ks) for i, x in enumerate((.0045, .0125, .0200))] + [(K3(.036, .930, z), np.array([0, -.013, 0]) * ks, .0060 * ks) for z in (.985, .965, .945)]; h.gigi(ga, 'kepala')
+    gb = [(J(K3(.0195, .925, .986)), J.R @ np.array([.001, .034, .003]) * ks * G, .0060 * ks)] + [(J(K3(x, .923, .992)), J.R @ np.array([0, .007, .001]) * ks, .0032 * ks) for x in (.0042, .0118)] + [(J(K3(.030, .930, z)), J.R @ np.array([0, .011, 0]) * ks, .0056 * ks) for z in (.965, .945, .925)]; h.gigi(gb, 'rahang')
+    L = Medan().tambah(lorong([(J(K(.930, .860)), *sz(.022, .008, .010)), (J(K(.934, .930)), *sz(.026, .008, .010)), (J(K(.935, .985)), *sz(.020, .006, .008))], (.01 * ks, .012 * ks))); L.kurang(kapsul(J(K3(0, .944, .88)), J(K3(0, .942, .985)), .0016 * ks), .004 * ks); h.keras(dari_medan(L, .0035 * ks, 420), polos('#b8595c', .42, 0, .12, .004 * ks), 'rahang', kepadatan=.8)
+    # ekor
+    ex = [h.r.pos[n] for n in h.ne]; u = ex[-1] + (ex[-1] - ex[-2]) * .9; R_ = ekor_r; h.ujung_ekor = u; et = lorong([((.885, -.64), R_ * 2.0, R_ * 1.9), (tuple(ex[0][1:]), R_ * 1.55, R_ * 1.5), (tuple(ex[1][1:]), R_ * 1.1, R_ * 1.1), (tuple(ex[2][1:]), R_, R_), (tuple(ex[3][1:]), R_ * .95, R_ * .95), (tuple(ex[4][1:]), R_ * .9, R_ * .9), (tuple(u[1:]), R_ * .8, R_ * .8)], (.02, R_)); h.et = et; h.cat_ekor = kat_bulu(f, panjang=10, badan=1, **bl); h.lentur(dari_medan(Medan().tambah(et), R_ * .42, 1300), h.cat_ekor[0], h.ne, u, tinggi=h.cat_ekor[1])
+    # kumis
+    T_, A_ = [], []
+    for i in range(9): T_.append(K3(.050 + .006 * (i % 3), .952 + .010 * (i // 3 - 1), .998 + .010 * (i % 3))); A_.append((1, .10 * (i // 3 - 1) + .05, .18 - .10 * (i % 3)))
+    for sg in (1, -1): h.jala.append(kumis(np.array(T_) * (sg, 1, 1), np.array(A_) * (sg, 1, 1), kumis_pj * ks, lebar=.0018 * ks, seed=3).kaku(h.r.idx['kepala']))
+    return h
+def _mulut(h, P, N, w, hidung):
+    """Warna bagian dalam mulut, bibir, cuping hidung, dan bantalan telapak."""
+    r = w if isinstance(w, dict) else dict(warna=w); w = r['warna']; n = len(P); ks = h.ks; kasar = r.get('kasar', np.full(n, .86)); b = r.get('bulu', np.ones(n)); kp = P[:, 1] > .6
+    d = np.full(n, 1.); d[kp] = h.rongga.nilai(P[kp]); a = ss((.0045 * ks - d) / (.003 * ks)); w = campur(w, lin('#7d3a3c'), a); lb = np.exp(-((d - .006 * ks) / (.0035 * ks)) ** 2) * kp; w = campur(w, lin('#2a1a16'), .85 * lb); kasar = kasar * (1 - a) + .38 * a; b = b * (1 - np.maximum(a, lb))
+    y0, zc = h.K(.968, 1.030); u = (P[:, 1] - y0) / (.034 * ks); lx = .012 + .020 * np.clip(u, 0, 1) ** .8; hd = ss((lx * ks - np.abs(P[:, 0])) / (.004 * ks) + .5) * ss(u / .12 + .5) * ss((1.02 - u) / .14 + .5) * ss((P[:, 2] - zc) / (.006 * ks) + .5); w = campur(w, lin(hidung), hd); kasar = kasar * (1 - hd) + .42 * hd; b = b * (1 - hd); lh = np.hypot((np.abs(P[:, 0]) - .0165 * ks) / 1.3, P[:, 1] - h.K(.983, 1.05)[0]) / ks; w = campur(w, lin('#1a0f0d'), .85 * ss((.0065 - lh) / .003) * ss((P[:, 2] - zc) / (.004 * ks)))
+    bt = ss((-N[:, 1] - .72) / .15) * (P[:, 1] < .03); w = campur(w, lin('#3b2a26'), bt); b = b * (1 - bt); return dict(warna=w, kasar=kasar, bulu=b)
+def lingkar_mata(h, P, w, gelap='#2a1a10', terang=None):
+    """Garis gelap di sekitar mata dan bercak terang di atasnya."""
+    c = np.array(h.K3(.056, 1.029, .915)); Q = P * np.where(P[:, :1] < 0, [[-1, 1, 1]], [[1, 1, 1]]); d = np.linalg.norm((Q - c) * (1, 1.25, 1), axis=1) / h.ks; w = campur(w, lin(gelap), np.clip(1 - (d - .019) / .006, 0, 1) * .9)
+    if terang: e = np.linalg.norm((Q - c - np.array([-.002, .030, -.006]) * h.ks) * (.85, 1.5, 1), axis=1) / h.ks; e2 = np.linalg.norm((Q - c - np.array([-.002, -.024, 0]) * h.ks) * (.8, 1.7, 1), axis=1) / h.ks; w = campur(w, lin(terang), np.maximum(np.clip(1 - (e - .008) / .014, 0, 1), np.clip(1 - (e2 - .008) / .014, 0, 1)) * .62)
+    return w
+def gerak(h, diam=3., jalan=1.4, lari=.7, S=.78, S2=1.0, ekor=.14, angkat_ekor=.0, naik=.010):
+    if diam: h.klip_diam(diam, ekor=ekor, telinga=.35, toleh=.16)
+    if jalan: h.klip_jalan(jalan, S, .075, naik=naik, goyang=.05, angguk=.05, ekor=ekor, depan=(.30, 1.0, .9), belakang=(.35, .60, .8), guling=.03)
+    if lari: h.klip_jalan(lari, S2, .17, 'lompat', naik=.045, goyang=0, angguk=.16, ekor=.16, lentur=.30, nama='Lari', depan=(.45, 1.35, 1.1), belakang=(.5, .85, .9), dasar={'ekor1': (.45, 0, 0), 'ekor2': (.25, 0, 0), 'leher1': (.10, 0, 0)}, turun=.03, rentang=(.05, .06))
