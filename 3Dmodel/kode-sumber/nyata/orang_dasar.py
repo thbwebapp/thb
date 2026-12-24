@@ -103,6 +103,13 @@ def dasar_klip(g, kanan=None, kiri=None, D=4., Dj=1.10, ayun=.5, kuat=1., jalan_
 def klip_jalur(g, nama, D, kunci_, hidup=.8, tapak=True, loop=False, tinggi=None):
     """Klip dari pose kunci [(t, pose)...] + lapisan hidup."""
     f = g.jalur(kunci_); return g.klip(nama, D, lambda t: g.hidup(f(t), t, D, hidup), loop, tapak, tinggi)
+def lambai_titip(g, alat, sisi, dasar, K, D=4.4, nama='Lambai', pra=(0, .06, 0), badan=None, t_letak=.80, lambai_=2.3, buka=None, jarak=(0, 0, 0), arah=None, geser_ambil=None, **kw):
+    """Melambai untuk orang yang tangannya memegang alat: alat dititipkan dulu (g.titip), tangan yang kosong melambai, lalu alat diambil lagi.
+    K = pose saat alat tepat di tempat titipan, tanpa sasaran tangan 'sisi' (dihitung di sini); pra = jarak pendekatan sebelum dan sesudah menaruh, jarak = sisa jarak saat jari melepas supaya jari tidak menembus benda di dekatnya (m, dunia); arah = tambahan untuk g.ke_titipan (siku, telapak, jari); geser_ambil = detik alat baru ikut tangan setelah digenggam (saku: ditarik ke atas)."""
+    e = lambda v: g.pose(K, **{'tangan_' + sisi: g.ke_titipan(alat, K, geser=v, **(arah or {}))}); Kt, Kp = e(jarak), e(np.asarray(pra, float) + jarak); w_ = .08 if not np.any(jarak) else (.15 if geser_ambil is None else .24); ga = 0. if geser_ambil is None else geser_ambil; bk = buka or g.genggaman(sisi, (.25, .30, .15), (.28, .32, .16), (.32, .36, .18), (.36, .40, .20), (-.05, .02, .02), oposisi=-.10); Kb = g.pose(Kt, **{'jari_' + sisi: bk}); t0 = t_letak + .18; t1 = t0 + lambai_
+    ks = [(0, dasar), (t_letak - .24, Kp), (t_letak, Kt), (t0, Kb)] + g.kunci_lambai(Kb, lambai_, sisi, badan=badan or dasar, t0=t0, naik=.58, turun=.62, **kw)[1:] + [(t1 + .20, Kt), (t1 + .44, Kp), (D, dasar)]; f = g.jalur(ks)
+    def fn(t): P = f(t); P['_kw'] = {**P['_kw'], 'titip_' + alat: ss((t - t_letak + .02) / w_) * ss((t1 + .20 + ga - t) / w_)}; return g.hidup(P, t, D, .6)
+    return g.klip(nama, D, fn)
 def simpan(o, id_, nama, info=None):
     d = os.environ.get('KELUAR', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keluar')); os.makedirs(d, exist_ok=True); return tulis(o, os.path.join(d, id_ + '.glb'), nama, info)
 

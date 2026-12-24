@@ -24,7 +24,7 @@ def rangkak(t, dy=0.):
 def merangkak(t):
     P = rangkak(t); W = g.r.fk(P['R'], P['T']); y = min((np.einsum('ij,nj->ni', W[n][:3, :3], TT[n] - g.r.pos[n]) + W[n][:3, 3])[:, 1].min() for n in TT if n.startswith(('betis', 'kaki'))); return rangkak(t, (.010 - y) / g.k)
 g.klip('Merangkak', 1.4, merangkak, True, tapak=False)
-bk = g.genggaman('kanan', (.1, .15, .1), (.1, .15, .1), (.12, .15, .1), (.15, .2, .1), (.05, .1, .1), renggang=(.16, .03, -.08, -.2)); L = lambda x: di_lantai(g.pose(D0, badan=(.08, 0, .04), dada=(.04, 0, .03), kepala=(-.10, .10, .08), lengan_kanan=dict(depan=.4, samping=1.25, putar=-1.45, siku=1.35 + .30 * x, pronasi=.3, serong=.2 * x), jari_kanan=bk)); f2 = g.jalur([(0, A), (.6, L(-.4)), (.85, L(1)), (1.12, L(-1)), (1.39, L(1)), (1.66, L(-1)), (1.95, L(.2)), (2.6, A)]); g.klip('Lambai', 2.6, lambda t: g.hidup(f2(t), t, 2.6, .8), tapak=False)
+g.lambai(2.6, dasar=D0, badan=g.pose(D0, badan=(.08, 0, .02), dada=(.05, 0, .0), kepala=(-.10, .04, .03)), olah=di_lantai, tapak=False, ayun=.34)
 def berdiri(t):
     w = 2 * np.pi * t / 3.; b = .5 - .5 * np.cos(2 * w); return g.hidup(g.pose(geser=(.012 * np.sin(w), -.022 - .030 * b, -.010), pinggul=(.10, 0, .05 * np.sin(w)), badan=(.03, 0, -.05 * np.sin(w)), dada=(.0, 0, -.04 * np.sin(w)), kepala=(-.06, .10 * np.sin(w), .04 * np.sin(w)), kaki_kanan=dict(di=(-.115, 0., 0), ujung=(-.28, 0, 1)), kaki_kiri=dict(di=(.115, 0., .02), ujung=(.28, 0, 1)), lengan_kanan=dict(depan=.45 + .15 * np.sin(w), samping=1.0, putar=-.3, siku=.55, pronasi=.8), lengan_kiri=dict(depan=.45 - .15 * np.sin(w), samping=1.0, putar=-.3, siku=.55, pronasi=.8), **jr), t, 3., .8)
 g.klip('Berdiri', 3., berdiri, True); simpan(o, 'bayi', 'Bayi')

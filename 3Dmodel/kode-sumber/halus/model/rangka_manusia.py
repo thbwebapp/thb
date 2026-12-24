@@ -1,4 +1,4 @@
-"""Rangka manusia v2.0 (halus) - media belajar IPA. Setiap tulang dibuat dari bentuk SDF halus (bayangan mulus,
+"""Rangka manusia v2.1 (halus) - media belajar IPA. Setiap tulang dibuat dari bentuk SDF halus (bayangan mulus,
 ujung sendi membulat), dipasang kaku pada tulang rig-nya (Bagian), sehingga klip Urai/Satukan memisahkan bagian
 rangka dengan rapi tanpa permukaan yang molor. Rongga mata/hidung dan gigi = CAT (tidak ada tonjolan tempelan);
 rongga mata & hidung juga sedikit dicekungkan.
@@ -13,7 +13,7 @@ python3 rangka_manusia.py <folder_keluaran>"""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import numpy as np
 from halus import *
-from manusia_halus import pose_jalan
+from manusia_halus import pose_jalan, lambai as lambai_
 
 TUL = '#efe4c8'
 BAHAN = {n: mat(TUL, .55) for n in (
@@ -355,17 +355,10 @@ def aksi(nama, D, kunci_tulang, masuk=.45, keluar=.5):
         return gabung(o, add)
     return (nama, D, fn, False)
 
-def lambai(D=2.0):
-    w = [(i * D / 10, (.35 if i % 2 else -.35) if 2 <= i <= 8 else 0) for i in range(11)]
-    return aksi('Lambai', D, {
-        'lengan_atas_kanan': {'rz': [(0, 0), (D * .25, -2.35), (D * .75, -2.35), (D, 0)], 'rx': [(0, 0), (D * .25, -.2), (D * .75, -.2), (D, 0)]},
-        'lengan_bawah_kanan': {'rz': [(t, (-.35 + v) if 0 < t < D else 0) for t, v in w], 'rx': [(0, 0), (D * .25, .1), (D * .75, .1), (D, 0)]},
-        'tangan_kanan': {'rz': [(t, v * .45) for t, v in w]},
-        'kepala': {'rz': [(0, 0), (D * .3, .09), (D * .7, .09), (D, 0)], 'rx': [(0, 0), (D * .4, -.05), (D, 0)]},
-        'rahang': {'rx': [(0, 0), (D * .35, .12), (D * .65, .08), (D, 0)]},
-        'badan': {'rz': [(0, 0), (D * .3, .03), (D * .7, .03), (D, 0)]},
-        'bahu_kanan': {'rz': [(0, 0), (D * .25, -.08), (D * .75, -.08), (D, 0)]},
-    })
+def lambai(D=2.6):
+    """Telapak menghadap depan, siku di samping badan, lengan bawah berayun kiri-kanan."""
+    A_ = {n: m.bind[n][:3, 3] for n in m.names}; u0, f0 = A_['lengan_bawah_kanan'] - A_['lengan_atas_kanan'], A_['tangan_kanan'] - A_['lengan_bawah_kanan']
+    return lambai_({}, D, 'kanan', dasar=lambda t: pose_diam(t, 3.0), D_dasar=3.0, arah=(u0, f0, f0, (1., 0, 0)), tambahan=lambda e, t: {'rahang': (.10 * e, 0, 0)})
 
 def bicara(D=4.0):
     def fn(t):
@@ -409,4 +402,4 @@ if __name__ == '__main__':
     out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else '.', 'rangka_manusia.glb')
     print(tulis_glb(out, m, [diam(), jalan(), lambai(), bicara(), urai(), satukan()], res=.0025, segitiga=3000,
                     ground=(['kaki_kanan', 'kaki_kiri'], .075),
-                    info={'nama': 'Rangka manusia', 'versi': '2.0', 'kategori': 'pelajaran'}))
+                    info={'nama': 'Rangka manusia', 'versi': '2.1', 'kategori': 'pelajaran'}))

@@ -7,8 +7,9 @@ from tangan import *
 class Alat(Benda):
     def __init__(s, nama, grip='genggam', r=.012, bentuk=(), **kw): super().__init__(nama); s.grip, s.r, s.bentuk, s.kw = grip, r, list(bentuk), kw; s.sub = {}
     def jadi(s, ukuran=512, **kw): s.rakit(ukuran, **kw); return s
-def pakai(g, q, nama, a, tulang=None, **kw):
-    """Pasang alat ke tangan; tulang = {nama_tulang: (induk, titik koordinat alat)} untuk bagian yang bergerak sendiri (bagian dengan .tulang)."""
+def pakai(g, q, nama, a, tulang=None, lepas=False, **kw):
+    """Pasang alat ke tangan; lepas=True: seluruh alat punya tulang sendiri (bernama nama) sehingga bisa dititipkan dengan g.titip; tulang = {nama_tulang: (induk, titik koordinat alat)} untuk bagian yang bergerak sendiri (bagian dengan .tulang)."""
+    if lepas: tulang = {**(tulang or {}), nama: (None, (0, 0, 0))}; [setattr(x, 'bagian', nama) for x in a.jala if not getattr(x, 'bagian', None)]
     j = a.jala; G = g.alat(q, nama, [] if any(getattr(x, 'bagian', None) for x in j) else j, a.bentuk, a.grip, r=a.r, **{**a.kw, **kw}); A = g.A[nama]; k = g.k
     for n, (p, c) in (tulang or {}).items(): g.r.tulang(n, p or 'tangan_' + q, A['c'] + A['R'] @ np.asarray(c, float) * k)
     if any(getattr(x, 'bagian', None) for x in j):

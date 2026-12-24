@@ -98,6 +98,10 @@ class Robot(Mesin):
             if 'raih_' + q in P:
                 r = P['raih_' + q]; S_, E_, G_ = p['lengan_atas_' + q], p['lengan_bawah_' + q], p['tangan_' + q]; d1, d2, h1, _ = ik2_(S0, np.asarray(r['di'], float), np.linalg.norm(E_ - S_), np.linalg.norm(G_ - E_), r.get('kutub', (sg * .5, -.4, -1.))); R1, R2 = rk(-h1, d1, hx, satuan(E_ - S_)), rk(-h1, d2, hx, satuan(G_ - E_)); R['lengan_atas_' + q], R['lengan_bawah_' + q] = Wa.T @ R1, R1.T @ R2; Rt = r.get('tangan'); R['tangan_' + q] = np.eye(3) if Rt is None else R2.T @ (Rt if np.ndim(Rt) == 2 else euler(Rt))
             else: R['lengan_atas_' + q] = euler(P.get('lengan_' + q, (0, 0, 0))); R['lengan_bawah_' + q] = rotx(-P.get('siku_' + q, 0.)) @ roty(P.get('puntir_' + q, 0.)); R['tangan_' + q] = euler(P.get('tangan_' + q, (0, 0, 0)))
+            lb = P.get('lambai_' + q)                             # melambai: dict(e=0..1 terangkat, x=ayunan, w=susulan pergelangan); telapak menghadap DEPAN, siku di samping badan
+            if lb and lb.get('e', 1.) > 0:
+                S_, E_, G_ = p['lengan_atas_' + q], p['lengan_bawah_' + q], p['tangan_' + q]; a_, c_ = lb.get('angkat', 1.10), .06 + lb.get('x', 0.); u = np.array([sg * np.sin(a_) * .95, -np.cos(a_), np.sin(a_) * .31]); u = satuan(u); b = satuan(np.array([sg * np.sin(c_), np.cos(c_), .10])); h = np.cross(u, b); n = np.array([-sg * .10, 0, 1.]); n = satuan(n - (n @ b) * b); f0 = satuan(G_ - E_); X_ = np.array([-1., 0, 0]); n0 = np.array([-sg * 1., 0, 0])
+                R1, R2 = rk(h, u, X_, satuan(E_ - S_)), rk(h, b, X_, f0); R3 = putar(n, -sg * float(np.clip(lb.get('w', 0.), -.35, .30))) @ rk(n, b, n0, f0); e_ = min(1., lb.get('e', 1.)); e1 = min(1., lb.get('e_atas', e_)); R['lengan_atas_' + q] = slerp(R['lengan_atas_' + q], Wa.T @ R1, e1); R['lengan_bawah_' + q] = slerp(R['lengan_bawah_' + q], R1.T @ R2, e_); R['tangan_' + q] = slerp(R['tangan_' + q], R2.T @ R3, e_)
             if hasattr(s, 'jr'): R.update(P.get('jari_' + q) or s.genggam(q))
         return R, T
     def klip_(s, nama, D, f, loop=True): klip(s, nama, D, lambda t, u: s.pose(f(t, u)), loop); return s

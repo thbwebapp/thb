@@ -50,7 +50,8 @@ python3 cek_gerak.py ../../models/profesi/dokter.glb
 6. Siku dan pergelangan memakai `kerangka_anggota` (sumbu engsel mengikuti arah lengan), jadi lengan miring tetap menekuk seperti engsel.
 7. Animasi: loop memakai `gel()` (sinus periodik) atau `kunci(..., loop=D)`. Klip aksi memakai `aksi()`/`amplop()`, yang masuk dan keluar lembut dan kembali ke pose Diam. Jangan memakai lompatan nilai atau ramp linear.
 8. **Pergelangan tangan harus lurus dan alami** (permintaan pengguna 25 Desember 2026). Orang yang memegang sesuatu memakai `genggam()` dan `ik()` dari `tangan_halus.py`; jangan menulis sudut `tangan_*` dengan tangan dan jangan melonggarkan `BATAS`. Lengan bawah harus menunjuk ke alat. Bila `ik()` menulis "SASARAN TIDAK TERCAPAI", pindahkan alatnya. `python3 ../nyata/cek_tangan.py file.glb` harus menulis "pergelangan ok".
-9. Cek: `v.js` harus menunjukkan errors 0. Lihat 2 foto `render.py` (Diam dan aksi di tengah gerak). Di `cek_gerak.py`, "beda awal-akhir" untuk loop harus sekitar 0.
-10. Ukuran: orang sekitar 1,0-1,4 MB, hewan besar sekitar 1,5-1,8 MB, benda 0,5-1,2 MB. Atur dengan `segitiga=` dan `res=` di `tulis_glb`.
+9. **Melambai: telapak menghadap depan** (permintaan pengguna 25 Desember 2026). Pakai `lambai(c, sisi=...)` dari `manusia_halus.py` dengan tangan yang kosong; siku di samping badan, lengan bawah berayun kiri-kanan. Rangka lain memakai `arah=(...)`, contoh `model/rangka_manusia.py`. `../nyata/cek_tangan.py` memeriksanya.
+10. Cek: `v.js` harus menunjukkan errors 0. Lihat 2 foto `render.py` (Diam dan aksi di tengah gerak). Di `cek_gerak.py`, "beda awal-akhir" untuk loop harus sekitar 0.
+11. Ukuran: orang sekitar 1,0-1,4 MB, hewan besar sekitar 1,5-1,8 MB, benda 0,5-1,2 MB. Atur dengan `segitiga=` dan `res=` di `tulis_glb`.
 
 Konvensi: glTF 2.0, Y atas, menghadap +Z, 1 unit = 1 m, kaki di y = 0, kanan = -X, kiri = +X. Nama tulang dan klip dalam bahasa Indonesia.

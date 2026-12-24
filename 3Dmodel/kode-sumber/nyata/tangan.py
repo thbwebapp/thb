@@ -158,6 +158,33 @@ class Tangan(Gerak):
         a = s.A[nama]; q = q or a['q']; y = satuan(y); bebas_ = z is None; z = s.arah_alat(nama, y, telapak, jari) if z is None else z; z = np.asarray(z, float); z = satuan(z - (z @ y) * y); M = np.stack([np.cross(y, z), y, z], 1); Rt = M @ a['R'].T; K = s.K0[q]; e = dict(di=di, jari=Rt @ K['d'], telapak=Rt @ K['n'], ruang=ruang, titik=a['c'], **{**(dict(poros=y) if bebas_ else {}), **kw})
         if siku is not None: e['siku'] = siku
         return e
+    # ------------------------------------------------ menitipkan alat (tangan menjadi kosong, mis. untuk melambai)
+    def titip(s, nama, pada, R=None, t=(0, 0, 0)):
+        """Alat 'nama' (dipasang dengan pakai(..., lepas=True), punya tulang sendiri) dapat berpindah dari tangan ke tempat titipan: P['_kw']['titip_<nama>'] = 0 (di tangan) .. 1 (dititipkan).
+        pada = nama alat lain (R, t = letak alat ini pada koordinat alat itu, meter), nama tulang badan (R, t di pose ikat; lihat titip_saku), atau 'dunia' (R, t di ruang dunia)."""
+        a = s.A[nama]; a['titip'] = (pada, np.eye(3) if R is None else np.asarray(R, float), np.asarray(t, float))
+        def f(W, P):
+            e = float(P.get('_kw', {}).get('titip_' + nama, 0.)); H = W['tangan_' + a['q']]; R0 = H[:3, :3]
+            if e <= 0: return R0
+            R1, p1 = s.letak_titipan(nama, W); R1 = R1 @ a['R'].T; p0 = R0 @ (a['c'] - s.r.pos['tangan_' + a['q']]) + H[:3, 3]; return slerp(R0, R1, min(e, 1.)), (p1 - p0) * min(e, 1.)
+        s.gantung[nama] = f
+    def titip_saku(s, nama, x, y, ujung, masuk=.09, tebal=.0046, muka=2, tulang='dada'):
+        """Titipkan alat kecil (pena, termometer) di saku tempel: (x, y) = tengah tepi atas saku (koordinat model), ujung = koordinat Y alat pada ujung yang masuk, masuk = panjang di dalam saku (m),
+        tebal = setengah tebal alat, muka = sumbu alat yang menghadap ke luar (2 = +Z, -1 = -X). Bagian bawah alat berada di balik kain."""
+        from busana import luar
+        k = s.k; f = luar(s.o); q = np.linspace(.45, -.02, 1200) * k
+        def z(y_): d = f(np.column_stack([np.full(1200, x), np.full(1200, y_), q])); return q[int(np.argmax(d < 0))]
+        a = np.array([x, y, z(y) - (tebal - .0032) * k]); c = np.array([x, y - masuk * k, z(y - masuk * k) - (tebal + .0015) * k]); Y = satuan(c - a); F_ = satuan(np.array([0, 0, 1.]) - Y * Y[2]); R = np.stack([np.cross(Y, F_), Y, F_], 1) if muka == 2 else np.stack([-F_, Y, np.cross(-F_, Y)], 1)
+        s.titip(nama, tulang, R, a + Y * (masuk - ujung) * k); return s
+    def letak_titipan(s, nama, W):
+        """Bingkai dunia (R, asal) alat 'nama' ketika dititipkan, untuk pose dunia W."""
+        pada, R, t = s.A[nama]['titip']
+        if pada == 'dunia': return R, t * s.k
+        if pada not in s.A: H = W[pada]; return H[:3, :3] @ R, H[:3, :3] @ (t - s.r.pos[pada]) + H[:3, 3]
+        b = s.A[pada]; H = W['tangan_' + b['q']]; return H[:3, :3] @ b['R'] @ R, H[:3, :3] @ (b['c'] + b['R'] @ t * s.k - s.r.pos['tangan_' + b['q']]) + H[:3, 3]
+    def ke_titipan(s, nama, P, geser=(0, 0, 0), telapak=None, jari=None, **kw):
+        """Sasaran tangan (ik_alat, ruang dunia) supaya alat di tangan tepat di tempat titipannya pada pose P. geser = jarak tambahan di dunia (m); telapak dan jari = arah tangan bila alatnya bulat (boleh berputar di sumbu Y)."""
+        R, p = s.letak_titipan(nama, s.r.fk(P['R'], P['T'])); return s.ik_alat(nama, p / s.k + np.asarray(geser, float), R[:, 1], None if telapak is not None else R[:, 2], ruang='dunia', telapak=telapak, jari=jari, **{**dict(kaku=1.5), **kw})
 
 def _pindah(b, R, c, k):
     """Bentuk pada koordinat alat -> ruang tangan pose ikat."""
