@@ -1,5 +1,5 @@
 {
- "versi": "1.20.2",
+ "versi": "1.20.3",
  "model": [
   {
    "id": "prahara",
@@ -1554,9 +1554,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/ilmuwan.glb",
    "pratinjau": "models/profesi/ilmuwan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "becak",
@@ -1598,9 +1598,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/atlet_bulu_tangkis.glb",
    "pratinjau": "models/profesi/atlet_bulu_tangkis.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "pedagang_sayur",
@@ -1609,9 +1609,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pedagang_sayur.glb",
    "pratinjau": "models/profesi/pedagang_sayur.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "pesawat_baling",
@@ -1653,9 +1653,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/kapten_kapal.glb",
    "pratinjau": "models/profesi/kapten_kapal.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "arsitek",
@@ -1664,9 +1664,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/arsitek.glb",
    "pratinjau": "models/profesi/arsitek.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "teleskop",
@@ -1708,9 +1708,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_kayu.glb",
    "pratinjau": "models/profesi/tukang_kayu.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "dokter_hewan",
@@ -1719,9 +1719,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/dokter_hewan.glb",
    "pratinjau": "models/profesi/dokter_hewan.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "angklung",
@@ -1763,9 +1763,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pesilat.glb",
    "pratinjau": "models/profesi/pesilat.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "apoteker",
@@ -1774,9 +1774,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/apoteker.glb",
    "pratinjau": "models/profesi/apoteker.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata (perbaikan 2026-12-24)"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "neraca",
@@ -1818,9 +1818,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/wasit.glb",
    "pratinjau": "models/profesi/wasit.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "pembatik",
@@ -1829,9 +1829,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pembatik.glb",
    "pratinjau": "models/profesi/pembatik.jpg",
-   "versi": "3.0",
+   "versi": "3.1",
    "tanggal": "2026-12-24",
-   "catatan": "v3.0 nyata"
+   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
   },
   {
    "id": "kerbau",
