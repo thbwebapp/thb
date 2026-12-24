@@ -1,5 +1,5 @@
 {
- "versi": "1.21.6",
+ "versi": "1.21.7",
  "model": [
   {
    "id": "prahara",
@@ -1609,9 +1609,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pedagang_sayur.glb",
    "pratinjau": "models/profesi/pedagang_sayur.jpg",
-   "versi": "3.2.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.2.1 nyata, kumis utuh (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, kumis utuh, handuk rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "pesawat_baling",
