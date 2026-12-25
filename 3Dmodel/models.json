@@ -1,5 +1,5 @@
 {
- "versi": "1.21.7",
+ "versi": "1.21.8",
  "model": [
   {
    "id": "prahara",
@@ -850,9 +850,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penjahit.glb",
    "pratinjau": "models/profesi/penjahit.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, meteran dan celemek rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "kelinci",
@@ -927,9 +927,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/tukang_pos.glb",
    "pratinjau": "models/profesi/tukang_pos.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, tali tas dan tali pundak rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "pelukis",
@@ -938,9 +938,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pelukis.glb",
    "pratinjau": "models/profesi/pelukis.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, tali celana rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "harimau",
@@ -982,9 +982,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/fotografer.glb",
    "pratinjau": "models/profesi/fotografer.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, tali kamera tersambung (perbaikan 2026-12-25)"
   },
   {
    "id": "petugas_kebersihan",
@@ -1048,9 +1048,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/penari_tradisional.glb",
    "pratinjau": "models/profesi/penari_tradisional.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, selendang, lis leher, dan kain rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "mikroskop",
@@ -1147,9 +1147,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pustakawan.glb",
    "pratinjau": "models/profesi/pustakawan.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, tali kartu rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "satpam",
@@ -1763,9 +1763,9 @@
    "grup": "Model harian",
    "glb": "models/profesi/pesilat.glb",
    "pratinjau": "models/profesi/pesilat.jpg",
-   "versi": "3.1",
+   "versi": "3.2.2",
    "tanggal": "2026-12-24",
-   "catatan": "v3.1 nyata, pergelangan tangan alami (perbaikan 2026-12-25)"
+   "catatan": "v3.2.2 nyata, ujung sabuk rapi (perbaikan 2026-12-25)"
   },
   {
    "id": "apoteker",
