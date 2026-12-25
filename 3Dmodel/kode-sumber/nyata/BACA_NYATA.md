@@ -24,7 +24,7 @@ Saat menjalankan dua model sekaligus, pakai `NUMBA_NUM_THREADS=1` supaya cepat (
 | `panggang.py` | membuka UV dan memanggang tekstur warna, normal, dan ORM (bayangan celah, kekasaran, logam) |
 | `dasar.py`, `manusia.py` | tubuh manusia segala usia dari `data/manusia_dasar.npz`, 63 tulang, wajah, mata, kuku |
 | `rambut.py`, `topi.py` | gaya rambut dan tutup kepala |
-| `pakaian.py`, `busana.py` | baju, celana, rok, jas, rompi, celemek, kerudung, sepatu, sabuk, saku, kancing, sarung tangan; `lilit()` untuk syal dan selempang yang tidak tertembus baju, `isi_kerah()` untuk syal di atas kerah tegak |
+| `pakaian.py`, `busana.py` | baju, celana, rok, jas, rompi, celemek, kerudung, sepatu, sabuk, saku, kancing, sarung tangan; `lilit()` untuk syal dan selempang yang tidak tertembus baju, `isi_kerah()` dan `isi_kerah_lipat()` untuk kain di atas kerah, `tepi_leher()` dan `jalur_tengkuk()` untuk lis dan tali yang mengikuti lubang leher, `muka()` untuk titik jalur tepat di permukaan |
 | `gerak.py` | pose dengan IK, langkah alami, klip siap pakai |
 | `tangan.py` | genggaman otomatis: tiap ruas jari menutup sampai menyentuh alat |
 | `benda.py`, `alat.py` | benda keras (bubut, sapuan, ekstrusi, balok, SDF), bahan prosedural, alat kerja |
