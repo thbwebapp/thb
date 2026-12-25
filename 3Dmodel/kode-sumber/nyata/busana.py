@@ -1,4 +1,4 @@
-"""busana.py v3.2.2 - kelengkapan pakaian: kerah, kancing, saku, sabuk, dasi, jas, rompi, rok, celemek, kerudung, kacamata, sarung tangan,
+"""busana.py v3.2.3 - kelengkapan pakaian: kerah, kancing, saku, sabuk, dasi, jas, rompi, rok, celemek, kerudung, kacamata, sarung tangan,
 tempelan kain mengikuti badan, dan pita (tali) yang menempel pada permukaan pakaian."""
 from pakaian import *
 from benda import *
@@ -135,10 +135,10 @@ def tepi_leher(o, nama='baju'):
 def jalur_tengkuk(o, nama, geser=.010, turun=.5, depan=.02, n=9):
     """Jalur dari bahu kanan lewat tengkuk ke bahu kiri, sejajar tepi lubang leher pakaian dan bergeser 'geser' ke luar (di atas kainnya)."""
     k = o.B.k; zn = o.J['joint-neck'][2]; L = tepi_leher(o, nama); L = L[(L[:, 2] < zn + depan * k) & (np.abs(L[:, 0]) < .125 * k) & (L[:, 1] > o.B.y_bahu - .02 * k)]; a = np.arctan2(L[:, 0], -(L[:, 2] - zn)); L = L[np.argsort(a)]; a = np.sort(a); t = np.linspace(a[0], a[-1], n); P = np.stack([np.interp(t, a, _g1(L[:, c], 1.5, mode='nearest')) for c in range(3)], 1); d = P - (0, 0, zn); d[:, 1] = 0; d = satuan_baris(d); d[:, 1] = -turun; return [tuple(q) for q in P + d * geser * k]
-def lilit(o, titik, lebar, cat, nama='lilit', f=None, n=13, tebal=.003, angkat=.003, tutup=True, kepadatan=1.1, pusat_z=-.01, bobot=None, langkah=.012, mulus=1.2, bayang=None, tepat=False, benam=None):
+def lilit(o, titik, lebar, cat, nama='lilit', f=None, n=13, tebal=.003, angkat=.003, tutup=True, kepadatan=1.1, pusat_z=-.01, bobot=None, langkah=.012, mulus=1.2, bayang=None, tepat=False, benam=None, sinari=True):
     """Kain (syal, selempang) yang jatuh mengikuti lekuk badan: garis tengah dari pita(), lalu SETIAP titik melintang didorong ke luar permukaan, jadi tidak pernah tertembus.
     benam = (jarak, dalam): ujung akhir menyelam ke bawah kain sepanjang jarak terakhir (mis. masuk ke bawah kerah). tepat = kedua ujung (jalur terbuka) jatuh persis di titik pertama dan terakhir, tanpa melebar. lebar = angka, atau fungsi u (0..1 sepanjang jalur) -> lebar (untuk ujung syal yang melebar). tutup = melingkar penuh; jika tidak, kedua ujung ditutup rapat."""
-    B = o.B; k = B.k; f = f or luar(o, tempel=True); P, N = pita(o, titik, .02, tebal, '#ffffff', f=f, sinari=True, pusat_z=pusat_z, naik=.002, tutup=tutup, langkah=langkah).jalur; o.garmen.pop(); m = len(P)
+    B = o.B; k = B.k; f = f or luar(o, tempel=True); P, N = pita(o, titik, .02, tebal, '#ffffff', f=f, sinari=sinari, pusat_z=pusat_z, naik=.002, tutup=tutup, langkah=langkah).jalur; o.garmen.pop(); m = len(P)
     if tepat: s_ = np.arange(m)[:, None]; P = P + (np.asarray(titik[0]) + N[0] * .002 * k - P[0]) * np.exp(-(s_ / 2.6) ** 2) + (np.asarray(titik[-1]) + N[-1] * .002 * k - P[-1]) * np.exp(-((m - 1 - s_) / 2.6) ** 2)
     T = satuan_baris(np.roll(P, -1, 0) - np.roll(P, 1, 0) if tutup else np.gradient(P, axis=0)); Bn = satuan_baris(np.cross(N, T)); u = np.linspace(0, 1, m); L = np.array([lebar(x) for x in u]) if callable(lebar) else np.full(m, float(lebar)); v = np.linspace(-.5, .5, n); G = P[:, None] + Bn[:, None] * (v[None] * L[:, None] * k)[:, :, None]; h_ = angkat * k; md = 'wrap' if tutup else 'nearest'
     def dorong(G, tarik, h_=h_): q = G.reshape(-1, 3); d = f(q); g = lereng(f, q, .004); return (q + g * (np.maximum(h_ - d, 0) + tarik * np.clip(h_ - d, -.010 * k, 0))[:, None]).reshape(G.shape)
@@ -181,7 +181,9 @@ def kerah(o, warna='#ffffff', tinggi=.030, jatuh=(.007, .036), melebar=(.011, .0
         jt = (jatuh[0] + (jatuh[1] - jatuh[0]) * dp) * k; lb = (melebar[0] + (melebar[1] - melebar[0]) * dp) * k; vs = [.06, .22, .45, .70, .90, 1.]; dl = []
         for v in vs: p = ph + arahp * np.radians(sebar) * v * s_e; h = hf + .0035 * k * np.sin(min(v * 5, 1) * np.pi) * (v < .2) - (hf + jt) * v; r = r1 + t * 1.2 + (r0 - r1 + lb) * v ** .8 + .003 * k * np.sin(np.pi * v); X = dorong(titik(p, r, h)); dl.append(X)
         baris += [titik(ph, r1 + t * .55, hf + .0032 * k)] + dl; g = [lereng(f, X, .003) for X in dl]; e = dl[-1] - dl[-2]; e = satuan_baris(e); baris += [dl[-1] + e * t * .5 - g[-1] * t * .5] + [X - q * np.clip(f(X) * 1.05, t, .009 * k)[:, None] for X, q in zip(dl[::-1][:4], g[::-1][:4])] + [titik(ph, r1 + t * .9, hf * .72), titik(ph, r0 + t, -.004 * k)]
-    X = np.array(baris); _daun(o, X, m, up, warna, kasar, cat, nama, kepadatan, motif, tebal * k, dl if jatuh is not None else None, 6 if jatuh is not None else 4); o.titik_kerah = (X[2][0], X[2][-1], X[0][0], X[0][-1]); return X
+    X = np.array(baris); _daun(o, X, m, up, warna, kasar, cat, nama, kepadatan, motif, tebal * k, dl if jatuh is not None else None, 6 if jatuh is not None else 4); o.titik_kerah = (X[2][0], X[2][-1], X[0][0], X[0][-1])
+    if jatuh is not None: kk = o.garmen[-1]['jala'][0]['j']; gk_ = lereng(f, kk.V, .003); lk_ = (kk.N * gk_).sum(1) > .2; kk.V = kk.V + gk_ * (np.clip(.0052 * k - f(kk.V), 0, .004 * k) * lk_)[:, None]; kk.V = kk.V + gk_ * (np.clip(.0052 * k - f(kk.V), 0, .004 * k) * lk_)[:, None] # daun kerah selalu di atas baju
+    return X
 
 def _daun(o, X, m, up, warna, kasar, cat, nama, kepadatan, motif, t, dl, acu):
     """Baris-baris tertutup (q x n x 3) -> jala kerah bertutup ujung."""
@@ -194,7 +196,7 @@ def _daun(o, X, m, up, warna, kasar, cat, nama, kepadatan, motif, t, dl, acu):
         c_ = np.array(c_); u_, r_ = np.unique(c_, return_inverse=True); r_ = r_.reshape(-1, 3); fn = np.cross(V[c_[:, 1]] - V[c_[:, 0]], V[c_[:, 2]] - V[c_[:, 0]]).sum(0); luar_ = X[acu, e] - X[acu, e2]
         if fn @ luar_ < 0: fn = -fn; r_ = r_[:, ::-1]
         F = np.vstack([F, r_ + len(asl)]); asl = np.concatenate([asl, u_]); fn = satuan(fn); N = np.vstack([N, np.tile(fn, (len(u_), 1))]); a1 = satuan(np.cross(fn, (.3, .5, .8))); a2 = np.cross(fn, a1); uvc = np.column_stack([V[u_] @ a1, V[u_] @ a2]); uvt.append(uvc - uvc.min(0) + (3 + 2 * len(uvt), 0))
-    X_ = np.array([X[0]] * q).reshape(-1, 3)[asl]; V = V[asl]; Wb = B.bobot(X_ * .6 + V * .4); J, W = empat(Wb); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(X[acu], axis=0), axis=1))]); uvb = np.column_stack([np.tile(s_, q), np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=2).mean(1))]).repeat(n)]); uvb = np.vstack([uvb] + uvt); jl = []
+    X_ = np.array([X[0]] * q).reshape(-1, 3)[asl]; V = V[asl]; Wb = B.bobot(X_ * .4 + V * .6); J, W = empat(Wb); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(X[acu], axis=0), axis=1))]); uvb = np.column_stack([np.tile(s_, q), np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=2).mean(1))]).repeat(n)]); uvb = np.vstack([uvb] + uvt); jl = []
     if dl is not None: tr = cKDTree(np.vstack([dl[-1], np.array([x[0] for x in dl]), np.array([x[-1] for x in dl])])); jl = [lambda P, i: (np.abs(tr.query(P)[0] - .0050 * k), P[:, 0] + P[:, 1])]
     _daftar(o, nama, Jala(V, F, N, None, None, J, W), cat or kain(warna, kasar, motif, tuple(jl), .04, k), uv=uvb, kepadatan=kepadatan, tutup=False)
 
@@ -221,7 +223,7 @@ def dasi(o, warna='#1d2a4d', panjang=None, motif=(), f=None, kasar=.55, lebar=.0
     B = o.B; k = B.k; f = f or luar(o); ya = (o.titik_kerah[0][1] + o.titik_kerah[1][1]) / 2 if hasattr(o, 'titik_kerah') else o.J['joint-l-clavicle'][1] + .03 * k; yb = panjang or (B.y_pinggang + .01 * k); a = lebar * k / 2; ys = ya - .034 * k; P = poli_bulat([(-.013 * k, ys), (-a, yb + .042 * k), (0, yb), (a, yb + .042 * k), (.013 * k, ys)], .002 * k); tempelan(o, P, warna, .003, kasar, motif=motif, jahit=False, f=f, halus=26, nama=nama, cembung=.003, jarak=.013); K_ = poli_bulat([(-.020 * k, ya + .004 * k), (-.012 * k, ya - .040 * k), (.012 * k, ya - .040 * k), (.020 * k, ya + .004 * k)], .004 * k); tempelan(o, K_, warna, .004, kasar, motif=motif, jahit=False, f=f, halus=8, nama=nama + '_simpul', cembung=.0075, jarak=.007, angkat=.003)
     for g in o.garmen[-2:]: g['di_bawah'] = di_bawah
 
-def rok(o, warna='#2c3e63', y_hem=.30, y_atas=None, kembang=.09, lipit=0, dalam_lipit=.010, motif=(), kasar=.88, segitiga=3000, tebal=.006, longgar=.006, nama='rok', p=2.15, seed=8, relief=None, betis=1., lipat=1., tenun=.05, kepadatan=1., mulai=0., turun=0.):
+def rok(o, warna='#2c3e63', y_hem=.30, y_atas=None, kembang=.09, lipit=0, dalam_lipit=.010, motif=(), kasar=.88, segitiga=3000, tebal=.006, longgar=.006, nama='rok', p=2.15, seed=8, relief=None, betis=1., lipat=1., tenun=.05, kepadatan=1., mulai=0., turun=.35):
     """turun = untuk rok/kain sempit: seberapa jauh (m) di bawah selangkangan kain masih mengikuti paha, agar paha tidak menembus. Rok: mengikuti pinggang dan pinggul lalu jatuh mengembang. lipit = jumlah lipit keliling (0 = polos bergelombang)."""
     B = o.B; k = B.k; ya = B.y_pinggang + .012 * k if y_atas is None else y_atas; yh = y_hem * k if y_hem < 3 else y_hem; betis = 0. if yh > B.pk['kiri'][1][1] - .12 * k else betis; Y = B.Y; m = Y <= ya + .03 * k; yy = Y[m]; X, A, C = B.rx[m], B.zf[m], -B.zb[m]; yp = B.y_pinggul - .03 * k; mx = lambda a: np.where(yy < yp, np.max(a[(yy > B.y_sela - .03 * k) & (yy < B.y_pinggang)]), np.maximum.accumulate(a[::-1])[::-1]); X, A, C = [_g1(mx(a), 1.5) for a in (X, A, C)]; y1 = yp - .02 * k; M = Medan()
     def badan(P):
@@ -235,7 +237,9 @@ def rok(o, warna='#2c3e63', y_hem=.30, y_atas=None, kembang=.09, lipit=0, dalam_
     if relief: M.geser(lambda P: relief(P, B))
     def g(P): return np.maximum(np.maximum(P[:, 1] - ya, yh - P[:, 1]), np.where(B.aw(P) > .5, .05, -1.))
     jh = [lambda P, i: (np.abs(P[:, 1] - yh - .024 * k), P[:, 0] + P[:, 2]), lambda P, i: (np.abs(P[:, 1] - (ya - .033 * k)), P[:, 0] + P[:, 2])]
-    return pasang_kain(o, nama, M, g, segitiga, kain(warna, kasar, motif, tuple(jh), tenun, k), B, res=.0066, dalam=.02, hilang=.03, bobot=lambda P: B.bobot_rok(P, betis=betis, mulai=mulai), kepadatan=kepadatan, halus_bobot=3)
+    gm = pasang_kain(o, nama, M, g, segitiga, kain(warna, kasar, motif, tuple(jh), tenun, k), B, res=.0066, dalam=.02, hilang=.03, bobot=lambda P: B.bobot_rok(P, betis=betis, mulai=mulai), kepadatan=kepadatan, halus_bobot=3)
+    if yh < B.pk['kiri'][1][1] - .12 * k: sm = gm['sembunyi']; gm['sembunyi'] = lambda V: sm(V) | ((V[:, 1] > yh + .09 * k) & (V[:, 1] < B.y_pinggul) & (B.aw(V) < .3)) # rok panjang: kaki di dalamnya tidak pernah terlihat
+    return gm
 
 def celemek(o, warna='#c8322c', y_atas=None, y_bawah=None, lebar=.40, lebar_dada=.22, saku_=True, tali='#c8322c', motif=(), dada=True, kasar=.9, f=None, nama='celemek', tebal=.0026, cat=None, warna_saku=None, leher=True):
     """Celemek depan: dada + pinggang + tali leher dan tali pinggang."""
@@ -267,6 +271,7 @@ def kerudung(o, warna='#e2b84a', motif=(), panjang=.13, kasar=.86, dahi=2.05, da
     def bw(P): W = B.bobot(P); r = o.r.idx; t = ss((P[:, 1] - yl + .01 * k) / (.07 * k)); u = ss((P[:, 1] - B.y_bahu - .025 * k) / (.055 * k)) * (1 - t); H = np.zeros_like(W); H[:, r['kepala']] = t; H[:, r['leher']] = u; return W * (1 - t - u)[:, None] + H
     def smb(V): return (g(V) < -.045 * k) & ((V[:, 1] > o.J['joint-neck'][1] - .02 * k) | (M.nilai(V, detail=False) < .002))
     gm = pasang_kain(o, nama, M, g, segitiga, kain(warna, kasar, motif, (lambda P, i: (np.abs(muka(P) + .008 * k), P.sum(1)), lambda P, i: (np.abs(g(P) + .012 * k), P[:, 0])), .05, k), B, res=.0058, tebal=.003, dalam=.014, bobot=bw, sembunyi=smb, lo=lo, hi=hi, halus_bobot=3)
+    gm['menutupi'] = [x for x in o.garmen[:-1] if 'medan' in x and x['nama'] in ('baju', 'jas', 'rompi')]
     # ciput (dalaman) menutup celah di dahi
     if ciput:
         C = Medan().tambah(bebas(lambda P: Medan().tambah(tk).nilai(P) - .0035 * k, tk.lo + .02, tk.hi)); pasang_kain(o, 'ciput', C, lambda P: np.maximum(np.maximum(dahi - .42 - .10 * (P[:, 0] / jm) ** 2 - K.y(P), 0 - 1.) * jm, np.maximum((K.y(P) - dahi - 1.) * jm, (K.zt + .3 * jm - P[:, 2]))), 500, kain(ciput, .9, (), (), .04, k), B, res=.005, bobot=lambda P: np.eye(len(o.r.nama))[np.full(len(P), o.r.idx['kepala'])], kepadatan=.8)
@@ -292,8 +297,54 @@ def sarung_tangan(o, warna='#f2f0ea', sisi=('kanan', 'kiri'), panjang=.0, tebal=
         m, f_, uv = uv_buka(V, F, N); J, W = empat(B.bobot(V)); ek = keliman_uv(V, F, N, m, f_, .003 * k, .010 * k, pilih=lambda C: np.linalg.norm(C - P0, axis=1) < .06 * k); ek['J'], ek['W'] = J[m][ek['asal']], W[m][ek['asal']]; ct = polos(manset or warna, kasar, 0., .05, .01)
         o.garmen.append(dict(nama='manset_' + q, sembunyi=None, jala=[dict(j=Jala(V[m], f_, N[m], None, None, J[m], W[m]), cat=ct, uv=uv, ekor=ek)]))
 
+def tekan_lapis(o, atas, V, dalam=.012, lebar=.040):
+    """Tekan titik V (lapisan dalam) agar selalu berada 'dalam' di bawah permukaan pakaian atas; melandai dari 0 di tepi pakaian sampai penuh sejauh 'lebar', jadi tepinya tidak berubah."""
+    k = o.B.k; gv = atas['g'](V); m = gv < 0
+    if not m.any(): return V
+    q = V[m]; d = atas['medan'].nilai(q, detail=False); a = np.maximum(d + dalam * k * ss(-gv[m] / (lebar * k)), 0) * (d < .03 * k); V = V.copy(); V[m] = q - atas['medan'].normal(q, detail=False) * np.minimum(a, dalam * k * 1.5)[:, None]; return V
+def rapikan_lapis(o):
+    """Beri jarak antarlapisan (baju di bawah jas, celana di bawah baju, kaus kaki di bawah sepatu, baju di bawah kerudung, kulit di bawah semuanya) supaya tidak saling menembus saat bergerak."""
+    k = o.B.k; M = [g for g in o.garmen if 'medan' in g and 'g' in g]; pas = []
+    for g in M:
+        pas += [(g, d, .012, .040) for d in g.get('menutupi', []) if d.get('jala')]
+        if g['nama'] == 'sepatu': pas += [(g, d, .0045, .010) for d in M if d['nama'] == 'kaus_kaki']
+    for g, d, dl, lb in pas:
+        for b in d['jala']:
+            b['j'].V = tekan_lapis(o, g, b['j'].V, dl, lb)
+            if b.get('ekor'): b['ekor']['V'] = tekan_lapis(o, g, b['ekor']['V'], dl, lb)
+    for g in o.garmen:                                            # baju di bawah daun kerah ditekan supaya tidak muncul di atas kerah
+        if not g['nama'].startswith('kerah') or 'medan' in g: continue
+        for d in M:
+            if d['nama'] not in ('baju', 'jas'): continue
+            K_ = g['jala'][0]['j']; dk = d['medan'].nilai(K_.V, detail=False); m = (dk > .0008 * k) & ((K_.N * d['medan'].normal(K_.V, detail=False)).sum(1) > .2) & (np.abs(np.arctan2(K_.V[:, 0], K_.V[:, 2] - o.J['joint-neck'][2])) > np.radians(48)) # bukaan depan kerah dibiarkan
+            if not m.any(): continue
+            T_, N_ = cKDTree(K_.V[m]), K_.N[m]
+            for b in d['jala']:
+                V = b['j'].V; r, i = T_.query(V, distance_upper_bound=.016 * k); q = np.isfinite(r); e = V[q] - T_.data[i[q]]; dn = (e * N_[i[q]]).sum(1); dt = np.sqrt(np.maximum(r[q] ** 2 - dn ** 2, 0)); a = np.clip(dn + .0095 * k, 0, .012 * k) * (dt < .0075 * k); V = V.copy(); V[q] -= N_[i[q]] * a[:, None]; b['j'].V = V
+    V0 = o.V.copy(); hm = np.minimum(np.abs(o.V[:, None] - np.array([o.r.pos['tangan_' + q] for q in SISI])[None]).max(2).min(1) / (.10 * k), 1) # tangan tidak diubah
+    for g in M:
+        if not g['nama'].startswith(('sarung', 'kerudung', 'rambut', 'janggut', 'topi')): V1 = tekan_lapis(o, g, V0, .0085 if g['nama'] in ('baju', 'jas', 'rompi') else .002 if g['nama'] == 'kaus_kaki' else .0045, .024 if g['nama'] in ('baju', 'jas', 'rompi') else .016); o.V = o.V + (V1 - V0) * ((hm > .99) & (o.V[:, 1] < o.J['joint-neck'][1] - .005 * k))[:, None] # kepala, wajah, dan tangan tidak pernah diubah
+def kerah_rebah(o, nama_baju, y_ujung, lebar=.046, warna='#ffffff', kasar=.86, nama='kerah_rebah', tebal=.0042, angkat=.0042, tutup_tepi=.009):
+    """Kerah jas yang rebah mengelilingi leher: satu lembar mengikuti tepi leher pakaian dari takik kelepak kanan, lewat tengkuk, ke takik kiri."""
+    k = o.B.k; zn = o.J['joint-neck'][2]; L = tepi_leher(o, nama_baju); L = np.roll(L, -int(np.argmin(L[:, 1] - .3 * L[:, 2])), 0); m = np.flatnonzero((L[:, 1] > y_ujung) | (L[:, 2] < zn)); P = L[m[0]:m[-1] + 1]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; t = np.linspace(0, s_[-1], 40); P = np.stack([_g1(np.interp(t, s_, P[:, c]), 1.3, mode='nearest') for c in range(3)], 1); M = next(g for g in o.garmen if g['nama'] == nama_baju)['medan']; T = satuan_baris(np.gradient(P, axis=0)); r = satuan_baris((P - (0, 0, zn)) * (1, 0, 1)); N = M.normal(P + r * .012 * k, h=.004, detail=False); D = satuan_baris(np.cross(N, T)); D = D * np.sign((D * r).sum(1))[:, None]; D = np.stack([_g1(D[:, c], 2., mode='nearest') for c in range(3)], 1)
+    return lilit(o, P + D * (lebar / 2 - tutup_tepi) * k, lebar, kain(warna, kasar, (), (), .04, k), nama, f=luar(o), angkat=angkat, tebal=tebal, tutup=False, pusat_z=zn, langkah=.008, mulus=1.1, bayang=False, sinari=False)
+def pangkas_rambut(o, jala, sela=.0022):
+    """Tekan rambut yang berada di balik topi ke dalam topi (dan tepat di bawah tepinya dirampingkan) supaya tidak menembus."""
+    from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh
+    K = o.K; k = o.mm * 1000; c = np.array([0, K.ye + 1.0 * K.jm, K.zt]); sc = rs.EmbreeScene(); [TriangleMesh(sc, j.V[j.F].astype(np.float32)) for j in jala]; tk = Medan().tambah(tengkorak(o))
+    def batas(V): D_ = satuan_baris(V - c); q = np.asarray(sc.run(np.tile(c, (len(V), 1)).astype(np.float32), D_.astype(np.float32), dists=np.full(len(V), .16 * k, np.float32), query='DISTANCE')); return np.where((q > 0) & (q < .159 * k), q, 9.)
+    def tekan(V):
+        r = np.linalg.norm(V - c, axis=1); b = batas(V) - sela * k
+        for h in (.003, .006, .009, .012, .015): b = np.minimum(b, batas(V + (0, h * k, 0)) - sela * k + h * k * .45)
+        s = np.minimum(r, b) / r; return np.where((s < 1)[:, None], c + (V - c) * s[:, None], V)
+    for g in o.garmen:
+        if g['nama'] == 'rambut':
+            for b in g['jala']:
+                b['j'].V = tekan(b['j'].V)
+                if b.get('ekor'): b['ekor']['V'] = tekan(b['ekor']['V'])
 def buang_tertutup(o):
     """Buang segitiga pakaian dalam yang sepenuhnya tertutup lapisan luar."""
+    rapikan_lapis(o)
     for g in o.garmen:
         ig = next(i for i, x in enumerate(o.garmen) if x is g)
         for d in (list(g['menutupi']) + [dict(x, di_bawah=1) for x in o.garmen[:ig] if 'medan' not in x and not x['nama'].startswith(('rambut', 'kerudung', 'manset'))] if g.get('menutupi') else []):
@@ -345,7 +396,7 @@ def jas(o, warna='#f4f3ee', y_hem=None, yv=None, lengan=1.9, lapis=(), jarak=.00
         return d
     pl = lambda P, B_: .0022 * k * np.clip((P[:, 0] + tumpang * k) / (.0025 * k), 0, 1) * (1 - ss((P[:, 0] - .012 * k) / (.05 * k))) * (P[:, 2] > 0) * ss((yv - .005 * k - P[:, 1]) / (.03 * k)) * (0. if buka else 1.) + (relief(P, B_) if relief else 0.)
     g = atasan(o, warna, lengan=lengan, leher=('v', o.J['joint-l-clavicle'][1] / k - yv / k, sl), y_hem=yh, tebal=tebal, longgar=longgar, ikut=ikut, kembang=kembang, ujung_lengan=ujung_lengan, motif=motif, lapis=lapis, jarak_lapis=jarak, bobot=B.bobot_rok, potong_lain=ptl, nama=nama, segitiga=segitiga, relief=pl, kasar=kasar, tinggi_leher=.0, **kw); f = luar(o)
-    if lapel_: lapel(o, yv, .064, ys - .006 * k, lebar_lapel, warna_lapel or warna, f, nama=nama + '_lapel', kasar=kasar); H_ = ys - .006 * k - yv; kerah_jas(o, lambda t, sg: np.array([sg * (-.004 * k + .068 * k * t ** 1.08), yv + H_ * t]), warna=warna_lapel or warna, f=f, nama=nama + '_kerah', kasar=kasar, atas_t=.70)
+    if lapel_: lapel(o, yv, .064, ys - .006 * k, lebar_lapel, warna_lapel or warna, f, nama=nama + '_lapel', kasar=kasar); H_ = ys - .006 * k - yv; kerah_rebah(o, nama, yv + H_ * .70, warna=warna_lapel or warna, nama=nama + '_kerah', kasar=kasar)
     if kancing_ and n_kancing: kancing(o, [(.002 * k if buka == 0 else -(buka + .016) * k, yv - .028 * k - i * .105 * k) for i in range(n_kancing)], r=.0080, warna=kancing_, f=f, logam_=logam_kancing)
     if saku_: [saku(o, sg * .125 * k, B.y_pinggang - .075 * k, .135, .155, warna, f=f, bobot=B.bobot_rok, lancip=.0, nama=nama + '_saku', kasar=kasar) for sg in (-1, 1)]
     if saku_dada: saku(o, .092 * k, B.y_dada + .055 * k, .095, .105, warna, f=f, lancip=.0, nama=nama + '_saku2', kasar=kasar)
