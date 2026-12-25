@@ -1,5 +1,5 @@
 {
- "versi": "1.21.13",
+ "versi": "1.21.14",
  "model": [
   {
    "id": "prahara",
@@ -2071,6 +2071,17 @@
    "grup": "Model harian",
    "glb": "models/hewan/burung_unta.glb",
    "pratinjau": "models/hewan/burung_unta.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-26",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "arkeolog",
+   "nama": "Arkeolog",
+   "kategori": "profesi",
+   "grup": "Model harian",
+   "glb": "models/profesi/arkeolog.glb",
+   "pratinjau": "models/profesi/arkeolog.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-26",
    "catatan": "v3.2 nyata"
