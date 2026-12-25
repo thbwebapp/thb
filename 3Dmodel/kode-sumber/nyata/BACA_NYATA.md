@@ -55,6 +55,10 @@ g = Tangan(o); G = pakai(g, 'kanan', 'penunjuk', tongkat_tunjuk()); g.diam(4., j
 - Tubuh selalu berpakaian. Kulit di bawah pakaian dibuang dari jala.
 - Tanpa merek, lambang resmi, atau tokoh terkenal.
 
+## Pakaian berlapis
+
+`o.rakit()` menjalankan `rapikan_lapis()`: baju di bawah jas/rompi/kerudung, celana di bawah baju, kaus kaki di bawah sepatu, dan kulit di bawah pakaian ditekan sedikit supaya tidak saling menembus saat bergerak. Agar bekerja, sebut lapisan di bawahnya: `jas(o, ..., lapis=[baju, celana])`. Kepala, wajah, dan tangan tidak pernah diubah. Rambut di balik topi ditekan otomatis oleh `pangkas_rambut()`. Setelah mengubah alat ini, bangun ulang dan foto SEMUA model orang (termasuk astronaut), bukan hanya model yang sedang dikerjakan.
+
 ## Pergelangan tangan
 
 `gerak.py` (`Gerak._luwes`) menjaga pergelangan secara otomatis pada setiap `tangan_kanan`/`tangan_kiri`: letak alat tetap di `di`, sedangkan siku berputar dan arah tangan mengalah secukupnya supaya tangan tetap segaris dengan lengan bawah. Batas nyaman: 22° ke telapak, 28° ke punggung tangan, 9° ke sisi ibu jari, 17° ke sisi kelingking, telapak ke bawah 74° dan ke atas 82°.

@@ -1,6 +1,7 @@
-"""orang_dasar.py v3.2.1 - bahan bersama untuk model orang: wajah beragam, bulu wajah, motif batik, stetoskop, anting, gelang, jam, dan klip pegang alat."""
+"""orang_dasar.py v3.2.3 - bahan bersama untuk model orang: wajah beragam, bulu wajah, motif batik, stetoskop, anting, gelang, jam, dan klip pegang alat."""
 from alat import *
 import inspect
+from scipy.ndimage import gaussian_filter1d as _g1
 
 _GESER = [('nose/nose-width1', 'decr', 'incr', .45), ('nose/nose-scale-horiz', 'decr', 'incr', .35), ('nose/nose-point-width', 'decr', 'incr', .4), ('nose/nose-hump', 'decr', 'incr', .3), ('nose/nose-scale-vert', 'decr', 'incr', .35), ('mouth/mouth-scale-horiz', 'decr', 'incr', .3), ('mouth/mouth-upperlip-volume', 'decr', 'incr', .4), ('mouth/mouth-lowerlip-volume', 'decr', 'incr', .4), ('chin/chin-width', 'decr', 'incr', .4), ('chin/chin-height', 'decr', 'incr', .3), ('chin/chin-prominent', 'decr', 'incr', .3), ('eyes/l-eye-scale', 'decr', 'incr', .28), ('eyes/l-eye-trans', 'in', 'out', .25), ('eyes/l-eye-eyefold', 'down', 'up', .4), ('cheek/l-cheek-volume', 'decr', 'incr', .4), ('cheek/l-cheek-bones', 'decr', 'incr', .35), ('head/head-scale-horiz', 'decr', 'incr', .3), ('eyebrows/eyebrows-trans', 'down', 'up', .35), ('ears/l-ear-scale', 'decr', 'incr', .3)]
 def wajah(seed, bentuk=None, anak=False, **over):
@@ -21,7 +22,7 @@ def janggut(o, jenis='kumis', warna=None, tebal=1., lebar=1.):
     def cat_kulit(P, N, px, info, c): a = np.clip(.5 - (dr(P) + .10 * jm * (derau(P / (.0022 * k), 3))) / (.22 * jm), 0, 1) * (N[:, 2] > -.4) * (contoh(o.d['topeng_lips'], info['uv0']) < .3); c['warna'] = campur(c['warna'], w * 1.0, (.42 if jenis == 'tipis' else .72) * a); c['kasar'] = np.maximum(c['kasar'], .62 * a); return c
     o.wajah.append(cat_kulit)
     if jenis == 'tipis': return
-    tk = tengkorak(o); tipis = jenis == 'kumis'; T = {'kumis': .10, 'kumis_tebal': .19, 'jenggot': .30, 'lebat': .40}[jenis] * jm * tebal; ar = lambda P: np.arctan2(P[:, 0], K.y(P) * jm - (ym + 1.1) * jm)
+    tk = tengkorak(o); tipis = jenis in ('kumis', 'kumis_tebal'); T = {'kumis': .10, 'kumis_tebal': .19, 'jenggot': .30, 'lebat': .40}[jenis] * jm * tebal; ar = lambda P: np.arctan2(P[:, 0], K.y(P) * jm - (ym + 1.1) * jm)
     def helai(P): x = P[:, 0] / jm; y = K.y(P); u = np.where(d_kumis(P) < d_dagu(P), x * 9 + y * 3 * np.sign(x), ar(P) * 9); v = np.where(d_kumis(P) < d_dagu(P), y * 1.4 - np.abs(x) * .8, np.hypot(x, y - ym - 1)); return bukit(np.stack([u * 2.2, v * .9, u * 0], 1), 2, 4)
     def fn(P): j = -dr(P) / jm; t = T * ss(np.clip(j / (.13 if tipis else .34), 0, 1)) * (1. + .35 * ss((ym - 1.3 - K.y(P)) / .8) * (jenis == 'lebat')); return Medan().tambah(tk).nilai(P) - t - .0011 * k * (helai(P) - .5) * ss(j / .2) + (.0003 if tipis else .0008) * k
     lo, hi = K.titik(-2.9, ym - 3.0, -.2), K.titik(2.9, ym + 3.0, 4.2); M = Medan().tambah(bebas(fn, lo, hi)); V, F = jala_medan(M, (.0013 if tipis else .0026) * k, lo, hi); V, F = potong(V, F, lambda P: np.maximum(dr(P) + .02 * jm, -(Medan().tambah(tk).nilai(P)) - .0004 * k)); V, F = bersihkan(V, F)
@@ -44,7 +45,14 @@ def jam_tangan(o, sisi='kiri', tali='#26282c', muka='#f2f0e8', u=1.90):
 def stetoskop(o, warna='#3a3f46', f=None):
     """Stetoskop melingkar di leher: selang karet, kepala logam di dada kanan, tangkai telinga di dada kiri."""
     B = o.B; k = B.k; f = f or luar(o, tempel=True); zn = o.J['joint-neck'][2]; yl = o.J['joint-neck'][1]; yd = B.y_dada; T = [(-.050 * k, yd - .035 * k, .20), (-.066 * k, yd + .04 * k, .19), (-.082 * k, B.y_bahu + .030 * k, zn + .075 * k), (-.080 * k, yl + .014 * k, zn - .030 * k), (0, yl + .004 * k, zn - .10 * k), (.080 * k, yl + .014 * k, zn - .030 * k), (.082 * k, B.y_bahu + .030 * k, zn + .075 * k), (.060 * k, yd + .045 * k, .19)]
-    j = pita(o, T, .0088, .0088, sisi=9, f=f, naik=.0065, bahan=Bahan('selang', warna, .45), sinari=True, pusat_z=zn, rapat=1.6); P, N = j.jalur; bh = Bahan('logam_stetoskop', '#c3c8cd', .2, 1.); n = N[0]; R = bingkai((0, 1, 0), n); benda_tempel(o, [bubut([(0, -.002 * k), (.0200 * k, -.002 * k), (.0215 * k, .001 * k), (.0205 * k, .006 * k), (.0140 * k, .0090 * k), (.0100 * k, .0130 * k), (0, .0140 * k)], 26, sumbu=(0, 0, 1))], bh, P[0] + (0, -.018 * k, 0) - n * .004 * k, R)
+    kj = next((b['j'] for g_ in o.garmen if g_['nama'].endswith('_kerah') for b in g_['jala'] if hasattr(b['j'], 'jalur')), None)
+    if kj is not None: # jas: selang berbaring di atas kerah jas, lalu turun di atas kelepak
+        Q, Nq = kj.jalur; m = Q[:, 1] > B.y_bahu + .022 * k; Q, Nq = Q[m], Nq[m]; Q, Nq = (Q, Nq) if Q[0, 0] < 0 else (Q[::-1], Nq[::-1]); a_ = np.linspace(0, len(Q) - 1, 9).astype(int); dp = lambda L_: (lambda S_, N_: [tuple(s_ + n_ * .0062 * k) for s_, n_ in zip(S_, N_)])(*di_depan(o, L_, f)); T = dp([(-.050 * k, yd - .035 * k), (-.062 * k, yd + .02 * k), (-.074 * k, yd + .07 * k)]) + [tuple(q) for q in Q[a_] + Nq[a_] * .0125 * k] + dp([(.074 * k, yd + .09 * k), (.060 * k, yd + .045 * k)])
+    if kj is not None:
+        P = haluskan_jalur(T, 8); 
+        for _ in range(8): P = np.stack([_g1(P[:, c], 2., mode='nearest') for c in range(3)], 1); P = P + lereng(f, P, .004) * np.clip(.0052 * k - f(P), 0, .006 * k)[:, None]
+        T = P
+    j = pita(o, T, .0088, .0088, sisi=9, f=f, naik=.0065, bahan=Bahan('selang', warna, .45), sinari=kj is None, pusat_z=zn, rapat=1.6, proyek=kj is None, halus=8 if kj is None else 0); P, N = j.jalur; N = lereng(f, P, .006 * k) if N is None else N; bh = Bahan('logam_stetoskop', '#c3c8cd', .2, 1.); n = N[0]; R = bingkai((0, 1, 0), n); benda_tempel(o, [bubut([(0, -.002 * k), (.0200 * k, -.002 * k), (.0215 * k, .001 * k), (.0205 * k, .006 * k), (.0140 * k, .0090 * k), (.0100 * k, .0130 * k), (0, .0140 * k)], 26, sumbu=(0, 0, 1))], bh, P[0] + (0, -.018 * k, 0) - n * .004 * k, R)
     e, n = P[-1], N[-1]
     for sg in (-1, 1): Q = haluskan_jalur([e, e + np.array([sg * .012, -.022, .0]) * k, e + np.array([sg * .020, -.055, .0]) * k, e + np.array([sg * .014, -.088, .0]) * k, e + np.array([sg * .004, -.100, .004]) * k], 5); D_ = f(Q); g = lereng(f, Q, .004); Q = Q + g * np.maximum(.0052 * k - D_, 0)[:, None]; q = sapu(Q, lingkaran(.0024 * k, 8)); q.bahan = bh; J, W = empat(B.bobot(Q[2][None])); q.J, q.W = np.tile(J, (len(q.V), 1)), np.tile(W, (len(q.V), 1)); o.jala.append(q); t = bola(.0052 * k, Q[-1], 10, 7); t.bahan = Bahan('ujung_telinga', '#1d1f22', .6); t.J, t.W = np.tile(J, (len(t.V), 1)), np.tile(W, (len(t.V), 1)); o.jala.append(t)
 

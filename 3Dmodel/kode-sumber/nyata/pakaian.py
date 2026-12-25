@@ -1,4 +1,4 @@
-"""pakaian.py v3.0 - pakaian nyata dari medan jarak tubuh: kaus, kemeja, jas, celana, rok, sepatu, dan pelengkap.
+"""pakaian.py v3.2.3 - pakaian nyata dari medan jarak tubuh: kaus, kemeja, jas, celana, rok, sepatu, dan pelengkap.
 Setiap pakaian = permukaan sendiri dengan keliman (tepi bergulung), lipatan kain, jahitan, dan bobot kulit dari tubuh."""
 from rambut import *
 from medan import _kisi
@@ -157,7 +157,7 @@ def atasan(o, warna='#3d74b8', lengan=.55, leher=('bulat', .0), y_hem=None, teba
         return q
     def jh(P, info):                                                # jahitan keliman
         U, _, A = B.lengan(P); L = np.linalg.norm(B.p['kiri'][1] - B.p['kiri'][0]); a = B.aw(P); return np.where(a > .5, np.abs((U - lengan) * L + .018 * k), np.abs(yh - P[:, 1] + .020 * k) if not masuk else 1.), P[:, 0] + P[:, 2]
-    gm = pasang_kain(o, nama, M, g, segitiga, kain(warna, kasar, motif, (jh,) + tuple(jahit), tenun, k), B, kepadatan=kepadatan, bobot=bobot, res=res, hilang=.058); gm['menutupi'] = list(lapis); return gm
+    gm = pasang_kain(o, nama, M, g, segitiga, kain(warna, kasar, motif, (jh,) + tuple(jahit), tenun, k), B, kepadatan=kepadatan, bobot=bobot, res=res, hilang=.058); gm['menutupi'] = list(lapis); gm['sembunyi'] = lambda X: (g(X) < -np.where(B.aw(X) > .45, .058, .028) * k) & (M.nilai(X, detail=False) < .004 * k); return gm
 
 def celana(o, warna='#2f3e5c', y_hem=None, tebal=.0065, lurus=.5, ujung=.062, y_atas=None, motif=(), jahit=(), lipat=1., segitiga=2900, kasar=.88, nama='celana', tambah=None, relief=None, saku=True, tenun=.06, kepadatan=1., longgar=0., resleting=True, tumpuk=1.):
     """Celana panjang/pendek. lurus 0..1 = seberapa lurus jatuhnya di bawah lutut, ujung = jari-jari lubang kaki."""
@@ -193,7 +193,7 @@ def telapak(o, B):
 
 def sepatu(o, jenis='kets', warna='#f0efe9', warna2='#3a63b0', sol='#f4f3ee', tali='#ffffff', tinggi=None, segitiga=1500, kasar=.6, nama='sepatu', kepadatan=1.25):
     """jenis: 'kets', 'pantofel', 'bot', 'datar' (selop/balet), 'sandal', 'karet' (bot karet)."""
-    B = o.B if hasattr(o, 'B') else Busana(o); o.B = B; k = B.k; ks = telapak(o, B); sl = o.sol; a = B.pk['kiri'][2]; uj = o.r.pos['ujung_kaki_kiri']; tum = min(o.V[:, 2][o.V[:, 1] < .08 * k]) ; ujz = max(o.V[:, 2][o.V[:, 1] < .06 * k]); arah = satuan((uj - a) * (1, 0, 1)); th = np.arctan2(arah[0], arah[2]); tk = {'kets': .0065, 'pantofel': .0045, 'bot': .0075, 'datar': .0035, 'sandal': .004, 'karet': .009}[jenis] * k; L = ujz - tum
+    B = o.B if hasattr(o, 'B') else Busana(o); o.B = B; k = B.k; ks = telapak(o, B); sl = o.sol; a = B.pk['kiri'][2]; uj = o.r.pos['ujung_kaki_kiri']; tum = min(o.V[:, 2][o.V[:, 1] < .08 * k]) ; ujz = max(o.V[:, 2][o.V[:, 1] < .06 * k]); arah = satuan((uj - a) * (1, 0, 1)); th = np.arctan2(arah[0], arah[2]); tk = {'kets': .0065, 'pantofel': .0045, 'bot': .0075, 'datar': .0035, 'sandal': .004, 'karet': .009}[jenis] * k + .004 * k * any(g_['nama'] == 'kaus_kaki' for g_ in o.garmen); L = ujz - tum
     def lok(P):                                                   # koordinat kaki: x ke luar, z ke depan (0 tumit .. 1 ujung)
         sg = np.sign(P[:, 0]); X = np.abs(P[:, 0]) - a[0]; Z = P[:, 2] - a[2]; x = X * np.cos(th) - Z * np.sin(th); z = X * np.sin(th) + Z * np.cos(th); return x, (z - (tum - a[2])) / L, sg
     kf = Medan().tambah(ks); hak = {'pantofel': .012, 'bot': .012, 'datar': .004}.get(jenis, .0) * k
@@ -210,7 +210,7 @@ def sepatu(o, jenis='kets', warna='#f0efe9', warna2='#3a63b0', sol='#f4f3ee', ta
         x, z, _ = lok(P); y = P[:, 1]
         if jenis == 'kets': return y - (yb - .020 * k * np.exp(-((z - .30) / .10) ** 2) + .012 * k * np.exp(-((z - .02) / .06) ** 2) + .010 * k * ss((z - .38) / .08))
         if jenis == 'pantofel': return y - (yb - .014 * k * np.exp(-((z - .24) / .12) ** 2) + .006 * k * np.exp(-((z - .0) / .06) ** 2))
-        if jenis == 'datar': return np.maximum(y - yb, np.minimum(np.minimum((.76 - z) * L, (z - .16) * L), (.036 * k - np.abs(x))) * 1.0 + np.minimum(0, (y - sl - .030 * k)))
+        if jenis == 'datar': return np.maximum(y - yb, (1 - np.sqrt(((z - .46) / .31) ** 2 + (x / (.040 * k)) ** 2)) * .036 * k + np.minimum(0, (y - sl - .028 * k)))
         if jenis == 'sandal': return y - yb
         return y - yb
     def bobot_kaki(P): W = B.bobot(P); return W
@@ -231,6 +231,7 @@ def sepatu(o, jenis='kets', warna='#f0efe9', warna2='#3a63b0', sol='#f4f3ee', ta
     U.geser(rel); gs = []
     if jenis != 'sandal':
         gs.append(pasang_kain(o, nama, U, lambda P: np.maximum(leher_sp(P), ty - .006 * k - P[:, 1]), segitiga, cat_atas, B, res=.0040, tebal=.0035, dalam=.014, hilang=.012, kepadatan=kepadatan, lo=lo, hi=hi, halus_bobot=2, tepi=lambda C: C[:, 1] > ty + .012 * k))
+    if jenis == 'karet' and any(g_['nama'] == 'celana' and (g_['g'](np.array([[a[0], yb + .012 * k, a[2]]])) < 0).all() for g_ in o.garmen): sm = gs[0]['sembunyi']; gs[0]['sembunyi'] = lambda V: sm(V) | (V[:, 1] < yb + .02 * k) # bot di bawah celana: kaki di dalamnya tidak digambar
     gs.append(pasang_kain(o, nama + '_sol', S, lambda P: np.full(len(P), -1.), 700, cat_sol, B, res=.0040, hilang=9., kepadatan=.8, lo=lo, hi=np.array([hi[0], ty + .02, hi[2]]), sembunyi=lambda V: (V[:, 1] < ty - .001) & (garis_tapak(V) < lebar_sol) if jenis != 'sandal' else np.zeros(len(V), bool)))
     if jenis in ('kets', 'bot') and tali:                         # tali sepatu: silang
         from bentuk_putar import Kawat
@@ -249,4 +250,4 @@ def sepatu(o, jenis='kets', warna='#f0efe9', warna2='#3a63b0', sol='#f4f3ee', ta
 def kaus_kaki(o, warna='#f2f2ee', tinggi=.20, garis=None, nama='kaus_kaki', segitiga=700):
     B = o.B if hasattr(o, 'B') else Busana(o); o.B = B; k = B.k; M = Medan().tambah(bebas(lambda P: Medan().tambah(B.kisi).nilai(P) - .0030 * k, B.kisi.lo + .05, B.kisi.hi - .05)); yt = tinggi * k + o.sol; M.geser(lambda P: .0006 * k * np.sin(np.arctan2(np.abs(P[:, 0]) - B.pk['kiri'][2][0], P[:, 2]) * 46) + .0016 * k * (bukit(np.stack([P[:, 0] * 0, P[:, 1] / (.035 * k), P[:, 2] * 0], 1) + derau(P / (.05 * k), 1)[:, None] * .4, 2, 3) - .5) * np.clip((B.pk['kiri'][2][1] + .06 * k - P[:, 1]) / (.06 * k), 0, 1))
     mt = [(lambda P, i, y=y, h=h: np.abs(P[:, 1] - y * k - o.sol) - h * k, w) for y, h, w in (garis or [])]
-    return pasang_kain(o, nama, M, lambda P: np.maximum(P[:, 1] - yt, o.sol + .030 * k - P[:, 1]), segitiga, kain(warna, .95, mt, (), .05, k), B, res=.0046, tebal=.002, dalam=.008, kepadatan=.8, tepi=lambda C: C[:, 1] > yt - .02, lo=np.array([-.4, 0, -.3]), hi=np.array([.4, yt + .03, .4]))
+    gm = pasang_kain(o, nama, M, lambda P: np.maximum(P[:, 1] - yt, o.sol + .030 * k - P[:, 1]), segitiga, kain(warna, .95, mt, (), .05, k), B, res=.0046, tebal=.002, dalam=.008, kepadatan=.8, tepi=lambda C: C[:, 1] > yt - .02, lo=np.array([-.4, 0, -.3]), hi=np.array([.4, yt + .03, .4])); gm['jala'][0]['tutup'] = False; return gm

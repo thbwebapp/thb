@@ -1,4 +1,4 @@
-"""topi.py v3.0 - tutup kepala: peci, topi pet, topi dinas berpet keras, helm proyek, topi koki, caping, topi ember, baret, helm pemadam, ikat kepala, topi perawat.
+"""topi.py v3.2.3 - tutup kepala: peci, topi pet, topi dinas berpet keras, helm proyek, topi koki, caping, topi ember, baret, helm pemadam, ikat kepala, topi perawat.
 Semua mengikuti ukuran kepala (Kepala) dan ditempel kaku pada tulang 'kepala'."""
 from busana import *
 
@@ -40,7 +40,7 @@ class Topi(Benda):
     """Kumpulan bagian topi -> dipanggang bersama atlas kecil sendiri lalu ditempel ke kepala."""
     def __init__(s, o): super().__init__('topi'); s.o = o; s.K = _kep(o)
     def pasang_(s, ukuran=512, **kw):
-        s.rakit(ukuran, dua_sisi=True, **kw)
+        s.rakit(ukuran, dua_sisi=True, **kw); pangkas_rambut(s.o, s.jala)
         for j in s.jala: j.kaku(s.o.r.idx['kepala']); s.o.jala.append(j)
         return s
 
@@ -108,7 +108,7 @@ def baret(o, warna='#b3252b', y=1.62, geser=.75):
     a, b, c = ukur_kepala(o, y, .20); t = Topi(o); K = o.K; jm = K.jm; g = geser; H_ = max(1., (K.atas - y + .12) / 1.35); br = [(y - .05, a - .05, b - .05, c), (y, a, b, c), (y + .26, a, b, c)] + [(y + .26 + dy * H_, a * s_, b * s_, c - .12 * q, (lambda ph, q=q: (g * q * .5 * np.clip(np.sin(ph), -1, 1) * 1.0 + .03 * np.sin(5 * ph) * q, -.55 * q * np.sin(ph)))) for dy, s_, q in ((.12, 1.14, .35), (.34, 1.26, .7), (.62, 1.24, .9), (.86, 1.08, 1.), (1.02, .76, .9), (1.08, .40, .7), (1.09, .1, .5))]
     t.tambah(kulit_topi(o, br, 56, miring=-.10), kain(warna, .95, (), (), .09, jm / .031)); t.tambah(pipa(np.array([(0 + .16, y + .24 + 1.09 * H_, c - .06), (.17, y + .40 + 1.09 * H_, c - .06), (.20, y + .54 + 1.09 * H_, c - .05)]) * jm + (0, K.ye, 0), .035 * jm, 7), kain(warna)); t.pasang_(384); return t
 def helm_pemadam(o, warna='#e9b81f', y=1.50, lencana_='#c0c5ca', lis='#b8322c'):
-    a, b, c = ukur_kepala(o, y, .42); t = Topi(o); K = o.K; jm = K.jm; h = max(2.2, K.atas - y + .42); ek = lambda A: (lambda ph: (A * np.clip(-np.cos(ph), 0, 1) ** 1.5 + .35 * np.clip(np.cos(ph), 0, 1) ** 2, -.32 * np.clip(-np.cos(ph), 0, 1) ** 1.5 * (A > .1) - .16 * np.clip(np.cos(ph), 0, 1) ** 2)); br = [(y - .06, a + .02, b + .02, c), (y - .24, a + .85, b + .95, c, ek(1.15)), (y - .15, a + .90, b + 1.0, c, ek(1.15)), (y + .0, a + .42, b + .46, c, ek(.4)), (y + .20, a + .06, b + .06, c)]
+    a, b, c = ukur_kepala(o, y, .42); t = Topi(o); K = o.K; jm = K.jm; h = max(2.2, K.atas - y + .42); ek = lambda A: (lambda ph: (A * np.clip(-np.cos(ph), 0, 1) ** 1.5 + .35 * np.clip(np.cos(ph), 0, 1) ** 2, -.32 * np.clip(-np.cos(ph), 0, 1) ** 1.5 * min(A / 1.15, 1) - .16 * np.clip(np.cos(ph), 0, 1) ** 2)); br = [(y - .06, a + .02, b + .02, c), (y - .24, a + .85, b + .95, c, ek(1.15)), (y - .15, a + .90, b + 1.0, c, ek(1.15)), (y + .0, a + .42, b + .46, c, ek(.4)), (y + .20, a + .06, b + .06, c)]
     for x in np.radians([10, 22, 34, 46, 58, 69, 79, 86]): s_ = np.cos(x) ** .60; br.append((y + .20 + (h - .20) * np.sin(x), (a + .05) * s_, (b + .05) * s_, c, lambda ph, s_=s_, x=x: (0., (.20 * np.exp(-((np.sin(ph) * (a + .04) * s_) / .17) ** 2) + .07 * np.exp(-((np.cos(ph + .0) * (b + .04) * s_) / .15) ** 2)) * ss(np.sin(x) * 2.2))))
     j = kulit_topi(o, br, 96, miring=-.07); t.tambah(j, polos(warna, .30, 0., .03, .03, [(lambda P, i: np.abs(P[:, 1] - K.ye - (y + .38) * jm + (P[:, 2] - K.zt) * -.07) - .10 * jm, lis, .35)])); al = kulit_topi(o, [(y - .06, a + .02, b + .02, c), (y + .5, a, b, c), (y + 1.5, a * .7, b * .7, c), (y + 1.9, .2, .2, c)], 32, miring=-.07); t.tambah(al, polos('#222222', .9))
     if lencana_: P = poli_bulat([(-.62, .75), (-.72, .1), (0, -.62), (.72, .1), (.62, .75), (0, .95)], .12) * jm; t.tambah(ubah(ekstrusi(P, .10 * jm, .04 * jm), rotx(-.22), (0, K.ye + (y + 1.25) * jm, (c + b + .10) * jm)), logam(lencana_, .3, motif=[(lambda P_, i: np.abs(d_poli(P_[:, 0], P_[:, 1] - K.ye - (y + 1.25) * jm, P) + .12 * jm) - .025 * jm, '#7a1e1c', .5, 0.)]))
