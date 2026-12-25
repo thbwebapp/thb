@@ -1,5 +1,5 @@
 {
- "versi": "1.21.10",
+ "versi": "1.21.11",
  "model": [
   {
    "id": "prahara",
@@ -2038,6 +2038,17 @@
    "grup": "Model harian",
    "glb": "models/benda/balon_udara.glb",
    "pratinjau": "models/benda/balon_udara.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-26",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "mesin_jahit",
+   "nama": "Mesin Jahit",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/mesin_jahit.glb",
+   "pratinjau": "models/benda/mesin_jahit.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-26",
    "catatan": "v3.2 nyata"
