@@ -1,4 +1,4 @@
--- thb_inti.sql v2.0 - inti keamanan semua aplikasi sekolah. Dipasang SEKALI per proyek Supabase (aman dijalankan ulang).
+-- thb_inti.sql v2.0.1 - inti keamanan semua aplikasi sekolah. Dipasang SEKALI per proyek Supabase (aman dijalankan ulang).
 -- Sesudah itu tiap aplikasi baru cukup:  select private.thb_pasang('pr_', 'Presensi');  select private.thb_tabel('pr_', '{...}'::jsonb);
 create extension if not exists pgcrypto with schema extensions;
 create schema if not exists private;
@@ -163,7 +163,7 @@ begin
   m := private.{{p}}cek_rahasia(p_rahasia, 'admin', u); if m is not null then return json_build_object('ok', false, 'pesan', m); end if;
   if u !~ '^[a-z0-9_.]{3,30}$' then return json_build_object('ok', false, 'pesan', 'Username 3-30 huruf kecil, angka, titik, atau garis bawah.'); end if;
   insert into public.{{p}}akun(username, nama, peran, hash) values (u, trim(p_nama), 'admin', extensions.crypt(p_rahasia, extensions.gen_salt('bf', 10))) returning * into a;
-  update public.{{p}}pengaturan set kode_hash = null; perform private.{{p}}catat(a, 'admin_pertama'); return json_build_object('ok', true, 'pesan', 'Admin dibuat. Silakan masuk.');
+  update public.{{p}}pengaturan set kode_hash = null where id = 1; perform private.{{p}}catat(a, 'admin_pertama'); return json_build_object('ok', true, 'pesan', 'Admin dibuat. Silakan masuk.');
 end $f$;
 create or replace function public.{{p}}perlu_admin() returns boolean language sql security definer set search_path = '' as $f$ select kode_hash is not null and not exists (select 1 from public.{{p}}akun where peran = 'admin') from public.{{p}}pengaturan $f$;
 
@@ -255,7 +255,7 @@ declare a public.{{p}}akun := private.{{p}}sesi(p_token, array['admin']); m text
 begin
   if m is not null then return json_build_object('ok', false, 'konfirmasi', true, 'pesan', m); end if;
   if coalesce((p_isi->>'keluarkan_semua')::boolean, false) then delete from public.{{p}}sesi where akun_id <> a.id; perform private.{{p}}catat(a, 'keluarkan_semua'); return json_build_object('ok', true, 'pesan', 'Semua pengguna lain sudah dikeluarkan.'); end if;
-  update public.{{p}}pengaturan set pin_min = coalesce((p_isi->>'pin_min')::int, pin_min), sandi_min = coalesce((p_isi->>'sandi_min')::int, sandi_min), diam_menit = coalesce((p_isi->>'diam_menit')::int, diam_menit), sesi_jam = coalesce((p_isi->>'sesi_jam')::int, sesi_jam), maks_perangkat = coalesce((p_isi->>'maks_perangkat')::int, maks_perangkat);
+  update public.{{p}}pengaturan set pin_min = coalesce((p_isi->>'pin_min')::int, pin_min), sandi_min = coalesce((p_isi->>'sandi_min')::int, sandi_min), diam_menit = coalesce((p_isi->>'diam_menit')::int, diam_menit), sesi_jam = coalesce((p_isi->>'sesi_jam')::int, sesi_jam), maks_perangkat = coalesce((p_isi->>'maks_perangkat')::int, maks_perangkat) where id = 1;
   perform private.{{p}}catat(a, 'pengaturan_diubah', null, p_isi); return json_build_object('ok', true, 'pesan', 'Pengaturan disimpan.');
 exception when check_violation then return json_build_object('ok', false, 'pesan', 'Nilai pengaturan di luar batas aman.');
 end $f$;
@@ -265,7 +265,7 @@ $inti$;
   insert into private.thb_aplikasi(awalan, nama, inti) values (p_awalan, p_nama, '2.0') on conflict (awalan) do update set nama = excluded.nama, inti = excluded.inti;
   perform private.thb_hak(p_awalan);
   execute format('select case when exists (select 1 from public.%I where peran = ''admin'') then null else ''THB-'' || upper(encode(extensions.gen_random_bytes(5), ''hex'')) end', p_awalan || 'akun') into kode;
-  if kode is not null then execute format('update public.%I set kode_hash = extensions.crypt(%L, extensions.gen_salt(''bf'', 10))', p_awalan || 'pengaturan', kode); return 'Terpasang ' || p_awalan || '. Kode penyiapan admin pertama (sekali pakai): ' || kode; end if;
+  if kode is not null then execute format('update public.%I set kode_hash = extensions.crypt(%L, extensions.gen_salt(''bf'', 10)) where id = 1', p_awalan || 'pengaturan', kode); return 'Terpasang ' || p_awalan || '. Kode penyiapan admin pertama (sekali pakai): ' || kode; end if;
   return 'Inti ' || p_awalan || ' diperbarui.';
 end $pasang$;
 
