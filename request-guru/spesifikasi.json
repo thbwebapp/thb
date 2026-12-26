@@ -1,0 +1,308 @@
+{
+ "nama": "Request Guru",
+ "awalan": "rq_",
+ "versi": "1.0.0",
+ "warna": "oranye",
+ "sekolah": "Sekolah Tunas Harum Bangsa",
+ "kota": "Semarang",
+ "supabase": {
+  "url": "https://lrhagtxqswcwnpdorbuk.supabase.co",
+  "kunci": "sb_publishable_O4xp8AHLKTgwcorGihycLA_dbb8LK6a"
+ },
+ "tabel": [
+  {
+   "nama": "permintaan",
+   "judul": "Rekap permintaan",
+   "urut": "dibuat",
+   "turun": true,
+   "ikon": "tabel",
+   "kolom": [
+    {
+     "nama": "judul",
+     "wajib": true,
+     "maks": 120
+    },
+    {
+     "nama": "guru",
+     "judul": "Nama guru",
+     "maks": 120
+    },
+    {
+     "nama": "jenis",
+     "jenis": "pilihan",
+     "isi": [
+      "Dokumen / soal / LKPD",
+      "Presentasi",
+      "Excel",
+      "Gambar / poster",
+      "Video / audio",
+      "Aplikasi / game",
+      "Perubahan aplikasi",
+      "Lainnya"
+     ],
+     "wajib": true,
+     "saring": true
+    },
+    {
+     "nama": "kelas",
+     "maks": 40
+    },
+    {
+     "nama": "mapel",
+     "judul": "Mata pelajaran",
+     "maks": 60
+    },
+    {
+     "nama": "uraian",
+     "judul": "Penjelasan",
+     "jenis": "paragraf",
+     "maks": 4000,
+     "wajib": true,
+     "sembunyi": true
+    },
+    {
+     "nama": "tenggat",
+     "judul": "Dibutuhkan tanggal",
+     "jenis": "tanggal"
+    },
+    {
+     "nama": "status",
+     "jenis": "pilihan",
+     "isi": [
+      "Menunggu",
+      "Dikerjakan",
+      "Perlu jawaban",
+      "Menunggu izin",
+      "Selesai",
+      "Tidak bisa dibuat",
+      "Dibatalkan"
+     ],
+     "bawaan": "Menunggu",
+     "wajib": true,
+     "saring": true
+    },
+    {
+     "nama": "dahulukan",
+     "jenis": "ya_tidak",
+     "bawaan": false
+    },
+    {
+     "nama": "aplikasi",
+     "judul": "Folder aplikasi",
+     "maks": 41,
+     "bantuan": "Diisi otomatis bila hasilnya berupa aplikasi di portal."
+    }
+   ],
+   "hak": {
+    "admin": "lihat tambah ubah hapus"
+   }
+  }
+ ],
+ "laporan": [
+  {
+   "judul": "Rekap per guru",
+   "tabel": "permintaan",
+   "baris": "guru",
+   "kolom": "status",
+   "peran": [
+    "admin"
+   ]
+  }
+ ],
+ "uji": [
+  {
+   "sebagai": "guru",
+   "fungsi": "minta",
+   "isi": {
+    "p_isi": "{\"judul\": \"LKPD pecahan\", \"jenis\": \"Dokumen / soal / LKPD\", \"kelas\": \"4\", \"mapel\": \"Matematika\", \"uraian\": \"Dua halaman, bentuk Word.\"}"
+   },
+   "harap": {
+    "ok": true,
+    "status": "Menunggu"
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "minta",
+   "isi": {
+    "p_isi": "{\"judul\": \"Ubah Bank Soal\", \"jenis\": \"Perubahan aplikasi\", \"uraian\": \"Tambah kolom baru.\"}"
+   },
+   "harap": {
+    "ok": true,
+    "status": "Menunggu izin"
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "minta",
+   "isi": {
+    "p_isi": "{\"judul\": \"\", \"jenis\": \"Excel\", \"uraian\": \"x\"}"
+   },
+   "harap": {
+    "ok": false
+   }
+  },
+  {
+   "sebagai": "murid",
+   "fungsi": "minta",
+   "isi": {
+    "p_isi": "{\"judul\": \"Coba\", \"jenis\": \"Excel\", \"uraian\": \"x\"}"
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "daftar",
+   "isi": {},
+   "harap": {
+    "ok": true,
+    "total": 2
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "daftar",
+   "isi": {
+    "p_semua": true
+   },
+   "harap": {
+    "ok": true,
+    "total": 2
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "batal",
+   "isi": {
+    "p_id": "$id.permintaan.0"
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "balas",
+   "isi": {
+    "p_id": "$id.permintaan.0",
+    "p_teks": "x"
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "putuskan",
+   "isi": {
+    "p_id": "$id.permintaan.0",
+    "p_setuju": true
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "dahulukan",
+   "isi": {
+    "p_id": "$id.permintaan.0",
+    "p_ya": true
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "antrean_atur",
+   "isi": {
+    "p_isi": "{\"pemakaian\": 10}"
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "guru_impor",
+   "isi": {
+    "p_baris": [
+     {
+      "nama": "Budi"
+     }
+    ],
+    "p_sandi": "x"
+   },
+   "harap": "TIDAK_BERHAK"
+  },
+  {
+   "sebagai": "admin",
+   "fungsi": "antrean_atur",
+   "isi": {
+    "p_isi": "{\"pemakaian\": 130}"
+   },
+   "harap": {
+    "ok": false
+   }
+  },
+  {
+   "sebagai": "admin",
+   "fungsi": "antrean_atur",
+   "isi": {
+    "p_isi": "{\"pemakaian\": 40}"
+   },
+   "harap": {
+    "ok": true
+   }
+  },
+  {
+   "sebagai": "admin",
+   "fungsi": "guru_impor",
+   "isi": {
+    "p_baris": [
+     {
+      "nama": "Budi Santoso"
+     },
+     {
+      "nama": ""
+     }
+    ],
+    "p_sandi": "$sandi"
+   },
+   "harap": {
+    "ok": true,
+    "jumlah": 1
+   }
+  },
+  {
+   "sebagai": "admin",
+   "fungsi": "guru_impor",
+   "isi": {
+    "p_baris": [
+     {
+      "nama": "Budi Santoso"
+     }
+    ],
+    "p_sandi": "salah"
+   },
+   "harap": {
+    "ok": false
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "lampir",
+   "isi": {
+    "p_nama": "jahat.exe",
+    "p_tipe": "x",
+    "p_isi": "QUJD"
+   },
+   "harap": {
+    "ok": false
+   }
+  },
+  {
+   "sebagai": "guru",
+   "fungsi": "lampir",
+   "isi": {
+    "p_nama": "materi.txt",
+    "p_tipe": "text/plain",
+    "p_isi": "QUJD"
+   },
+   "harap": {
+    "ok": true
+   }
+  }
+ ]
+}
