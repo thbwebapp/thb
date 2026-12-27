@@ -1,5 +1,5 @@
 {
- "versi": "1.21.19",
+ "versi": "1.21.20",
  "model": [
   {
    "id": "prahara",
@@ -2139,6 +2139,17 @@
    "pratinjau": "models/profesi/jurnalis.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-27",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "kapal_selam",
+   "nama": "Kapal Selam",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/kapal_selam.glb",
+   "pratinjau": "models/benda/kapal_selam.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-28",
    "catatan": "v3.2 nyata"
   }
  ]
