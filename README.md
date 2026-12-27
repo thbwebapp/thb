@@ -13,7 +13,7 @@ Pindahan dari `nikokusuma/thb` (Desember 2026), lengkap dengan riwayat perubahan
 | Alat Guru | `request-guru` (permintaan guru yang dikerjakan otomatis), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (Koleksi Model 3D) |
 | Pelajaran | `kelas-juara`, `lab-blok`, `spasial`, `belajar-3d`, `rantai-makanan`, `unsur-rupa`, `grammar-lab`, `a-atau-an` |
 | Mandarin | `urutan-goresan`, `lengkapi-goresan`, `cari-radikal`, `susun-kalimat` |
-| Game | `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
+| Game | `satrianusantara` (Satria Nusantara, petualangan 3D), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
 | Video | `video-cerita`, `video-faceless` |
 | Pendukung | `_inti` (inti keamanan database untuk aplikasi baru), `sampul` (aplikasi Cetak Sampul lama, sudah menyatu dengan `rapor`), `nusablok-apk` (pembungkus Android), `index.html` (portal), `pindah.html` (penerima progres dari alamat lama) |
 
