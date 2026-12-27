@@ -1,0 +1,49 @@
+{
+ "nama": "Satria Nusantara - Guru",
+ "awalan": "satria_",
+ "versi": "1.0.0",
+ "warna": "merah",
+ "sekolah": "Sekolah Tunas Harum Bangsa",
+ "kota": "Semarang",
+ "supabase": {
+  "url": "https://lrhagtxqswcwnpdorbuk.supabase.co",
+  "kunci": "sb_publishable_O4xp8AHLKTgwcorGihycLA_dbb8LK6a"
+ },
+ "tabel": [
+  {
+   "nama": "jurnal",
+   "judul": "Jurnal kelas",
+   "ikon": "tabel",
+   "urut": "tanggal",
+   "turun": true,
+   "kolom": [
+    {
+     "nama": "tanggal",
+     "jenis": "tanggal",
+     "bawaan": "hari ini",
+     "wajib": true
+    },
+    {
+     "nama": "kelas",
+     "wajib": true,
+     "maks": 12,
+     "saring": true
+    },
+    {
+     "nama": "catatan",
+     "judul": "Catatan guru",
+     "jenis": "paragraf",
+     "maks": 600,
+     "wajib": true
+    }
+   ],
+   "hak": {
+    "admin": "lihat tambah ubah hapus",
+    "guru": "lihat tambah ubah hapus"
+   },
+   "batas": {
+    "guru": "kelas"
+   }
+  }
+ ]
+}
