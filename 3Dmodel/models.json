@@ -1,5 +1,5 @@
 {
- "versi": "1.21.20",
+ "versi": "1.21.21",
  "model": [
   {
    "id": "prahara",
@@ -2148,6 +2148,17 @@
    "grup": "Model harian",
    "glb": "models/benda/kapal_selam.glb",
    "pratinjau": "models/benda/kapal_selam.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-28",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "katrol",
+   "nama": "Katrol",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/katrol.glb",
+   "pratinjau": "models/benda/katrol.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-28",
    "catatan": "v3.2 nyata"
