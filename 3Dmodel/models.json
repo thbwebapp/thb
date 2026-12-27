@@ -1,5 +1,5 @@
 {
- "versi": "1.21.23",
+ "versi": "1.21.24",
  "model": [
   {
    "id": "prahara",
@@ -2181,6 +2181,17 @@
    "grup": "Model harian",
    "glb": "models/hewan/ikan_pari.glb",
    "pratinjau": "models/hewan/ikan_pari.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-28",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "peternak_lebah",
+   "nama": "Peternak Lebah",
+   "kategori": "profesi",
+   "grup": "Model harian",
+   "glb": "models/profesi/peternak_lebah.glb",
+   "pratinjau": "models/profesi/peternak_lebah.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-28",
    "catatan": "v3.2 nyata"
