@@ -1,5 +1,5 @@
 {
- "versi": "1.21.29",
+ "versi": "1.22.0",
  "model": [
   {
    "id": "prahara",
@@ -2250,6 +2250,116 @@
    "versi": "3.2",
    "tanggal": "2026-12-29",
    "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "damar",
+   "nama": "Damar (Penjaga Malam)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/damar.glb",
+   "pratinjau": "models/karakter/damar.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "laras",
+   "nama": "Laras (Penjaga Malam)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/laras.glb",
+   "pratinjau": "models/karakter/laras.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "jagat",
+   "nama": "Jagat (Petarung Keliling)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/jagat.glb",
+   "pratinjau": "models/karakter/jagat.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "mpu_gendis",
+   "nama": "Mpu Gendis (Petarung Keliling)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/mpu_gendis.glb",
+   "pratinjau": "models/karakter/mpu_gendis.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "nala",
+   "nama": "Nala (Penjelajah Laut)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/nala.glb",
+   "pratinjau": "models/karakter/nala.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "rimau",
+   "nama": "Rimau (Penjelajah Laut)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/rimau.glb",
+   "pratinjau": "models/karakter/rimau.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "pak_rt_baja",
+   "nama": "Pak RT Baja (Pahlawan Kocak)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/pak_rt_baja.glb",
+   "pratinjau": "models/karakter/pak_rt_baja.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "kapten_kerupuk",
+   "nama": "Kapten Kerupuk (Pahlawan Kocak)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/kapten_kerupuk.glb",
+   "pratinjau": "models/karakter/kapten_kerupuk.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "lintang",
+   "nama": "Lintang (Perguruan Rahasia)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/lintang.glb",
+   "pratinjau": "models/karakter/lintang.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "gentala",
+   "nama": "Gentala (Perguruan Rahasia)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/gentala.glb",
+   "pratinjau": "models/karakter/gentala.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
   }
  ]
 }
