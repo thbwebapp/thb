@@ -1,5 +1,5 @@
 {
- "versi": "1.22.0",
+ "versi": "1.23.0",
  "model": [
   {
    "id": "prahara",
@@ -2357,6 +2357,182 @@
    "grup": "Tokoh Nusantara",
    "glb": "models/karakter/gentala.glb",
    "pratinjau": "models/karakter/gentala.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "bimo",
+   "nama": "Bimo (Penjaga Malam)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/bimo.glb",
+   "pratinjau": "models/karakter/bimo.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "ratri",
+   "nama": "Ratri (Penjaga Malam)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/ratri.glb",
+   "pratinjau": "models/karakter/ratri.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "ki_wungkal",
+   "nama": "Ki Wungkal (Penjaga Malam)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/ki_wungkal.glb",
+   "pratinjau": "models/karakter/ki_wungkal.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "sagara",
+   "nama": "Sagara (Petarung Keliling)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/sagara.glb",
+   "pratinjau": "models/karakter/sagara.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "tirta_baja",
+   "nama": "Tirta Baja (Petarung Keliling)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/tirta_baja.glb",
+   "pratinjau": "models/karakter/tirta_baja.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "wulung",
+   "nama": "Wulung (Petarung Keliling)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/wulung.glb",
+   "pratinjau": "models/karakter/wulung.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "karang",
+   "nama": "Karang (Penjelajah Laut)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/karang.glb",
+   "pratinjau": "models/karakter/karang.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "pipit",
+   "nama": "Pipit (Penjelajah Laut)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/pipit.glb",
+   "pratinjau": "models/karakter/pipit.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "togar",
+   "nama": "Togar (Penjelajah Laut)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/togar.glb",
+   "pratinjau": "models/karakter/togar.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "mbak_kilat",
+   "nama": "Mbak Kilat (Pahlawan Kocak)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/mbak_kilat.glb",
+   "pratinjau": "models/karakter/mbak_kilat.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "dokter_kabel",
+   "nama": "Dokter Kabel (Pahlawan Kocak)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/dokter_kabel.glb",
+   "pratinjau": "models/karakter/dokter_kabel.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "si_mager",
+   "nama": "Si Mager (Pahlawan Kocak)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/si_mager.glb",
+   "pratinjau": "models/karakter/si_mager.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "suri",
+   "nama": "Suri (Perguruan Rahasia)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/suri.glb",
+   "pratinjau": "models/karakter/suri.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "kakek_panca",
+   "nama": "Kakek Panca (Perguruan Rahasia)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/kakek_panca.glb",
+   "pratinjau": "models/karakter/kakek_panca.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "arang",
+   "nama": "Arang (Perguruan Rahasia)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/arang.glb",
+   "pratinjau": "models/karakter/arang.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-29",
+   "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
+  },
+  {
+   "id": "gulita",
+   "nama": "Sang Gulita (raksasa bayangan)",
+   "kategori": "karakter",
+   "grup": "Tokoh Nusantara",
+   "glb": "models/karakter/gulita.glb",
+   "pratinjau": "models/karakter/gulita.jpg",
    "versi": "1.0",
    "tanggal": "2026-12-29",
    "catatan": "v1.0 tokoh orisinal, bertulang, wajah hidup"
