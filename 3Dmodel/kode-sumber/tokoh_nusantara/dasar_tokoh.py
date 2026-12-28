@@ -130,3 +130,34 @@ def sarung_kotak(m, ya, yb_, kolom, kt, tebal, tebal2, geser2, warna, warna2):
             u = (np.arctan2(X[:, 0], X[:, 2]) / TAU * kolom) % 1; v = (X[:, 1] / kt) % 1; return np.where(jalur(u) | jalur(v), -1.0, 1.0)
         return Bentuk(b, (-1, 0, -1), (1, 2, 1))
     m.Pbawah.cat(cat(lambda q: (q > geser2) & (q < geser2 + tebal2 / kt)), warna2, None, 0); m.Pbawah.cat(cat(lambda q: q < tebal / kt), warna, None, 0)
+def tegak_tulang(m, tulang, ikut=0.0):
+    """Tulang pangkal kain dibuat menggantung ke bawah walau induknya berputar (pita di pergelangan)."""
+    def f(nm, t, lama, O): W = m.fk({k: v for k, v in O.items() if k != tulang}); D = W[m.induk[tulang]] @ m._r[tulang]; O[tulang] = M4(D[:3, :3].T @ O.get(tulang, np.eye(4))[:3, :3])
+    bungkus(m, f)
+def pangkas_rambut(m, y0, y1, depan=-.3, jarak=.052):
+    """Rambut di bawah ikat kepala dirapikan (y0..y1 dalam satuan tinggi kepala dari pusat)."""
+    hk = m.K["hk"]; c = m.K["c"]; rx_, ry_, rz_ = m.K["r"]; next(p for p in m.P if p.nama == "rambut").potong(Bentuk(lambda X: np.maximum(-(np.sqrt((X[..., 0] / (rx_ + hk * jarak)) ** 2 + ((X[..., 1] - c[1] - ry_ * .13) / (ry_ * .92 + hk * jarak)) ** 2 + ((X[..., 2] - c[2] + rz_ * .03) / (rz_ + hk * jarak)) ** 2) - 1) * hk * .45, np.maximum(np.maximum(c[1] + y0 * hk - X[..., 1], X[..., 1] - c[1] - y1 * hk), -X[..., 2] + c[2] + rz_ * depan)), c - hk * .8, c + hk * .8), hk * .012)
+def gelang_kepala(m, warna, y=.29, tinggi=.05, miring=.12, jarak=.060, tebal=.016, nama="ikat"):
+    """Ikat atau lingkar kepala yang mengikuti bentuk rambut."""
+    hk = m.K["hk"]; c = m.K["c"]; rx_, ry_, rz_ = m.K["r"]; yk = c[1] + hk * y; I = m.permukaan(h=hk * .017, segitiga=2200, kaku="kepala", nama=nama); I.tambah(Bentuk(lambda X: np.maximum(np.abs((np.sqrt((X[..., 0] / (rx_ + hk * jarak)) ** 2 + ((X[..., 1] - c[1] - ry_ * .13) / (ry_ * .92 + hk * jarak)) ** 2 + ((X[..., 2] - c[2] + rz_ * .03) / (rz_ + hk * jarak)) ** 2) - 1) * hk * .45) - hk * tebal, np.abs(X[..., 1] - yk + (c[2] - X[..., 2]) * miring) - hk * tinggi), c - hk * .7, c + hk * .7), None, warna, 0); return I
+def tas_tali(m, warna, lebar=.016, bawah=.72, letak=.60):
+    s, g, bw, L, T, yb, lp, dd = ukur(m); Q = m.permukaan(h=.0080 * s, segitiga=1600, nama="tali"); Q.ikut = m.Pbaju; f = _lapis(m.Pbaju, .010 * s, .006 * s); [Q.tambah(f.dan(Bentuk(lambda X, sd=sd: np.maximum.reduce([np.abs(X[..., 0] - sd * bw * letak) - lebar * s, yb - T * bawah - X[..., 1]]), (-1, yb - T * bawah, -1), (1, yb + .1, 1))), "badan", warna, 0) for sd in (-1, 1)]
+def selempang(m, warna, lebar=.038, jarak=.012, tebal=.007, h=.0060, nt=5000, kiri=True):
+    """Kain menyilang dari bahu ke pinggang."""
+    s, g, bw, L, T, yb, lp, dd = ukur(m); q = 1 if kiri else -1; Q = m.permukaan(h=h * s, segitiga=nt, nama="selempang"); Q.ikut = m.Pbaju; Q.tambah(_lapis(m.Pbaju, jarak * s, tebal * s).dan(Bentuk(lambda X: np.maximum(np.abs(q * X[..., 0] + (yb - X[..., 1]) * .62 - bw * .52) * .85 - lebar * s, L + T * .02 - X[..., 1]), (-1, L, -1), (1, yb + .05, 1))), "badan", warna, 0); return Q
+def ikat_pinggang(m, warna, y=.13, tinggi=.026, jarak=.022, tebal=.010):
+    s, g, bw, L, T, yb, lp, dd = ukur(m); Z = m.permukaan(h=.0080 * s, segitiga=2200, nama="ikat_pinggang"); Z.ikut = m.Pbaju; yy = L + T * y; Z.tambah(_lapis(m.Pbaju, jarak * s, tebal * s).dan(kotak((0, yy, 0), (lp + .17 * g, tinggi * s, .5), .004)), "pinggul", warna, 0); return Z, yy
+def bintik(P, titik, warna, r, hanya=None, hl=1):
+    """Bintik bulat pada permukaan di titik-titik 3D."""
+    C = np.array(titik, float); r = np.full(len(C), r) if np.isscalar(r) else np.asarray(r); P.cat(Bentuk(lambda X: np.min([np.linalg.norm(X - c, axis=-1) - q for c, q in zip(C, r)], 0), C.min(0) - r.max(), C.max(0) + r.max()), warna, hanya, hl)
+def di_permukaan(P, arah_dari, n, lo, hi, seed=1):
+    """Titik acak pada permukaan: tembak dari sumbu tubuh ke luar pada tinggi lo..hi."""
+    import random; r = random.Random(seed); T = []
+    while len(T) < n:
+        a = r.uniform(*arah_dari); y = r.uniform(lo, hi); d = A(math.sin(math.radians(a)), 0, math.cos(math.radians(a))); s_ = np.linspace(.45, .0, 300); X = d * s_[:, None] + A(0, y, 0); i = (P.medan(X) < 0).argmax(); i and T.append(X[i])
+    return T
+def alat_di(m, n, h=.0055, nt=2200, nama="alat"):
+    p, X, R, tg = genggam(m, n); s = m.U["s"]; m.P = [q for q in m.P if not (q.nama == "alat_khusus" and q.kaku == f"tangan_{n}")]; return m.permukaan(h=h * s, segitiga=nt, kaku=f"tangan_{n}", nama=nama), (lambda x, y, z=0: X(x * s, y * s, z * s)), R, s
+def telanjang_kaki(m, w): m.bahan["sepatu"]["w"] = w; m.bahan["sol"]["w"] = _gelap(w, .86)
+def buka_paha(m, y=.36): U = m.U; next(p for p in m.P if p.nama == "kaki").potong(kotak((0, U["yl"] + (U["L"] - U["yl"]) * y + .5, 0), (1, .5, 1), .002), .003)
+def kilat_poli(k): return np.array([(.02, .10), (-.05, .00), (-.008, .00), (-.03, -.10), (.055, .022), (.012, .022), (.045, .10)]) * k
