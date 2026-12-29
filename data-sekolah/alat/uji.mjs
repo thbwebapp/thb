@@ -7,6 +7,7 @@ const pasang = async (f) => { for (const x of await db.exec(fs.readFileSync(path
 let n = 0; const G = []; const T = (k, m, x) => { n++; if (!k) G.push(m + (x === undefined ? '' : ' -> ' + JSON.stringify(x).slice(0, 500))); }; const q = async (t, p) => (await db.query(t, p)).rows; const satu = async (t, p) => (await q(t, p))[0];
 const r0 = async (fn, a) => { const r = await rpc(fn, a); return r.galat ? { galat: r.galat } : r.data; }; const f = (fn, t, a = {}) => r0('pj_' + fn, { p_token: t, ...a }); const ST = !!process.env.TAMBAHAN;
 const SA = 'kopi hangat di beranda sore', SG = 'hujan turun pelan di atap', SB = 'sepeda biru lewat jembatan'; const kode = async (p) => (await q(`select private.thb_pasang('${p}', 'Uji') k`))[0].k.match(/THB-[0-9A-F]{10}/)[0];
+await db.exec('alter default privileges in schema public grant all on tables to anon, authenticated');   // seperti Supabase: tabel baru terbuka kecuali ditutup
 await pasang('presensi-jurnal'); await pasang('ujian');
 
 // ---------- keadaan sebelum Data Sekolah: akun lama di aplikasi lain

@@ -66,6 +66,7 @@ create index if not exists ix_pj_tautan_siswa on public.pj_tautan (siswa_id);
 create table if not exists public.pj_kirim_gagal (akun_id bigint not null references public.pj_akun(id) on delete cascade, aplikasi text not null, pesan text not null, waktu timestamptz not null default now(), primary key (akun_id, aplikasi));
 alter table public.pj_tautan enable row level security;
 alter table public.pj_kirim_gagal enable row level security;
+revoke all on public.pj_tautan, public.pj_kirim_gagal from public, anon, authenticated;
 
 -- ==================================================================== DAFTAR APLIKASI
 -- untuk: siswa | guru | semua. sd = hanya kelas 1-6. rahasia = kolom PIN atau kata sandi
