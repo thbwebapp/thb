@@ -1,5 +1,6 @@
 // Episode 11 - Sagara: Tari yang Menghentikan Ombak
 import {THREE,V,DR,TAU,jepit,lerp,halus,acak,fbm,partikel,kilau,cincin,debu,v3,lampu,jejak,kubah} from '/cerita/efek.js'; import {S,EO,EI,balik,rumah,genangan,kunang,gentong,pagar} from '/cerita/latar.js'; import {buat,ujung} from '/cerita/sutradara.js'; import {alam,layang,benang,batuDuduk,jaring,kotak,tabung,LM,papanTex,parit} from '/cerita/tempat_seri.js'; import {gelanggang,pipaAir,airBanjir,kenangan,kios,daun,tenda,meja} from '/cerita/tempat_kota.js';
+globalThis.FASE_EP=0.5; // bagian bulan yang terang pada malam ini
 const N0=-.95, BJ=.34;
 // halaman kampung di tepi sungai. air(t) = tinggi permukaan air
 const tanahS=(x,z)=>{const s=-9.6+.7*Math.sin(x*.16),d=Math.abs(z-s);return .04*fbm(x*.5,z*.5,3,3)-1.75*(1-halus(2.3,4.4,d))+2.4*halus(13,44,Math.hypot(x,z+2))*(fbm(x*.035+4,z*.035,3,10)*.5+.6)+.55*halus(3,9,z)};

@@ -1,5 +1,6 @@
 // Episode 14 - Mpu Gendis: Klepon Terakhir
 import {THREE,V,DR,TAU,jepit,lerp,halus,acak,partikel,kilau,cincin,debu,v3,lampu,jejak,pusaran,kubah} from '/cerita/efek.js'; import {S,EO,EI,balik,telan,asapKecil} from '/cerita/latar.js'; import {buat,ujung} from '/cerita/sutradara.js'; import {jaring,kotak,tabung,LM,papanTex} from '/cerita/tempat_seri.js'; import {gelanggang,pasar,klepon,daun,tungku,bangku,mataHangat,tanpaTampah,kios} from '/cerita/tempat_kota.js';
+globalThis.FASE_EP=0.16; // bagian bulan yang terang pada malam ini
 const W=(m,o)=>({m,kata:o.kata||'x',...o}), BX=.85,BZ=-.75,TX=-1.75,TZ=-1.5,GX=-.55,GZ=-1.35,DUD=.02;
 // halaman depan kios: bangku berdaun klepon, tungku, dan bangku tempat Mpu Gendis duduk
 const ps=(o={})=>async(P,c)=>{o=typeof o==='function'?o(c):o;await pasar(P,{r:8,...o});P.hb=bangku(P,BX,BZ,{l:.95,d:.55,h:.34});if(o.daun!==false)daun(P,BX,BZ,{y:P.hb+.015,arah:12});tungku(P,TX,TZ,{nyala:o.bara??.8});P.hg=bangku(P,GX,GZ-.10,{l:.6,d:.42,h:.44})};

@@ -1,5 +1,6 @@
 // Episode 12 - Jagat: Tangan untuk Mengangkat
 import {THREE,V,DR,TAU,jepit,lerp,halus,acak,partikel,kilau,cincin,debu,v3,lampu,jejak,sinar,pecahan} from '/cerita/efek.js'; import {S,EO,EI,balik,telan} from '/cerita/latar.js'; import {buat,ujung} from '/cerita/sutradara.js'; import {jaring,kotak,LM} from '/cerita/tempat_seri.js'; import {gelanggang,penonton,meja} from '/cerita/tempat_kota.js';
+globalThis.FASE_EP=0.38; // bagian bulan yang terang pada malam ini
 const Y=.55, ar=(o={})=>async(P,c)=>{o=typeof o==='function'?o(c):o;await gelanggang(P,{r:9,...o});if(o.meja!==false)for(const [x,z,n] of [[-6.9,1.4,1],[-7.6,4.6,0],[-10.0,-1.6,0]])meja(P,x,z,{piring:n,lentera:x===-6.9?.55:0})};
 const W=(m,o)=>({m,kata:o.kata||'x',...o}), MC=(o)=>W('pembawa_acara',{kata:'mc',...o});
 const ZB=6.6;

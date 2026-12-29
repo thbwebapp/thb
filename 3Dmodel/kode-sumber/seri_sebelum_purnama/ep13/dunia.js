@@ -1,5 +1,6 @@
 // Episode 13 - Wulung: Di Balik Topeng Elang
 import {THREE,V,DR,TAU,jepit,lerp,halus,acak,partikel,kilau,cincin,debu,v3,lampu,jejak,pusaran} from '/cerita/efek.js'; import {S,EO,EI,balik,lepas,telan} from '/cerita/latar.js'; import {buat,ujung} from '/cerita/sutradara.js'; import {jaring,kotak,tabung,LM,batuDuduk,papanTex} from '/cerita/tempat_seri.js'; import {gelanggang,penonton,meja,menara,klepon,kios,tungku,kenangan} from '/cerita/tempat_kota.js';
+globalThis.FASE_EP=0.27; // bagian bulan yang terang pada malam ini
 const MX=-8.2,MZ=-1.2,MH=9.2, W=(m,o)=>({m,kata:o.kata||'x',...o}), MC=o=>W('pembawa_acara',{kata:'mc',...o});
 const ar=(o={})=>async(P,c)=>{o=typeof o==='function'?o(c):o;await gelanggang(P,{r:9,...o});M_.m=menara(P,{x:MX,z:MZ,h:MH,putaran:3,nyala:o.nyalaM??1,mulai:20})};
 const TOPENG=['bulu_putih','paruh','mata_elang','hitam','bulu_elang'], tanpaTopeng=(sejak=-9)=>(P,a,c)=>{a.tp=lepas(a,TOPENG,'kepala',t=>t<(typeof sejak==='string'?c.T(sejak):sejak))};

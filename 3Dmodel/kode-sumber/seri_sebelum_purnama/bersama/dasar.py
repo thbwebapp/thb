@@ -27,4 +27,4 @@ def episode(no,teks,tanya='Gulita bersembunyi di episode ini. Kamu menemukannya?
             N.append((k,w.strip(),s,c)); S[-1]['dialog'].append(k); T[w.strip()]=TOKOH[w.strip()]
     m,nm,jd,_=EP[no-1]; nx=EP[no] if no<25 else None; f=f"Ep{no:02d} {nm.title().replace('Rt','RT')} - {jd}"
     return dict(JUDUL=f'{nm.title()}: {jd}',FILE=f,UKURAN=(1920,1080),BAHASA='id',BARIS_TOKOH='',KREDIT=[''],LATAR_KREDIT='s01',LAMA_KREDIT=5.0,TOKOH=T,NASKAH=N,SHOT=S,NO=no,
-      LANJUT=dict(latar=latar or (S[-1]['n'],1.5),ep=no+1,malam=25-no,nama=nx[1],judul=nx[2],potret=nx[0],warna=nx[3],tanya=tanya) if nx else dict(latar=latar or (S[-1]['n'],1.5),ep=26,malam=0,nama='',judul='Pertarungan di Candi Purnama',potret='kakek_panca',warna='#8a5cc0',tanya=tanya))
+      LANJUT=dict(latar=latar or (S[-1]['n'],1.5),ep=no+1,malam=25-no,nama=nx[1],judul=nx[2],potret=nx[0],warna=nx[3],tanya=tanya) if nx else dict(latar=latar or (S[-1]['n'],1.5),ep=26,malam=0,nama='PERTARUNGAN',judul='di Candi Purnama',potret='kakek_panca',warna='#8a5cc0',tanya=tanya))
