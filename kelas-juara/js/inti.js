@@ -1,6 +1,6 @@
 /* Kelas Juara — inti bersama: sambungan database, tampilan teks soal, suara, avatar Komo. */
 'use strict';
-const VERSI = '1.6.0';
+const VERSI = '1.7.0';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,8 @@ async function rpc(fn, args, opsi = {}) {
   } catch (e) { throw new Error('Tidak tersambung ke internet. Periksa koneksi lalu coba lagi.'); }
   finally { clearTimeout(tm); }
   if (!r.ok) {
-    const t = await r.text().catch(() => '');
+    const t = await r.text().catch(() => ''), ds = /DATA_SEKOLAH: ([^"]+)/.exec(t);
+    if (ds) throw new Error(ds[1]);
     throw new Error(r.status === 404 || /PGRST202/.test(t) ? 'Database Kelas Juara belum disiapkan.' : 'Server sedang sibuk (' + r.status + '). Coba lagi sebentar.');
   }
   const j = await r.json();

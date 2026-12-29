@@ -2375,7 +2375,7 @@ declare l text := lower(coalesce(p, ''));
 begin
   if char_length(coalesce(p, '')) < 8 then return 'Kata sandi minimal 8 karakter.'; end if;
   if char_length(p) > 72 then return 'Kata sandi maksimal 72 karakter.'; end if;
-  if p !~ '[A-Za-z]' or p !~ '[0-9]' then return 'Kata sandi harus memuat huruf dan angka.'; end if;
+  if p !~ '[A-Za-z]' or (p !~ '[0-9]' and char_length(p) < 15) then return 'Kata sandi harus memuat huruf dan angka.'; end if;
   if char_length(coalesce(p_username, '')) >= 3 and position(lower(p_username) in l) > 0 then return 'Kata sandi tidak boleh memuat username.'; end if;
   if l ~ '^(password|passw0rd|sandi|katasandi|admin|administrator|guru|sekolah|qwerty|asdf|abc|abcd|bismillah|indonesia|kelasjuara|tunasharum|semarang|rahasia)[0-9!@#.]*$'
      or l ~ '^[0-9]+[a-z]{1,2}$' or l ~ '^[a-z]{1,2}[0-9]+$' or l ~ '^(.)\1+$' then
@@ -2745,7 +2745,7 @@ begin
     galat := public.kj__g_konfirmasi(g, p_lama);
     return jsonb_build_object('ok', false, 'pesan', replace(galat, 'Kata sandi salah', 'Kata sandi lama salah'));
   end if;
-  galat := public.kj__sandi_cek(p_baru, g.username);
+  galat := coalesce(public.kj__sandi_cek(p_baru, g.username), private.pj_sandi_pusat('kjg', g.username, p_baru));
   if galat is not null then return jsonb_build_object('ok', false, 'pesan', galat); end if;
   if p_baru = p_lama then return jsonb_build_object('ok', false, 'pesan', 'Kata sandi baru harus berbeda dari yang lama.'); end if;
   update public.kj_guru set sandi_hash = extensions.crypt(p_baru, extensions.gen_salt('bf', 10)), wajib_ganti = false where username = g.username;
@@ -3538,6 +3538,13 @@ begin
   return jsonb_build_object('ok', d is not null, 'data', d);
 end $function$;
 
+-- aturan PIN dan kata sandi Data Sekolah untuk akun yang tersambung. Bila Data Sekolah belum terpasang, tidak ada aturan tambahan
+create schema if not exists private;
+do $do$ begin if to_regprocedure('private.pj_sandi_pusat(text,text,text)') is null then
+  execute $e$create function private.pj_sandi_pusat(p_app text, p_user text, p_baru text) returns text language sql stable security definer set search_path = '' as $s$ select null::text $s$ $e$;
+  execute 'revoke all on function private.pj_sandi_pusat(text,text,text) from public';
+end if; end $do$;
+
 CREATE OR REPLACE FUNCTION public.kj_ganti_pin(p_t text, p_lama text, p_baru text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -3557,7 +3564,7 @@ begin
     end if;
     return jsonb_build_object('ok', false, 'pesan', 'PIN lama salah. Sisa ' || sisa || ' kali percobaan.');
   end if;
-  galat := public.kj__pin_cek(p_baru);
+  galat := coalesce(public.kj__pin_cek(p_baru), private.pj_sandi_pusat('kj', s.username, p_baru));
   if galat is not null then return jsonb_build_object('ok', false, 'pesan', galat); end if;
   if p_baru = p_lama then return jsonb_build_object('ok', false, 'pesan', 'PIN baru harus berbeda dari PIN lama.'); end if;
   update public.kj_siswa set pin_hash = extensions.crypt(p_baru, extensions.gen_salt('bf', 10)) where username = s.username;

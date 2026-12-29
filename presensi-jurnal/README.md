@@ -28,4 +28,4 @@ Rekap kehadiran → bentuk **Per hari** → **Unduh untuk Rapor**, lalu impor di
 Akun, sandi, dan daftar siswa dipakai bersama aplikasi **Ujian THB** (awalan database `pj_`). Akun siswa hanya berguna di Ujian THB.
 
 ## Mengubah aplikasi
-Ubah `spesifikasi.json`, `js/khusus.js`, `css/khusus.css`, atau `sql/khusus.sql`; naikkan versi dan `CHANGELOG.md`; lalu `sh alat/bangun.sh SKILL`, `aplikasi.py uji .`, dan `MODUL_UJI=~/.cache/modul-uji node alat/uji.mjs SKILL` (`SKILL` = folder skill aplikasi-sekolah). Tabel `siswa` dan bagian BERSAMA di `sql/khusus.sql` harus sama persis dengan yang ada di folder `ujian`.
+Ubah `spesifikasi.json`, `js/khusus.js`, `css/khusus.css`, atau `sql/khusus.sql`; naikkan versi dan `CHANGELOG.md`; lalu `sh alat/bangun.sh SKILL`, `aplikasi.py uji .`, dan `MODUL_UJI=~/.cache/modul-uji node alat/uji.mjs SKILL` (`SKILL` = folder skill aplikasi-sekolah). Tabel `siswa` dan bagian BERSAMA di `sql/khusus.sql` harus sama persis dengan yang ada di folder `ujian` dan `data-sekolah`.

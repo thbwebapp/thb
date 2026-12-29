@@ -55,13 +55,20 @@ revoke all on table public.kg_pengaturan, public.kg_siswa, public.kg_progres fro
 
 -- ---------- Fungsi pembantu (tidak bisa dipanggil dari browser) ----------
 
+-- PIN dari Data Sekolah. Bila Data Sekolah belum terpasang, PIN dicocokkan seperti biasa
+create schema if not exists private;
+do $do$ begin if to_regprocedure('private.pj_pin(text,text,text,text)') is null then
+  execute $e$create function private.pj_pin(p_app text, p_user text, p_pin text, p_hash text) returns text language sql security definer set search_path = '' as $s$ select case when extensions.crypt(p_pin, p_hash) = p_hash then 'ya' else 'tidak' end $s$ $e$;
+  execute 'revoke all on function private.pj_pin(text,text,text,text) from public';
+end if; end $do$;
+
 -- Memeriksa username + PIN. Salah PIN 5 kali -> akun dikunci 5 menit.
 create or replace function public.kg_verifikasi(p_username text, p_pin text)
 returns jsonb
 language plpgsql security definer set search_path = public, extensions
 as $$
 declare
-  s public.kg_siswa%rowtype;
+  s public.kg_siswa%rowtype; c text;
 begin
   select * into s from public.kg_siswa
    where username = lower(trim(coalesce(p_username, ''))) for update;
@@ -71,12 +78,14 @@ begin
     return jsonb_build_object('ok', false, 'pesan', 'Username atau PIN salah.');
   end if;
 
+  if s.terkunci_sampai = 'infinity' then return jsonb_build_object('ok', false, 'pesan', 'Akun ini sedang tidak aktif. Tanyakan kepada gurumu.'); end if;
   if s.terkunci_sampai is not null and s.terkunci_sampai > now() then
-    return jsonb_build_object('ok', false,
-      'pesan', 'Terlalu banyak salah PIN. Tunggu 5 menit, atau minta guru mereset PIN.');
+    return jsonb_build_object('ok', false, 'pesan', 'Terlalu banyak salah PIN. Tunggu ' || greatest(1, ceil(extract(epoch from s.terkunci_sampai - now()) / 60)::int) || ' menit, atau minta guru membuat PIN baru.');
   end if;
 
-  if p_pin is not null and extensions.crypt(p_pin, s.pin_hash) = s.pin_hash then
+  c := private.pj_pin('kg', s.username, p_pin, s.pin_hash);
+  if c = 'lama' then return jsonb_build_object('ok', false, 'pesan', 'PIN-mu sudah diganti. Pakai username dan PIN di kartu akun sekolah.'); end if;
+  if c = 'ya' then
     if s.salah_pin > 0 or s.terkunci_sampai is not null then
       update public.kg_siswa set salah_pin = 0, terkunci_sampai = null where username = s.username;
     end if;

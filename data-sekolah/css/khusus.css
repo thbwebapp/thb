@@ -1,0 +1,13 @@
+/* khusus.css - Data Sekolah */
+[hidden] { display: none !important; }
+.langkah { list-style: none; counter-reset: l; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .6rem; }
+.langkah li { counter-increment: l; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: .5rem .9rem; align-items: center; background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--bulat); padding: .8rem 1rem; }
+.langkah li::before { content: counter(l); width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; border: 2px solid var(--utama); color: var(--utama); }
+.langkah li.selesai::before { content: "✓"; background: var(--utama); color: #fff; }
+.langkah p { margin: .1rem 0 0; } .langkah .aksi { display: flex; flex-wrap: wrap; gap: .5rem; }
+.kelas-petak { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; }
+.kelas-petak a { display: grid; gap: .1rem; padding: .7rem .9rem; background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--bulat); color: inherit; text-decoration: none; } .kelas-petak strong { font-size: 1.15rem; } .kelas-petak .penuh small { color: var(--hijau); }
+.panel.awas { border-left: 4px solid #c77700; } .blok { display: block; } details.panel { margin: .75rem 0; } details.panel summary { cursor: pointer; font-weight: 600; }
+.pilihan { border: 1px solid var(--garis); background: var(--kartu); border-radius: 999px; padding: .3rem .7rem; margin: .2rem .25rem 0 0; font: inherit; cursor: pointer; } .pilihan:hover { border-color: var(--utama); }
+table.data input[type=search] { min-width: 200px; width: 100%; } @media (max-width: 640px) { table.data input[type=search] { min-width: 0; } table.data td > div { min-width: 0; } }
+@media (max-width: 640px) { .langkah li { grid-template-columns: 2.2rem minmax(0, 1fr); } .langkah .aksi { grid-column: 2; } }

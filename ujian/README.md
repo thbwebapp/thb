@@ -32,4 +32,4 @@ Kunci jawaban tidak pernah dikirim ke siswa sebelum nilainya dibuka, dan penilai
 **Cadangan** di menu Keamanan hanya memuat daftar siswa dan akun. Simpan nilai lewat **Hasil → Unduh Excel**.
 
 ## Mengubah aplikasi
-Ubah `spesifikasi.json`, `js/khusus.js`, `js/soal.js`, `js/kerja.js`, `css/khusus.css`, atau `sql/khusus.sql`; naikkan versi dan `CHANGELOG.md`; lalu `sh alat/bangun.sh SKILL`, `aplikasi.py uji .`, dan `MODUL_UJI=~/.cache/modul-uji node alat/uji.mjs SKILL` (`SKILL` = folder skill aplikasi-sekolah). Tabel `siswa` dan bagian BERSAMA di `sql/khusus.sql` harus sama persis dengan yang ada di folder `presensi-jurnal`.
+Ubah `spesifikasi.json`, `js/khusus.js`, `js/soal.js`, `js/kerja.js`, `css/khusus.css`, atau `sql/khusus.sql`; naikkan versi dan `CHANGELOG.md`; lalu `sh alat/bangun.sh SKILL`, `aplikasi.py uji .`, dan `MODUL_UJI=~/.cache/modul-uji node alat/uji.mjs SKILL` (`SKILL` = folder skill aplikasi-sekolah). Tabel `siswa` dan bagian BERSAMA di `sql/khusus.sql` harus sama persis dengan yang ada di folder `presensi-jurnal` dan `data-sekolah`.
