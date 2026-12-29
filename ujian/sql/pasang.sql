@@ -1,4 +1,4 @@
--- Ujian THB 1.0.0 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
+-- Ujian THB 1.0.1 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
 select private.thb_pasang('pj_', 'Ujian THB');
 select private.thb_tabel('pj_', $spek${"nama": "siswa", "urut": "nama", "kolom": [{"nama": "nis", "judul": "NIS", "maks": 20, "unik": true, "bantuan": "Boleh kosong. Bila diisi, dipakai untuk mencocokkan dengan Rapor SD"}, {"nama": "nama", "wajib": true, "maks": 120}, {"nama": "kelas", "wajib": true, "maks": 12, "saring": true, "bantuan": "Misalnya 4A atau 7B"}, {"nama": "aktif", "jenis": "ya_tidak", "bawaan": true, "bantuan": "Pilih Tidak untuk siswa yang pindah atau lulus"}], "hak": {"admin": "lihat tambah ubah hapus", "guru": "lihat"}, "batas": {"guru": "kelas"}}$spek$::jsonb);
 -- khusus.sql - Ujian THB: ujian berwaktu dari Bank Soal atau soal sendiri. pj_ = awalan aplikasi (sama dengan Presensi dan Jurnal).
@@ -218,16 +218,19 @@ begin
   select coalesce(json_agg(x), '[]') into j from (select s.id, s.jenis, s.materi, s.soal, s.opsi, s.kunci, s.gambar, b.judul bacaan_judul, b.teks bacaan, b.gambar bacaan_gambar from bank.soal s left join bank.bacaan b on b.id = nullif(s.bacaan, '') where s.kelas = (p_isi->>'kelas')::int and s.mapel = p_isi->>'mapel' and (mt is null or s.materi = any (mt)) and (jn is null or s.jenis = any (jn)) and (c is null or position(c in lower(s.soal)) > 0) order by s.materi, s.bacaan, s.jenis, s.id limit 20 offset (h - 1) * 20) x;
   return json_build_object('ok', true, 'total', n, 'baris', j);
 end $f$;
--- memilih acak: merata per topik, soal satu bacaan tetap bersama (paling banyak 5), dan soal yang kalimatnya sama tetapi angkanya berbeda tidak diambil dua kali
+-- memilih acak, merata per topik. Soal berbacaan: beberapa teks dipilih dulu (rata-rata 3-4 soal per teks), lalu soalnya dibagi merata antar topik.
+-- Soal tanpa bacaan: kalimat yang sama dengan angka berbeda tidak diambil dua kali, kecuali soalnya memang kurang
 create or replace function private.pj_bank_acak(p_kelas int, p_mapel text, p_materi text[], p_jenis text[], p_jumlah int, p_kecuali text[]) returns text[] language plpgsql volatile set search_path = '' as $f$
-declare o text[] := '{}'; r record; sisa int; tahap int;
+declare o text[] := '{}'; r record; tahap int; nb int; nt int; ambil int; calon text[] := '{}';
 begin
-  for tahap in 1..2 loop
-    for r in with q as (select s.id, s.materi, coalesce(nullif(s.bacaan, ''), 'x' || s.id) unit, coalesce(s.bacaan, '') <> '' berbacaan, case when tahap = 1 then left(regexp_replace(lower(s.soal), '\{[^}]*\}|[0-9]+|\s+', '', 'g'), 70) || s.jenis || case when s.gambar <> '' then left(s.gambar, 7) else '' end else s.id end kunci from bank.soal s where s.kelas = p_kelas and s.mapel = p_mapel and (p_materi is null or s.materi = any (p_materi)) and s.jenis = any (p_jenis) and not s.id = any (p_kecuali || o)),
-        w as (select id, materi, unit, berbacaan, row_number() over (partition by case when berbacaan then id else kunci end order by random()) kembar, row_number() over (partition by unit order by random()) dalam from q),
-        g as (select unit, min(materi) materi, array_agg(id) ids from w where (berbacaan or kembar = 1) and dalam <= 5 group by unit), z as (select ids, row_number() over (partition by materi order by random()) giliran from g) select ids from z order by giliran, random() loop
-      sisa := p_jumlah - cardinality(o); exit when sisa <= 0; o := o || r.ids[1:sisa];
-    end loop; exit when cardinality(o) >= p_jumlah;
+  select count(*) filter (where coalesce(s.bacaan, '') <> ''), count(*) filter (where coalesce(s.bacaan, '') = '') into nb, nt from bank.soal s where s.kelas = p_kelas and s.mapel = p_mapel and (p_materi is null or s.materi = any (p_materi)) and s.jenis = any (p_jenis) and not s.id = any (p_kecuali);
+  ambil := case when nb = 0 then 0 when nt = 0 then p_jumlah else least(nb, greatest(round(p_jumlah::numeric * nb / (nb + nt))::int, p_jumlah - nt)) end;
+  if ambil > 0 then
+    for r in select array_agg(s.id) ids from bank.soal s where s.kelas = p_kelas and s.mapel = p_mapel and (p_materi is null or s.materi = any (p_materi)) and s.jenis = any (p_jenis) and not s.id = any (p_kecuali) and s.bacaan <> '' group by s.bacaan order by random() loop calon := calon || r.ids; exit when cardinality(calon) >= ceil(ambil * 1.3); end loop;
+    select coalesce(array_agg(x.id), '{}') into o from (select z.id from (select s.id, row_number() over (partition by s.materi order by random()) giliran from bank.soal s where s.id = any (calon)) z order by z.giliran, random() limit ambil) x;
+  end if;
+  for tahap in 1..2 loop exit when cardinality(o) >= p_jumlah;
+    select o || coalesce(array_agg(x.id), '{}') into o from (select g.id from (select w.id, row_number() over (partition by w.materi order by random()) giliran from (select s.id, s.materi, row_number() over (partition by case when tahap = 1 then left(regexp_replace(lower(s.soal), '\{[^}]*\}|[0-9]+|\s+', '', 'g'), 70) || s.jenis || left(coalesce(s.gambar, ''), 7) else s.id end order by random()) kembar from bank.soal s where s.kelas = p_kelas and s.mapel = p_mapel and (p_materi is null or s.materi = any (p_materi)) and s.jenis = any (p_jenis) and not s.id = any (p_kecuali || o) and coalesce(s.bacaan, '') = '') w where w.kembar = 1) g order by g.giliran, random() limit p_jumlah - cardinality(o)) x;
   end loop; return o;
 end $f$;
 create or replace function public.pj_uji_bank_ambil(p_token text, p_isi jsonb) returns json language plpgsql security definer set search_path = '' as $f$
