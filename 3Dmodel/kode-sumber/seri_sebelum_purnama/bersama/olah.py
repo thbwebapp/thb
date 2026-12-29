@@ -8,6 +8,7 @@ def print(*a,**k):
     t=' '.join(map(str,a))[:900]; _sudah[t]=_sudah.get(t,0)+1
     if _sudah[t]<=1 and len(_sudah)<160: _p(t,**k)
 builtins.print=print
+FPS=30 if int(os.path.basename(os.getcwd())[2:4])<5 else 24
 V=glob.glob('/root/.claude/skills/synced/*/video-3d-cerita/mesin')[0]; sys.path[:0]=[V+'/dunia',V]
 def semua(): import cerita; return [s['n'] for s in cerita.SHOT]
 def siap(L,T=None,sk=.3,kol=4):
@@ -44,6 +45,7 @@ def teks_cepat(o):
         if ms and t<ms: u=t/ms; im=(im*(u*u*(3-2*u))).astype(np.uint8)
         return im
     return f
+def jml(n): s=next(x for x in json.load(open('kerja/tl.json'))['shots'] if x['n']==n); return int(round((s['t0']+s['dur'])*FPS))-int(round(s['t0']*FPS))
 def pekerja(L,sk):
     import dunia as D; from concurrent.futures import ThreadPoolExecutor; cv2.setNumThreads(1); pg,tutup,W,H=D.buka(sk); os.makedirs('kerja/klip',exist_ok=True)
     for n in L:
@@ -54,17 +56,17 @@ def pekerja(L,sk):
         for coba in range(3):
             p=None
             try:
-                t0=time.time(); info=D.keterangan(n); pg.evaluate('([n,i])=>siapkan(n,i)',[n,info]); ol=teks_cepat(D.olah(n,info)); N=int(round(info['dur']*30)); hit=0
-                p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-g','60','-threads','1','-pix_fmt','yuv420p','-r','30',o+'.part.mp4'],stdin=subprocess.PIPE)
-                def tulis(im,i): im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC) if im.shape[0]!=H else im; p.stdin.write(ol(im,i/30).tobytes())
+                t0=time.time(); info=D.keterangan(n); pg.evaluate('([n,i])=>siapkan(n,i)',[n,info]); ol=teks_cepat(D.olah(n,info)); N=jml(n); hit=0
+                p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-g',str(2*FPS),'-threads','1','-pix_fmt','yuv420p','-r',str(FPS),o+'.part.mp4'],stdin=subprocess.PIPE)
+                def tulis(im,i): im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC) if im.shape[0]!=H else im; p.stdin.write(ol(im,i/FPS).tobytes())
                 with ThreadPoolExecutor(1) as ex:
                     f=None; a=mentah(D,pg,0.); tulis(a,0); i=0
                     while i<N-1:
                         if i+2<=N-1:
-                            b=mentah(D,pg,(i+2)/30); m=tengah(a,b)
-                            if m is None: m=mentah(D,pg,(i+1)/30); hit+=1
+                            b=mentah(D,pg,(i+2)/FPS); m=tengah(a,b)
+                            if m is None: m=mentah(D,pg,(i+1)/FPS); hit+=1
                             f and f.result(); f=ex.submit(lambda m=m,b=b,i=i: (tulis(m,i+1),tulis(b,i+2))); a=b; i+=2; hit+=1
-                        else: a=mentah(D,pg,(i+1)/30); f and f.result(); f=ex.submit(tulis,a,i+1); i+=1; hit+=1
+                        else: a=mentah(D,pg,(i+1)/FPS); f and f.result(); f=ex.submit(tulis,a,i+1); i+=1; hit+=1
                     f and f.result()
                 p.stdin.close(); assert p.wait()==0; os.replace(o+'.part.mp4',o+'.mp4'); os.remove(o+'.kunci'); print('KLIP',n,N,'frame, digambar',hit+1,',',round(time.time()-t0),'detik',flush=True); break
             except Exception as e:
@@ -74,13 +76,13 @@ def pekerja(L,sk):
                 except Exception: pass
                 time.sleep(4); pg,tutup,W,H=D.buka(sk)
     tutup()
-def render(L,sk=.74):
+def render(L,sk=.74 if FPS==30 else .70):
     for f in glob.glob('kerja/klip/*.kunci'): os.remove(f)
     for n in L:
         if os.path.exists(f'kerja/klip/{n}.mp4'): os.remove(f'kerja/klip/{n}.mp4')
     import dunia as D; L=sorted(L,key=lambda n:-D.keterangan(n)['dur']); g=open('kerja/render.txt','w')
     for i in (0,1): subprocess.Popen(['nice','-n','15',sys.executable,__file__,'pekerja',','.join(L if i==0 else L[1:]+L[:1]),str(sk)],stdout=g,stderr=g,start_new_session=True)
-    print('render dimulai',len(L),'shot',round(sum(D.keterangan(n)['dur'] for n in L)*30),'frame')
+    print('render dimulai',len(L),'shot',round(sum(D.keterangan(n)['dur'] for n in L)*FPS),'frame')
 def tunggu(d):
     t0=time.time(); S=semua()
     while time.time()-t0<d:
@@ -93,7 +95,7 @@ def jadi():
     for q in ('musik.py','dengar.py','gabung.py','periksa.py'): r=subprocess.run([sys.executable,B+'/'+q],capture_output=True,text=True); print('==',q); print(r.stdout[-2600:],r.stderr[-900:] if r.returncode else ''); 
 def baru(no):
     os.makedirs('kerja',exist_ok=True)
-    for f in ('efek.js','latar.js','sutradara.js','tempat_seri.js','judul.ttf','model'):
+    for f in ('efek.js','latar.js','sutradara.js','tempat_seri.js','tempat_kota.js','judul.ttf','model'):
         if not os.path.exists(f): os.symlink('../bersama/'+f,f)
 def suara(): r=subprocess.run([sys.executable,B+'/rekam.py'],capture_output=True,text=True); print('\n'.join(l[:170] for l in r.stdout.split('\n') if 'PERIKSA' in l or 'GAGAL' in l),r.stderr[-900:] if r.returncode else ''); T=json.load(open('kerja/tl.json')); print('total',round(T['total'],1),' '.join(f"{s['n']}:{s['dur']:.1f}[{' '.join(f'{k}@{o:.1f}' for k,o in s['lines'])}]" for s in T['shots']))
 if __name__=='__main__':
