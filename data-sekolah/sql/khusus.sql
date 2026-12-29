@@ -147,11 +147,12 @@ begin
   for x in select * from private.{{p}}aplikasi() order by urut loop
     begin g := private.{{p}}kirim_satu(x, a, s); exception when others then g := 'Gagal mengirim ke ' || x.nama || ': ' || sqlerrm; end;   -- satu aplikasi bermasalah tidak menggagalkan yang lain
     if g is null then delete from public.pj_kirim_gagal where akun_id = a.id and aplikasi = x.kode; else n := n + 1; insert into public.pj_kirim_gagal(akun_id, aplikasi, pesan) values (a.id, x.kode, left(g, 300)) on conflict (akun_id, aplikasi) do update set pesan = excluded.pesan, waktu = now(); end if;
-  end loop; perform set_config('pj.kirim', lalu, true); return n;
+  end loop; delete from public.pj_kirim_gagal where akun_id = a.id and aplikasi = 'semua'; perform set_config('pj.kirim', lalu, true); return n;
 end $f$;
--- dikirim di akhir transaksi, jadi akun dan daftar siswa sudah lengkap
-create or replace function private.{{p}}picu_akun() returns trigger language plpgsql security definer set search_path = '' as $f$ begin perform private.{{p}}kirim(new.id); return null; end $f$;
-create or replace function private.{{p}}picu_siswa() returns trigger language plpgsql security definer set search_path = '' as $f$ begin perform private.{{p}}kirim(new.akun_id); return null; end $f$;
+-- dikirim di akhir transaksi, jadi akun dan daftar siswa sudah lengkap. Perubahan besar (naik kelas) hanya dicatat, lalu dikirim bertahap supaya tidak melewati batas waktu server
+create or replace function private.{{p}}picu(p_akun bigint) returns void language plpgsql set search_path = '' as $f$ begin if current_setting('pj.tunda', true) = '1' then insert into public.pj_kirim_gagal(akun_id, aplikasi, pesan) select id, 'semua', 'Menunggu dikirim. Tekan Kirim ulang semua.' from public.pj_akun where id = p_akun on conflict do nothing; else perform private.{{p}}kirim(p_akun); end if; end $f$;
+create or replace function private.{{p}}picu_akun() returns trigger language plpgsql security definer set search_path = '' as $f$ begin perform private.{{p}}picu(new.id); return null; end $f$;
+create or replace function private.{{p}}picu_siswa() returns trigger language plpgsql security definer set search_path = '' as $f$ begin perform private.{{p}}picu(new.akun_id); return null; end $f$;
 drop trigger if exists kirim_baru on public.pj_akun; drop trigger if exists kirim_ubah on public.pj_akun; drop trigger if exists kirim_siswa_baru on public.pj_siswa; drop trigger if exists kirim_siswa_ubah on public.pj_siswa;
 create constraint trigger kirim_baru after insert on public.pj_akun deferrable initially deferred for each row execute function private.{{p}}picu_akun();
 create constraint trigger kirim_ubah after update on public.pj_akun deferrable initially deferred for each row when ((old.username, old.nama, old.peran, old.kelas, old.cakupan, old.hash, old.aktif) is distinct from (new.username, new.nama, new.peran, new.kelas, new.cakupan, new.hash, new.aktif)) execute function private.{{p}}picu_akun();
@@ -321,11 +322,11 @@ begin
   delete from public.pj_tautan where aplikasi = p_app and username = p_username; if t.akun_id is not null then perform private.{{p}}kirim(t.akun_id); end if;
   perform private.{{p}}catat(a, 'sambungan akun dilepas', p_app || ':' || (t.lama->>'username')); return json_build_object('ok', true);
 end $f$;
--- mengirim ulang semua akun, 40 sekali panggil
-create or replace function public.{{p}}ds_kirim(p_token text, p_mulai bigint default 0) returns json language plpgsql security definer set search_path = '' as $f$
+-- mengirim ulang semua akun, atau hanya yang menunggu (p_antre), 40 sekali panggil
+create or replace function public.{{p}}ds_kirim(p_token text, p_mulai bigint default 0, p_antre boolean default false) returns json language plpgsql security definer set search_path = '' as $f$
 declare a public.{{p}}akun := private.{{p}}sesi(p_token, array['admin']); k bigint; n int := 0; g int := 0; akhir bigint;
 begin
-  for k in select id from public.{{p}}akun where id > coalesce(p_mulai, 0) and peran <> 'ortu' order by id limit 40 loop g := g + private.{{p}}kirim(k); n := n + 1; akhir := k; end loop;
+  for k in select q.id from public.{{p}}akun q where q.id > coalesce(p_mulai, 0) and q.peran <> 'ortu' and (not coalesce(p_antre, false) or exists (select 1 from public.pj_kirim_gagal w where w.akun_id = q.id and w.aplikasi = 'semua')) order by q.id limit 40 loop g := g + private.{{p}}kirim(k); n := n + 1; akhir := k; end loop;
   if n < 40 then perform private.{{p}}catat(a, 'semua akun dikirim ulang'); end if; return json_build_object('ok', true, 'jumlah', n, 'gagal', g, 'lanjut', case when n = 40 then akhir end, 'semua', (select count(*) from public.{{p}}akun where peran <> 'ortu'));
 end $f$;
 create or replace function public.{{p}}ds_pendaftaran(p_token text, p_app text, p_buka boolean) returns json language plpgsql security definer set search_path = '' as $f$
@@ -365,12 +366,12 @@ begin
 end $f$;
 
 -- ==================================================================== NAIK KELAS
--- p_isi: [{"dari": "1A", "ke": "2A"}, {"dari": "6A", "ke": null}] (null = lulus, akunnya dinonaktifkan)
+-- p_isi: [{"dari": "1A", "ke": "2A"}, {"dari": "6A", "ke": null}] (null = lulus, akunnya dinonaktifkan). Sesudahnya halaman memanggil ds_kirim dengan p_antre
 create or replace function public.{{p}}ds_naik(p_token text, p_isi jsonb, p_sandi text) returns json language plpgsql security definer set search_path = '' as $f$
 declare a public.{{p}}akun := private.{{p}}sesi(p_token, array['admin']); m text; n int; l int;
 begin
   m := private.{{p}}konfirmasi(a, p_sandi); if m is not null then return json_build_object('ok', false, 'konfirmasi', true, 'pesan', m); end if;
-  if jsonb_typeof(p_isi) is distinct from 'array' or jsonb_array_length(p_isi) not between 1 and 60 or exists (select 1 from jsonb_array_elements(p_isi) e where private.{{p}}rapi(e->>'dari') is null or char_length(private.{{p}}rapi(e->>'ke')) > 12) or (select count(*) <> count(distinct private.{{p}}rapi(e->>'dari')) from jsonb_array_elements(p_isi) e) then return json_build_object('ok', false, 'pesan', 'Daftar kelas belum benar.'); end if;
+  if jsonb_typeof(p_isi) is distinct from 'array' or jsonb_array_length(p_isi) not between 1 and 60 or exists (select 1 from jsonb_array_elements(p_isi) e where private.{{p}}rapi(e->>'dari') is null or char_length(private.{{p}}rapi(e->>'ke')) > 12) or (select count(*) <> count(distinct private.{{p}}rapi(e->>'dari')) from jsonb_array_elements(p_isi) e) then return json_build_object('ok', false, 'pesan', 'Daftar kelas belum benar.'); end if; perform set_config('pj.tunda', '1', true);
   with p as (select private.{{p}}rapi(e->>'dari') dari, private.{{p}}rapi(e->>'ke') ke from jsonb_array_elements(p_isi) e), u as (update public.{{p}}siswa s set kelas = coalesce(p.ke, s.kelas), aktif = p.ke is not null from p where s.kelas = p.dari and s.aktif is not false and p.ke is distinct from p.dari returning p.ke) select count(ke), count(*) - count(ke) into n, l from u;
   perform private.{{p}}catat(a, 'naik kelas', n || ' naik, ' || l || ' lulus', p_isi); return json_build_object('ok', true, 'naik', n, 'lulus', l);
 end $f$;
