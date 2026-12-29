@@ -11,7 +11,7 @@ tx=Image.new('RGBA',(1100,620)); d=ImageDraw.Draw(tx); d.rounded_rectangle((0,10
 while d.textlength(o['nama'],font=f)>1040: f=J(f.size-6)
 d.text((4,262),o['nama'],font=f,fill=(0,0,0,130),anchor='lm'); d.text((-2,256),o['nama'],font=f,fill='#ffc24a',anchor='lm'); d.text((0,372),o['judul'],font=J(58),fill='white',anchor='lm')
 tn=Image.new('RGBA',(1700,170)); d=ImageDraw.Draw(tn); d.rounded_rectangle((70,24,70+175+d.textlength(o['tanya'],font=B(38)),146),28,fill=(14,12,34,190)); tn.paste(G,(0,8),G); d.text((190,85),o['tanya'],font=B(38),fill='white',anchor='lm')
-N=int(round(lama*30)); p=None if uji else subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','kerja/klip/end.mp4'],stdin=subprocess.PIPE)
+N=int(round(lama*30)); p=None if uji else subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-g','60','-threads','1','-pix_fmt','yuv420p','-r','30','kerja/klip/end.mp4'],stdin=subprocess.PIPE)
 def a_(im,k): q=im.copy(); q.putalpha(Image.fromarray((np.array(q)[...,3]*k).astype(np.uint8))); return q
 for i in ([int(uji*30)] if uji else range(N)):
     t=i/30; im=bg.copy(); e=eo((t-.05)/.6); q=a_(P,e); im.paste(q,(1190+int(60*(1-e)),190),q); e=eo((t-.2)/.55); q=a_(tx,e); im.paste(q,(130-int(60*(1-e)),230),q); e=eo((t-.9)/.5); q=a_(tn,e); im.paste(q,(120,850+int(40*(1-e))),q); z=np.array(im).astype(np.float32)*min(1,t/.35)*min(1,max(0,(lama-.04-t)/.6))

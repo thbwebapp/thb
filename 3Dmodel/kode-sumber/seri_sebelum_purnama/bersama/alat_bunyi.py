@@ -127,6 +127,10 @@ def nada(notasi,t0,b,alat='saron',g=.4,pan=0.,geser=0):       # [(midi|0,ketuk)]
 def akord(ms,t0,d,g=.35,alat='gesek'):
     for i,m in enumerate(ms): p=(i/(max(1,len(ms)-1))-.5)*1.1; M.tambah(koor(m,round(d,3),'o') if alat=='koor' else koor(m,round(d,3)) if alat=='koora' else gesek(m,round(d,3)),t0,g,p)
 def glup(f=420,d=.42): t=q_(d); u=t/d; p=PI*np.cumsum(f*(1-.72*u)+90*np.sin(PI*9*t))/SR; return (np.sin(p)*np.sin(np.pi*u)**.6*.7+bp(n_(d),300,1400)*u**2*np.clip((1-u)*9,0,1)*.8)*.6
+def isak(f=640,d=.42):                                        # isak kecil
+    t=q_(d); u=t/d; g=f*(1.12-.30*u+.05*np.sin(PI*7*t)); x=gergaji(g,t,9); return (bp(x,500,2600)*np.sin(np.pi*np.minimum(1,u*1.6))**1.5*(u<.63)*.32+hp(n_(d),2500)*np.exp(-((u-.8)/.09)**2)*.10)
+def geram(d=1.2,f=70): t=q_(d); x=gergaji(f*(1+.1*np.sin(PI*3*t)),t,20); return bp(x,60,900)*np.sin(np.pi*t/d)*(.6+.4*np.sin(PI*24*t))*.5
+def semburan(d=3.): t=q_(d); x=n_(d); return (bp(x,300,5200)*.7+lp(x,260)*1.4)*np.minimum(1,t/.12)*np.clip((d-t)/.6,0,1)*.6
 def sedot(d=.5): t=q_(d); u=t/d; x=n_(d); return (bp(x,500,2600)*(1-u)+bp(x,250,900)*u)*u**1.6*np.clip((1-u)*14,0,1)*1.0
 def kobar(d=.8): t=q_(d); x=n_(d); return (lp(x,900)*1.3+bp(x,1500,6000)*.35)*np.minimum(1,t/.05)*np.exp(-t/(d*.35))*.7
 def kaca(n=4,d=1.3):
