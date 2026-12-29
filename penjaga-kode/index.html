@@ -1616,6 +1616,7 @@ const Remote = {
         headers: rpcHeaders(),
         body: JSON.stringify(args)
       });
+      if (!r.ok) { const g = /^DATA_SEKOLAH: (.+)/.exec(((await r.json().catch(() => null)) || {}).message || ''); if (g) return { ok: false, pesan: g[1] }; }
       if (!r.ok) return { ok: false, pesan: 'Server menolak permintaan (' + r.status + '). Pastikan SQL setup sudah dijalankan.', net: true };
       return await r.json();
     } catch (e) { return Object.assign({ net: true }, NET_ERR); }
@@ -1797,11 +1798,11 @@ function viewLogin() {
   app.innerHTML = '<div class="screen"><div class="wrap narrow">' + topBrand() +
     '<form class="card form" data-form="login" autocomplete="off"><h2>Masuk</h2>' +
     '<label>Username<input id="f-user" name="username" value="' + esc(last) + '" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>' +
-    '<label>PIN (4 angka)<input id="f-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>' +
+    '<label>PIN<input id="f-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required></label>' +
     '<div class="msg" id="f-msg" role="alert"></div>' +
     '<button class="btn wide" type="submit">Masuk</button>' +
     '<button class="btn sec wide" type="button" data-act="go-register">Buat akun baru</button></form>' +
-    '<p class="foot"><button class="link" data-act="go-guru">Masuk sebagai guru</button></p>' +
+    '<p class="foot"><button class="link" data-act="go-guru">Masuk sebagai guru</button></p><p class="foot">Versi 1.1.0</p>' +
     (ONLINE ? '' : '<p class="notice">Mode coba: data hanya tersimpan di perangkat ini. Hubungkan Supabase agar progres tersimpan online (lihat PANDUAN).</p>') +
     '</div></div>';
   setTimeout(() => { const f = $(last ? '#f-pin' : '#f-user'); if (f) f.focus(); }, 30);
@@ -1820,7 +1821,7 @@ function viewRegister() {
 }
 async function submitLogin(f) {
   const u = f.username.value.trim().toLowerCase(), pin = f.pin.value.trim(); const msg = $('#f-msg');
-  if (!/^\d{4}$/.test(pin)) { msg.textContent = 'PIN harus 4 angka.'; return; }
+  if (!/^\d{4,6}$/.test(pin)) { msg.textContent = 'PIN harus 4 sampai 6 angka.'; return; }
   msg.textContent = 'Memeriksa...'; const r = await Backend.login(u, pin);
   if (!r || !r.ok) { msg.textContent = (r && r.pesan) || 'Gagal masuk.'; return; }
   startSession(r, pin, false);

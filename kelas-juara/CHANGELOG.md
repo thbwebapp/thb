@@ -1,5 +1,12 @@
 # Catatan perubahan · Kelas Juara
 
+## v1.7.0 (29 Desember 2026)
+**Akun dari Data Sekolah**
+- Siswa dan guru yang diisi di Data Sekolah langsung bisa masuk dengan username dan PIN yang sama seperti di Ujian THB. Nama, kelas, rombel, agama, dan kenaikan kelas mengikuti Data Sekolah.
+- Siswa dan guru dengan akun seperti itu bisa mengganti PIN atau kata sandinya di sini, dan perubahannya berlaku di semua aplikasi (PIN 6 angka, kata sandi minimal 15 karakter).
+- Mengubah nama, kelas, atau PIN akun seperti itu lewat panel guru ditolak dengan pesan yang menunjukkan tempatnya. Akun lama yang belum disambungkan tidak berubah.
+- Kata sandi guru boleh berupa kalimat tanpa angka bila panjangnya minimal 15 karakter.
+
 ## v1.6.0 (23 Desember 2026)
 **Sesuai/Tidak Sesuai dan Fakta/Tidak Fakta**
 - Soal Benar/Salah dari Bank Soal kini bisa tampil dengan pilihan Sesuai/Tidak Sesuai atau Fakta/Tidak Fakta, mengikuti kalimat perintah di soalnya. Penilaian, draf PR, dan jawaban tersimpan bekerja seperti sebelumnya.

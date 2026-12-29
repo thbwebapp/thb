@@ -1,5 +1,8 @@
 # Catatan perubahan Ujian THB
 
+## 1.1.0 – 2026-12-29
+- Akun siswa berlaku juga di Kelas Juara dan game sekolah lewat Data Sekolah. Username lama siswa dipakai lagi bila akunnya sudah disambungkan. Kolom NISN dan agama ditambahkan.
+
 ## 1.0.1 – 2026-12-29
 - Pengambilan acak dari Bank Soal kini merata per topik juga untuk soal berbacaan (Literasi).
 

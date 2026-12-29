@@ -57,17 +57,27 @@ returns jsonb language sql stable security definer set search_path = public as $
     'buka_semua',  coalesce((select nilai from public.lb_pengaturan where kunci = 'buka_semua'), 'tidak'));
 $$;
 
+-- PIN dari Data Sekolah. Bila Data Sekolah belum terpasang, PIN dicocokkan seperti biasa
+create schema if not exists private;
+do $do$ begin if to_regprocedure('private.pj_pin(text,text,text,text)') is null then
+  execute $e$create function private.pj_pin(p_app text, p_user text, p_pin text, p_hash text) returns text language sql security definer set search_path = '' as $s$ select case when extensions.crypt(p_pin, p_hash) = p_hash then 'ya' else 'tidak' end $s$ $e$;
+  execute 'revoke all on function private.pj_pin(text,text,text,text) from public';
+end if; end $do$;
+
 -- username + PIN. Salah PIN 5 kali -> akun dikunci 5 menit.
 create or replace function public.lb_verifikasi(p_username text, p_pin text)
 returns text language plpgsql security definer set search_path = public, extensions as $$
-declare s public.lb_siswa%rowtype; u text := lower(btrim(coalesce(p_username, '')));
+declare s public.lb_siswa%rowtype; c text; u text := lower(btrim(coalesce(p_username, '')));
 begin
   select * into s from public.lb_siswa where username = u for update;
   if not found then perform pg_sleep(0.5); return 'Username atau PIN salah.'; end if;
+  if s.terkunci_sampai = 'infinity' then return 'Akun ini sedang tidak aktif. Tanyakan kepada gurumu.'; end if;
   if s.terkunci_sampai is not null and s.terkunci_sampai > now() then
     return 'Terlalu banyak PIN salah. Coba lagi beberapa menit lagi atau minta guru mengatur ulang PIN.';
   end if;
-  if p_pin is not null and extensions.crypt(p_pin, s.pin_hash) = s.pin_hash then
+  c := private.pj_pin('lb', s.username, p_pin, s.pin_hash);
+  if c = 'lama' then return 'PIN-mu sudah diganti. Pakai username dan PIN di kartu akun sekolah.'; end if;
+  if c = 'ya' then
     update public.lb_siswa set salah_pin = 0, terkunci_sampai = null, terakhir = now() where username = u;
     return null;
   end if;

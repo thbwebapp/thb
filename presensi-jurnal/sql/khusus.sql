@@ -1,17 +1,57 @@
 -- khusus.sql - presensi per pertemuan, jurnal mengajar, dan rekap untuk Rapor. {{p}} = awalan aplikasi.
--- ==== BERSAMA (bagian ini sama persis di presensi-jurnal dan ujian; akun dan daftar siswa dipakai kedua aplikasi) ====
+-- ==== BERSAMA (bagian ini sama persis di data-sekolah, presensi-jurnal, dan ujian; akun dan daftar siswa dipakai ketiganya) ====
 alter table public.{{p}}siswa add column if not exists akun_id bigint references public.{{p}}akun(id) on delete set null;
 create unique index if not exists uk_{{p}}siswa_akun on public.{{p}}siswa (akun_id);
-create or replace function private.{{p}}rapi(t text) returns text language sql immutable set search_path = '' as $f$ select nullif(upper(regexp_replace(regexp_replace(coalesce(t, ''), '^\s*kelas\s*', '', 'i'), '\s+', '', 'g')), '') $f$;
+-- penulisan kelas diseragamkan: "kelas 7 a" menjadi 7A, "IV B" menjadi 4B
+create or replace function private.{{p}}rapi(t text) returns text language plpgsql immutable set search_path = '' as $f$
+declare k text := nullif(upper(regexp_replace(regexp_replace(coalesce(t, ''), '^\s*kelas\s*', '', 'i'), '\s+', '', 'g')), ''); m text[];
+begin m := regexp_match(k, '^(XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)([^IVX].*)?$'); if m is null then return k; end if; return array_position(array['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], m[1]) || coalesce(m[2], ''); end $f$;
+create or replace function private.{{p}}agama(p text) returns text language sql immutable set search_path = '' as $f$ select case regexp_replace(lower(coalesce(p, '')), '[^a-z]', '', 'g') when 'islam' then 'Islam' when 'kristen' then 'Kristen' when 'protestan' then 'Kristen' when 'kristenprotestan' then 'Kristen' when 'katolik' then 'Katolik' when 'katholik' then 'Katolik' when 'hindu' then 'Hindu' when 'buddha' then 'Buddha' when 'budha' then 'Buddha' when 'khonghucu' then 'Khonghucu' when 'konghucu' then 'Khonghucu' end $f$;
 create or replace function private.{{p}}rapi_kelas() returns trigger language plpgsql set search_path = '' as $f$ begin new.kelas := private.{{p}}rapi(new.kelas); return new; end $f$;
+create or replace function private.{{p}}rapi_siswa() returns trigger language plpgsql set search_path = '' as $f$ begin new.kelas := private.{{p}}rapi(new.kelas); new.nama := regexp_replace(trim(new.nama), '\s+', ' ', 'g'); new.agama := coalesce(private.{{p}}agama(new.agama), nullif(trim(new.agama), '')); return new; end $f$;
 create or replace function private.{{p}}rapi_akun() returns trigger language plpgsql set search_path = '' as $f$ begin new.kelas := private.{{p}}rapi(new.kelas); if new.cakupan is not null then new.cakupan := (select nullif(array_agg(distinct x), '{}') from (select private.{{p}}rapi(u) x from unnest(new.cakupan) u) q where x is not null); end if; return new; end $f$;
 create or replace trigger rapi_akun before insert or update on public.{{p}}akun for each row execute function private.{{p}}rapi_akun();
-create or replace trigger rapi_kelas before insert or update on public.{{p}}siswa for each row execute function private.{{p}}rapi_kelas();
--- nama, kelas, dan status aktif siswa ikut ke akunnya
-create or replace function private.{{p}}ikut_akun() returns trigger language plpgsql set search_path = '' as $f$ begin if new.akun_id is not null and (new.nama, new.kelas, new.aktif) is distinct from (old.nama, old.kelas, old.aktif) then update public.{{p}}akun set nama = new.nama, kelas = new.kelas, aktif = coalesce(new.aktif, true) where id = new.akun_id; end if; return new; end $f$;
+create or replace trigger rapi_kelas before insert or update on public.{{p}}siswa for each row execute function private.{{p}}rapi_siswa();
+-- nama, kelas, dan status aktif siswa selalu sama dengan akunnya, dari mana pun diubah
+create or replace function private.{{p}}ikut_akun() returns trigger language plpgsql set search_path = '' as $f$ begin if new.akun_id is not null and (new.nama, new.kelas, new.aktif) is distinct from (old.nama, old.kelas, old.aktif) then update public.{{p}}akun set nama = new.nama, kelas = new.kelas, aktif = coalesce(new.aktif, true) where id = new.akun_id and (nama, kelas, aktif) is distinct from (new.nama, new.kelas, coalesce(new.aktif, true)); end if; return new; end $f$;
 create or replace trigger ikut_akun after update on public.{{p}}siswa for each row execute function private.{{p}}ikut_akun();
+create or replace function private.{{p}}ikut_siswa() returns trigger language plpgsql set search_path = '' as $f$ begin if new.peran = 'murid' and new.kelas is not null then update public.{{p}}siswa set nama = new.nama, kelas = new.kelas, aktif = new.aktif where akun_id = new.id and (nama, kelas, coalesce(aktif, true)) is distinct from (new.nama, new.kelas, new.aktif); end if; return new; end $f$;
+create or replace trigger ikut_siswa after update of nama, kelas, aktif on public.{{p}}akun for each row execute function private.{{p}}ikut_siswa();
 create or replace function private.{{p}}boleh_kelas(a public.{{p}}akun, p_kelas text) returns boolean language sql immutable set search_path = '' as $f$ select a.peran = 'admin' or (a.peran = 'guru' and p_kelas is not null and (a.cakupan is null or p_kelas = any (a.cakupan))) $f$;
 create or replace function private.{{p}}tolak_kelas() returns json language sql immutable set search_path = '' as $f$ select json_build_object('ok', false, 'pesan', 'Ini bukan kelas Anda. Minta admin menambahkan kelasnya di menu Akun.') $f$;
+-- username baru: nama depan + huruf awal nama kedua. Bila Data Sekolah terpasang, username lama siswa dipakai lagi dan username yang sudah ada di game lain dihindari
+create or replace function private.{{p}}username_baru(p_nama text, p_siswa bigint default null) returns text language plpgsql set search_path = '' as $f$
+declare d text; u text; i int := 1; b boolean; h boolean := to_regprocedure('private.{{p}}dipakai_lain(text,bigint)') is not null;
+begin
+  if h and p_siswa is not null then execute 'select private.{{p}}username_lama($1)' into u using p_siswa; if u is not null then return u; end if; end if;
+  d := left(regexp_replace(lower(split_part(trim(p_nama), ' ', 1) || coalesce(left(nullif(split_part(trim(p_nama), ' ', 2), ''), 1), '')), '[^a-z0-9]', '', 'g'), 17); if char_length(d) < 3 then d := d || 'thb'; end if;
+  loop u := d || case when i > 1 then i::text else '' end; b := exists (select 1 from public.{{p}}akun where username = u);
+    if h and not b then execute 'select private.{{p}}dipakai_lain($1, $2)' into b using u, p_siswa; end if; if not b then return u; end if; i := i + 1; end loop;
+end $f$;
+-- data siswa dari akunnya. Akun murid yang dibuat lewat menu Akun disambungkan ke daftar siswa (nama dan kelas sama), atau ditambahkan
+create or replace function private.{{p}}siswa_dari(a public.{{p}}akun) returns public.{{p}}siswa language plpgsql set search_path = '' as $f$
+declare s public.{{p}}siswa;
+begin
+  select * into s from public.{{p}}siswa where akun_id = a.id; if found then return s; end if; if a.kelas is null then return null; end if;
+  update public.{{p}}siswa set akun_id = a.id where id = (select id from public.{{p}}siswa where akun_id is null and kelas = a.kelas and lower(trim(nama)) = lower(trim(a.nama)) limit 1) returning * into s; if found then return s; end if;
+  insert into public.{{p}}siswa(nama, kelas, aktif, akun_id) values (a.nama, a.kelas, true, a.id) returning * into s; return s;
+end $f$;
+create or replace function public.{{p}}uji_akun(p_token text, p_kelas text) returns json language plpgsql security definer set search_path = '' as $f$
+declare a public.{{p}}akun := private.{{p}}sesi(p_token, array['admin','guru']); kl text := private.{{p}}rapi(p_kelas);
+begin if not private.{{p}}boleh_kelas(a, kl) then return private.{{p}}tolak_kelas(); end if; return json_build_object('ok', true, 'baris', (select coalesce(json_agg(json_build_object('id', s.id, 'nama', s.nama, 'kelas', s.kelas, 'username', k.username, 'terakhir_masuk', k.terakhir_masuk) order by lower(s.nama)), '[]') from public.{{p}}siswa s left join public.{{p}}akun k on k.id = s.akun_id where s.kelas = kl and s.aktif is not false)); end $f$;
+-- membuat akun (atau PIN baru) untuk siswa yang dipilih, paling banyak 12 sekali panggil. PIN hanya ditampilkan sekali
+create or replace function public.{{p}}uji_akun_buat(p_token text, p_ids jsonb, p_reset boolean default false) returns json language plpgsql security definer set search_path = '' as $f$
+declare a public.{{p}}akun := private.{{p}}sesi(p_token, array['admin','guru']); s public.{{p}}siswa; o jsonb := '[]'; u text; p text; k bigint;
+begin
+  if jsonb_typeof(p_ids) <> 'array' or jsonb_array_length(p_ids) > 12 then return json_build_object('ok', false, 'pesan', 'Paling banyak 12 siswa sekali panggil.'); end if;
+  for s in select * from public.{{p}}siswa where id in (select v::bigint from jsonb_array_elements_text(p_ids) v) and aktif is not false order by lower(nama) for update loop
+    if not private.{{p}}boleh_kelas(a, s.kelas) then raise exception 'TIDAK_BERHAK'; end if; if s.akun_id is not null and not coalesce(p_reset, false) then continue; end if; p := private.{{p}}pin_acak();
+    if s.akun_id is null then u := private.{{p}}username_baru(s.nama, s.id);
+      insert into public.{{p}}akun(username, nama, peran, kelas, hash) values (u, s.nama, 'murid', s.kelas, extensions.crypt(p, extensions.gen_salt('bf', 10))) returning id into k; update public.{{p}}siswa set akun_id = k where id = s.id;
+    else update public.{{p}}akun set hash = extensions.crypt(p, extensions.gen_salt('bf', 10)), aktif = true where id = s.akun_id returning username into u; delete from public.{{p}}sesi where akun_id = s.akun_id; delete from public.{{p}}coba where kunci = 'u:' || u; end if;
+    o := o || jsonb_build_object('id', s.id, 'nama', s.nama, 'kelas', s.kelas, 'username', u, 'pin', p);
+  end loop; perform private.{{p}}catat(a, case when p_reset then 'PIN siswa diganti' else 'akun siswa dibuat' end, jsonb_array_length(o) || ' siswa'); return json_build_object('ok', true, 'baris', o);
+end $f$;
 -- ==== AKHIR BERSAMA ====
 
 create or replace trigger rapi_kelas before insert or update on public.{{p}}jadwal for each row execute function private.{{p}}rapi_kelas();

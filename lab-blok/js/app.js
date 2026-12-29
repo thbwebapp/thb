@@ -1,7 +1,7 @@
 /* Lab Blok — aplikasi utama: akun, peta belajar, ruang kerja, pemeriksa misi, catatan progres, panel guru. */
 (function () {
 'use strict';
-const VERSI = '1.0.0';
+const VERSI = '1.1.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -38,7 +38,8 @@ async function rpc(fn, args) {
   } catch (e) { const x = new Error('Tidak tersambung ke internet / server.'); x.kode = 'jaringan'; throw x; }
   finally { clearTimeout(tm); }
   if (!r.ok) {
-    const t = await r.text().catch(() => '');
+    const t = await r.text().catch(() => ''), ds = /DATA_SEKOLAH: ([^"]+)/.exec(t);
+    if (ds) { const x = new Error(ds[1]); x.kode = 'http'; throw x; }
     const x = new Error(r.status === 404 || /PGRST202|Could not find the function/.test(t) ? 'Database Lab Blok belum disiapkan. Pakai Mode Coba dulu, atau minta guru menjalankan supabase.sql.' : 'Server menolak permintaan (' + r.status + ').');
     x.kode = r.status === 404 ? 'db-belum' : 'http'; throw x;
   }
@@ -200,7 +201,7 @@ function siapMasuk() {
   $('#f-masuk').onsubmit = async e => {
     e.preventDefault();
     const u = $('#m-user').value.trim().toLowerCase(), p = $('#m-pin').value.trim();
-    if (!u || !/^\d{4}$/.test(p)) return pesanMasuk('Isi username dan PIN 4 angka.');
+    if (!u || !/^\d{4,6}$/.test(p)) return pesanMasuk('Isi username dan PIN.');
     pesanMasuk('Memeriksa…', 'info');
     try {
       const r = await rpc('lb_masuk', { p_username: u, p_pin: p });
@@ -230,7 +231,7 @@ function siapMasuk() {
     bukaPeta();
   };
   $('#b-guru').onclick = () => bukaGuruMasuk();
-  $$('.pin-only').forEach(i => i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, 4); }));
+  $$('.pin-only').forEach(i => i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, i.maxLength > 0 ? i.maxLength : 4); }));
   $('#d-user').addEventListener('input', e => { e.target.value = e.target.value.toLowerCase().replace(/\s/g, ''); });
 }
 function pesanMasuk(t, jenis) { const el = $('#pesan-masuk'); el.textContent = t; el.className = 'pesan ' + (jenis || 'galat'); }
@@ -868,7 +869,7 @@ function bukaProgres() {
   tampilLayar('l-progres');
 }
 function gantiPin() {
-  const m = modal(`<h3>🔑 Ganti PIN</h3><form class="form-kolom"><label>PIN lama<input class="isian pin-only" name="lama" inputmode="numeric" maxlength="4" type="password" required></label>
+  const m = modal(`<h3>🔑 Ganti PIN</h3><form class="form-kolom"><label>PIN lama<input class="isian pin-only" name="lama" inputmode="numeric" maxlength="6" type="password" required></label>
     <label>PIN baru (4 angka)<input class="isian pin-only" name="baru" inputmode="numeric" maxlength="4" type="password" required></label>
     <div class="pesan galat" data-p></div><div class="tombol-baris"><button class="tb biru">Simpan</button></div></form>`);
   const f = m.querySelector('form');

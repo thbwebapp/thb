@@ -10,7 +10,7 @@ Pindahan dari `nikokusuma/thb` (Desember 2026), lengkap dengan riwayat perubahan
 
 | Kelompok | Folder |
 |---|---|
-| Alat Guru | `request-guru` (permintaan guru yang dikerjakan otomatis), `presensi-jurnal` (presensi, jurnal mengajar, rekap kehadiran untuk Rapor), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (Koleksi Model 3D) |
+| Alat Guru | `data-sekolah` (daftar siswa dan guru untuk semua aplikasi), `request-guru` (permintaan guru yang dikerjakan otomatis), `presensi-jurnal` (presensi, jurnal mengajar, rekap kehadiran untuk Rapor), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (Koleksi Model 3D) |
 | Pelajaran | `ujian` (simulasi TKA, ulangan, ujian semester), `kelas-juara`, `lab-blok`, `spasial`, `belajar-3d`, `rantai-makanan`, `unsur-rupa`, `grammar-lab`, `a-atau-an` |
 | Mandarin | `urutan-goresan`, `lengkapi-goresan`, `cari-radikal`, `susun-kalimat` |
 | Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
@@ -30,11 +30,14 @@ Buat folder baru berisi `index.html`. Menu di portal muncul otomatis. Untuk meng
 Jangan mengganti nama folder ini tanpa mengubah aplikasi yang memakainya:
 
 - `kelas-juara` dan `ujian` memakai `bank-soal`; `ujian` juga memakai font aksara Jawa di `kelas-juara/assets`
-- `presensi-jurnal` dan `ujian` memakai akun dan daftar siswa yang sama (awalan database `pj_`)
+- `data-sekolah`, `presensi-jurnal`, dan `ujian` memakai akun dan daftar siswa yang sama (awalan database `pj_`)
+- `data-sekolah` mengirim akun ke `kelas-juara`, `nusablok`, `penjaga-kode`, `lab-blok`, `3D-fashion`, `request-guru`, Satria Nusantara, serta Crush Bot dan Tambang Gua (repo `nikokusuma/games`); `rapor` terhubung lewat tombol di menu Kelas & Siswa
 - `rantai-makanan` memakai `3Dmodel`
 - `cari-radikal` dan `lengkapi-goresan` memakai `urutan-goresan`
 
 ## Database
+
+Siswa dan guru hanya diisi di `data-sekolah`. Aplikasi baru yang memerlukan akun sebaiknya memakai tabel `pj_siswa` dan `pj_akun` langsung, bukan membuat daftar siswa sendiri. Cara menyambungkannya ada di `data-sekolah/README.md`.
 
 Sebagian besar aplikasi memakai Supabase. `rapor` memakai Firebase (project `raporthb`); aturan keamanannya ada di `rapor/firestore.rules` dan dipasang manual lewat Firebase Console.
 

@@ -21,6 +21,7 @@ export class Sesi {
     if (/SESI_HABIS/.test(p)) { this.habis('Sesi berakhir. Silakan masuk lagi.'); throw new Error('Sesi berakhir.'); }
     if (/WAJIB_GANTI/.test(p)) { this.saatWajibGanti?.(); throw new Error('Ganti kata sandi dulu.'); }
     if (/TIDAK_BERHAK/.test(p)) throw new Error('Anda tidak berhak melakukan ini.');
+    if (/^DATA_SEKOLAH: /.test(p)) throw new Error(p.slice(14));
     throw new Error(r.status >= 500 ? 'Server sedang sibuk. Coba lagi sebentar.' : 'Permintaan gagal. ' + (d?.code || r.status));
   }
   panggil(fungsi, isi = {}) { return this.rpc(fungsi, { p_token: this.token, ...isi }); }

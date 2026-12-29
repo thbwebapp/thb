@@ -220,7 +220,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* =====================================================================
    3D FASHION — data: bahan, model pakaian, tema show, bank soal
    ===================================================================== */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 /* ---------- Bahan kain ---------- */
 // p = pola, c = warna dasar, c2 = warna kedua, k = kilap, nus = kain Nusantara
@@ -1144,13 +1144,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 async function login(user, pin, kelas, gender) {
   user = user.trim().replace(/\s+/g, ' ');
   if (!/^[A-Za-z0-9_ .-]{2,24}$/.test(user)) return { err: 'Nama 2–24 karakter (huruf, angka, spasi).' };
-  if (!/^\d{4}$/.test(pin)) return { err: 'PIN harus 4 angka.' };
+  if (!/^\d{4,6}$/.test(pin)) return { err: 'PIN harus 4 sampai 6 angka.' };
   const local = Store.readLocal(user);
   let data = null, offline = false;
   if (Store.cloud()) {
     try {
       const r = await Store.rpc('fashion_login', { p_user: user, p_pin: pin });
       if (r.server_now) Clock.fromServer(r.server_now);
+      if (r.status === 'terkunci') return { err: 'Terlalu banyak salah PIN. Coba lagi beberapa menit lagi, atau minta guru membuat PIN baru.' };
       if (r.status === 'pin_salah') return { err: 'PIN salah untuk nama ini.' };
       if (r.status === 'tidak_valid') return { err: 'Nama atau PIN tidak valid.' };
       if (r.status === 'ok') data = r.data;
@@ -2222,7 +2223,7 @@ function showLogin() {
   const last = localStorage.getItem('3dfashion:last') || '';
   let kelas = 3, gender = 'p';
   const name = h('input', { id: 'inName', placeholder: 'Nama panggilanmu', maxlength: 24, value: last, autocomplete: 'off' });
-  const pin = h('input', { id: 'inPin', placeholder: 'PIN 4 angka', maxlength: 4, inputmode: 'numeric', type: 'password', autocomplete: 'off' });
+  const pin = h('input', { id: 'inPin', placeholder: 'PIN 4 sampai 6 angka', maxlength: 6, inputmode: 'numeric', type: 'password', autocomplete: 'off' });
   const err = h('div', { class: 'err' });
   const kb = h('div', { class: 'chips' }, [1, 2, 3, 4, 5, 6].map(k => h('button', { class: 'chip' + (k === kelas ? ' on' : ''), onclick: ev => { kelas = k; kb.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); ev.currentTarget.classList.add('on'); } }, String(k))));
   const gb = h('div', { class: 'chips' }, [['p', '👧 Cewek'], ['l', '👦 Cowok']].map(([g, t]) => h('button', { class: 'chip' + (g === gender ? ' on' : ''), onclick: ev => { gender = g; gb.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); ev.currentTarget.classList.add('on'); } }, t)));

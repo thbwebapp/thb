@@ -1,7 +1,7 @@
 // skema.js - dibuat dari spesifikasi.json oleh aplikasi.py. Jangan diubah tangan.
 export const APP = {
  "nama": "Ujian THB",
- "versi": "1.0.1",
+ "versi": "1.1.0",
  "awalan": "pj_",
  "sekolah": "Sekolah Tunas Harum Bangsa",
  "kota": "Semarang",
@@ -22,6 +22,14 @@ export const APP = {
      "bantuan": "Boleh kosong. Bila diisi, dipakai untuk mencocokkan dengan Rapor SD"
     },
     {
+     "nama": "nisn",
+     "judul": "NISN",
+     "maks": 20,
+     "unik": true,
+     "sembunyi": true,
+     "bantuan": "Boleh kosong. Dipakai Rapor SD"
+    },
+    {
      "nama": "nama",
      "wajib": true,
      "maks": 120
@@ -32,6 +40,21 @@ export const APP = {
      "maks": 12,
      "saring": true,
      "bantuan": "Misalnya 4A atau 7B"
+    },
+    {
+     "nama": "agama",
+     "judul": "Agama",
+     "jenis": "pilihan",
+     "isi": [
+      "Islam",
+      "Kristen",
+      "Katolik",
+      "Hindu",
+      "Buddha",
+      "Khonghucu"
+     ],
+     "sembunyi": true,
+     "bantuan": "Untuk pelajaran agama di Rapor SD dan Kelas Juara"
     },
     {
      "nama": "aktif",

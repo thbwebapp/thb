@@ -1,5 +1,11 @@
 # Catatan perubahan · Rapor SD
 
+## v2.2.0 (29 Desember 2026)
+**Terhubung dengan Data Sekolah**
+- Menu Kelas & Siswa punya bagian Data Sekolah (khusus admin). **Kirim** mengisi Data Sekolah dengan siswa dan guru yang sudah ada di Rapor. **Ambil** menambah dan memperbarui siswa Rapor: nama, NIS, NISN, agama, dan kelas.
+- Sebelum disimpan, perubahan ditampilkan dulu. Siswa yang tidak ada di Data Sekolah dibiarkan; tidak ada siswa atau nilai yang dihapus.
+- Menu Tambah User bisa mengambil nama guru dan kelasnya dari Data Sekolah. Email tetap diisi, karena Rapor masuk dengan email.
+
 ## v2.1.0 (24 Desember 2026)
 **Rencana penilaian untuk Mandarin dan Inggris**
 - Pelajaran 4 bagian kini bisa memakai rencana penilaian di menu Nilai. Reading, Listening, Writing, dan Speaking masing-masing punya 1 sampai 10 kolom, dengan nama dan tautan capaian sendiri.
