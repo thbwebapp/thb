@@ -7,7 +7,7 @@ panca: Malam kedua. Lintang menyimpan suara di dalam kendi.
 panca: Ia lebih suka mendengar rekaman daripada bertemu orang.
 s02 .8 .7 1.2
 lintang: Ini suara Nenek.
-nenek: Lintang, sudah makan, Nak?
+nenek: Lintang, kamu sudah makan, Nak?
 s03 .8 .5 3.0
 lintang: Ini hujan pertama tahun lalu.
 s04 1.4 .5 1.0

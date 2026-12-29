@@ -104,7 +104,7 @@ def ledak(t,s=1.,g=1.,pan=0.): E.tambah(dentum(s),t,g,pan)
 def sorak(d=4.2):
     x=ramai(d,17)*3.2; t=q_(d)[:len(x)]; r=np.random.default_rng(5); y=np.zeros((len(t),2))
     for i in range(16):
-        f=r.uniform(180,520); l=r.uniform(.7,1.6); s=r.uniform(0,d-l-.1); q=q_(l); u=q/l; z=gergaji(f*(1+.35*np.sin(np.pi*u)),q,18); z=(bp(z,650,1200)+.5*bp(z,1300,2600))*np.sin(np.pi*u)**.7*.16; k=int(s*SR); p=r.uniform(.1,.9); y[k:k+len(z),0]+=z*(1-p); y[k:k+len(z),1]+=z*p
+        f=r.uniform(180,520); l=min(r.uniform(.7,1.6),max(.3,d-.25)); s=r.uniform(0,max(.02,d-l-.1)); q=q_(l); u=q/l; z=gergaji(f*(1+.35*np.sin(np.pi*u)),q,18); z=(bp(z,650,1200)+.5*bp(z,1300,2600))*np.sin(np.pi*u)**.7*.16; k=int(s*SR); p=r.uniform(.1,.9); z=z[:max(0,len(y)-k)]; y[k:k+len(z),0]+=z*(1-p); y[k:k+len(z),1]+=z*p
     return (x+y)*np.minimum(1,t/.3)[:,None]*np.clip((d-t)/1.,0,1)[:,None]
 def kembang(t,g=.4,pan=0): E.tambah(desir(.5,700,3000),t-.5,g*.4,pan); E.tambah(dentum(.45,1.2),t,g,pan); E.tambah(kerlip(1.0,26),t+.1,g*1.2,pan)
 def langkah_(t0,t1,j=.36,g=.10):
@@ -137,7 +137,7 @@ def kaca(n=4,d=1.3):
     y=np.zeros(int((d+1)*SR)); tt=0; g=.8
     for i in range(n): z=denting(.9,R.uniform(1900,2700)); k=int(tt*SR); y[k:k+len(z)]+=z*g; tt+=.30*.72**i+.04; g*=.68
     return y
-def detak(): t=q_(.5); f=lambda s: np.where(t>=s,np.sin(PI*np.cumsum(46+40*np.exp(-np.maximum(t-s,0)/.03))/SR)*np.exp(-np.maximum(t-s,0)/.09),0); return (f(0)+.7*f(.17))*.8
+def detak_1(): t=q_(.5); f=lambda s: np.where(t>=s,np.sin(PI*np.cumsum(46+40*np.exp(-np.maximum(t-s,0)/.03))/SR)*np.exp(-np.maximum(t-s,0)/.09),0); return (f(0)+.7*f(.17))*.8
 def derit(d=.7): t=q_(d); f=300+160*np.sin(PI*1.1*t)+25*np.sin(PI*23*t); return bp(gergaji(f,t,18),700,2600)*np.sin(np.pi*t/d)*.10
 def gong_sumbang(d=5.): t=q_(d); x=gong(38,7.)[:len(t)]*.8+gong(39,7.)[:len(t)]*.7; w=1+.018*np.sin(PI*3.1*t); y=np.interp(np.cumsum(w)/SR,t,x); return y+bp(n_(d),900,2600)*np.exp(-t/.35)*.10*np.sign(np.sin(PI*61*t))
 def titik_langkah(t0,t1,j=.5,g=.16,pan=0.):
@@ -179,3 +179,11 @@ def campur(gm=.50,ge=.62,gd=1.25,marjin=None,kecil=(),hening=(),lufs=-15.5):
     assert not np.isnan(x).any(); sf.write('kerja/campur.wav',x.astype(np.float32),SR,subtype='PCM_16'); print('lama',round(len(x)/SR,2),'loudness',round(loud(x),1),'puncak',round(float(np.abs(x).max()),2),flush=True)
     for a,b,k in K: i,j=int(a*SR),int(b*SR); r=lambda y: 20*np.log10(np.sqrt((y[i:j]**2).mean())+1e-9); print(k,round(r(D[:N]*gd)-r((m*gm+e*ge)[:N]),1),end=' ')
     print()
+
+def detak(d=None):
+    """detak jantung; d = lama (detik), berulang tiap 0,8 detik"""
+    x=np.asarray(detak_1())
+    if not d: return x
+    n=max(1,int(np.ceil(d/.8))); y=np.zeros((int((n-1)*.8*SR)+len(x),)+x.shape[1:])
+    for i in range(n): k=int(i*.8*SR); y[k:k+len(x)]+=x
+    return y

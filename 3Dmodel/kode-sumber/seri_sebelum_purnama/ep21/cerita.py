@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,"/root/video/seri/bersama"); from dasar import *
 TEMA=[(12,.5),(14,.5),(17,1),(14,.5),(12,.5),(10,1),(12,.5),(17,.5),(19,1.5),(17,.5),(14,1.5)]; DASAR=45
-LATAR_BUNYI=[('jangkrik',0,1e9,.35),('air','s05','s13',.22)]
+LATAR_BUNYI=[('jangkrik',0,1e9,.35),('sungai','s05','s13',.22)]
 globals().update(episode(21,"""
 s01 1.0 .5 1.6
 panca: Malam kelima. Di tepi hutan, Suri menganyam bambu paling rapi.
