@@ -9,7 +9,7 @@ Dua puluh lima tokoh orisinal, lima per tema, ditambah lawan mereka: Sang Gulita
 | Penjelajah Laut | nala, rimau, karang, pipit, togar |
 | Pahlawan Kocak | pak_rt_baja, kapten_kerupuk, mbak_kilat, dokter_kabel, si_mager |
 | Perguruan Rahasia | lintang, gentala, suri, kakek_panca, arang |
-| Raksasa bayangan | gulita |
+| Raksasa bayangan | gulita, gulita_kecil (tokoh3.py) |
 
 ```bash
 python3 tokoh.py -o hasil            # semua tokoh
