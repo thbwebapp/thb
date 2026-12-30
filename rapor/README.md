@@ -8,6 +8,8 @@ Data disimpan di Firebase, project `raporthb`.
 |---|---|
 | `index.html` | Aplikasi utama |
 | `js/sampul.js` | Biodata Siswa, Cetak Sampul, identitas sekolah, ambil data lama |
+| `js/pusat.js` | Kirim dan Ambil daftar siswa dan guru dari Data Sekolah |
+| `js/hadir.js` | Absensi otomatis dari Presensi dan Jurnal (uji layar: `python3 rapor/alat/uji_absensi.py`) |
 | `js/gambar.js` | Bentuk halaman sampul, identitas, dan mutasi |
 | `js/sesi.js` | Halaman masuk, batas waktu sesi, kata sandi |
 | `firestore.rules` | Aturan keamanan database |

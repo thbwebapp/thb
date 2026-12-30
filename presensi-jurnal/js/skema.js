@@ -1,7 +1,7 @@
 // skema.js - dibuat dari spesifikasi.json oleh aplikasi.py. Jangan diubah tangan.
 export const APP = {
  "nama": "Presensi dan Jurnal",
- "versi": "1.1.0",
+ "versi": "1.2.0",
  "awalan": "pj_",
  "sekolah": "Sekolah Tunas Harum Bangsa",
  "kota": "Semarang",

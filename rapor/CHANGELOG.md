@@ -1,5 +1,13 @@
 # Catatan perubahan · Rapor SD
 
+## v2.3.0 (30 Desember 2026)
+**Absensi terisi otomatis dari Presensi dan Jurnal**
+- Sakit, ijin, dan alpa terisi sendiri saat wali kelas membuka menu Absensi atau Cetak. Tidak perlu mengunduh dan mengimpor file lagi; cara lama tetap ada.
+- Admin menyalakannya satu kali: Kelas & Siswa, bagian Data Sekolah, Hubungkan, lalu Nyalakan.
+- Angka yang diubah manual tidak ditimpa dan diberi tanda. Kosongkan kotaknya untuk kembali ke angka otomatis, atau tekan Pakai semua angka Presensi.
+- Semester 1 dihitung Juli sampai Desember, semester 2 Januari sampai Juni, menurut tahun ajaran di Pengaturan. Kelas atau semester yang belum punya presensi dan semester yang dikunci tidak diubah.
+- Setiap perubahan otomatis tercatat di Riwayat. Kunci sambungannya hanya bisa membaca jumlah kehadiran dan tidak ikut ke file backup.
+
 ## v2.2.0 (29 Desember 2026)
 **Terhubung dengan Data Sekolah**
 - Menu Kelas & Siswa punya bagian Data Sekolah (khusus admin). **Kirim** mengisi Data Sekolah dengan siswa dan guru yang sudah ada di Rapor. **Ambil** menambah dan memperbarui siswa Rapor: nama, NIS, NISN, agama, dan kelas.

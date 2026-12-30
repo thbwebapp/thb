@@ -29,7 +29,7 @@ Kerjakan **Akun lama sebelum Kartu akun**, supaya username lama siswa terpakai l
 | 3D Fashion | ya | – | akunnya muncul setelah pertama kali menyimpan |
 | Satria Nusantara | ya | ya | |
 | Request Guru | – | ya | |
-| Rapor SD | tombol Kirim dan Ambil | tombol Kirim | login Rapor tetap memakai email (Firebase) |
+| Rapor SD | tombol Kirim dan Ambil | tombol Kirim | login Rapor tetap memakai email (Firebase); absensinya terisi otomatis dari Presensi dan Jurnal |
 
 NusaBlok, Crush Bot, dan Tambang Gua memperlihatkan nama ke pemain lain, jadi yang dikirim nama pendek ("Adelia P.").
 

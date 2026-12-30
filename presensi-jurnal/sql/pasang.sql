@@ -1,4 +1,4 @@
--- Presensi dan Jurnal 1.1.0 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
+-- Presensi dan Jurnal 1.2.0 - jalankan dengan apply_migration setelah inti keamanan (thb_inti.sql) terpasang. Aman diulang.
 select private.thb_pasang('pj_', 'Presensi dan Jurnal');
 select private.thb_tabel('pj_', $spek${"nama": "siswa", "urut": "nama", "kolom": [{"nama": "nis", "judul": "NIS", "maks": 20, "unik": true, "bantuan": "Boleh kosong. Bila diisi, dipakai untuk mencocokkan dengan Rapor SD"}, {"nama": "nisn", "judul": "NISN", "maks": 20, "unik": true, "sembunyi": true, "bantuan": "Boleh kosong. Dipakai Rapor SD"}, {"nama": "nama", "wajib": true, "maks": 120}, {"nama": "kelas", "wajib": true, "maks": 12, "saring": true, "bantuan": "Misalnya 4A atau 7B"}, {"nama": "agama", "judul": "Agama", "jenis": "pilihan", "isi": ["Islam", "Kristen", "Katolik", "Hindu", "Buddha", "Khonghucu"], "sembunyi": true, "bantuan": "Untuk pelajaran agama di Rapor SD dan Kelas Juara"}, {"nama": "aktif", "jenis": "ya_tidak", "bawaan": true, "bantuan": "Pilih Tidak untuk siswa yang pindah atau lulus"}], "hak": {"admin": "lihat tambah ubah hapus", "guru": "lihat"}, "batas": {"guru": "kelas"}}$spek$::jsonb);
 select private.thb_tabel('pj_', $spek${"nama": "jadwal", "urut": "hari", "unik": [["guru_id", "hari", "jam", "kelas"]], "kolom": [{"nama": "guru_id", "judul": "Guru", "jenis": "rujukan", "ke": "akun", "peran": "guru", "wajib": true, "ikut_hapus": true, "saring": true}, {"nama": "hari", "jenis": "pilihan", "isi": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"], "wajib": true, "saring": true}, {"nama": "jam", "judul": "Jam ke", "wajib": true, "maks": 12, "bantuan": "Misalnya 1 atau 1-2"}, {"nama": "mulai", "jenis": "waktu"}, {"nama": "selesai", "jenis": "waktu"}, {"nama": "kelas", "wajib": true, "maks": 12}, {"nama": "mapel", "judul": "Mata pelajaran", "wajib": true, "maks": 60}], "hak": {"admin": "lihat tambah ubah hapus"}}$spek$::jsonb);
@@ -166,16 +166,46 @@ exception when invalid_text_representation or invalid_datetime_format or datetim
 end $f$;
 
 -- rekap per siswa. cara 'hari' = untuk rapor: hadir di salah satu pertemuan berarti hadir hari itu; bila tidak hadir sama sekali, urutannya Sakit, Izin, lalu Alpa
-create or replace function public.pj_rekap(p_token text, p_isi jsonb) returns json language plpgsql security definer set search_path = '' as $f$
-declare a public.pj_akun := private.pj_sesi(p_token, array['admin','guru']); kl text := private.pj_rapi(p_isi->>'kelas'); mp text := nullif(p_isi->>'mapel', ''); hr boolean := coalesce(p_isi->>'cara', 'hari') <> 'pertemuan'; d1 date := coalesce((p_isi->>'dari')::date, '2000-01-01'); d2 date := coalesce((p_isi->>'sampai')::date, '2100-01-01'); j json; t json; n int; m int;
+create or replace function private.pj_rekap_hitung(kl text, mp text, hr boolean, d1 date, d2 date) returns json language plpgsql stable set search_path = '' as $f$
+declare j json; t json; n int; m int; z date;
 begin
-  if not private.pj_boleh_kelas(a, kl) then return private.pj_tolak_kelas(); end if;
-  select count(distinct tanggal), count(*) into n, m from public.pj_pertemuan p where p.kelas = kl and p.tanggal between d1 and d2 and (mp is null or p.mapel = mp);
+  select count(distinct tanggal), count(*), max(tanggal) into n, m, z from public.pj_pertemuan p where p.kelas = kl and p.tanggal between d1 and d2 and (mp is null or p.mapel = mp);
   with r as (select x.siswa_id, p.id, p.tanggal, x.status from public.pj_presensi x join public.pj_pertemuan p on p.id = x.pertemuan_id join public.pj_siswa s on s.id = x.siswa_id where s.kelas = kl and p.tanggal between d1 and d2 and (mp is null or p.mapel = mp)),
     h as (select siswa_id, case when not hr then min(status) when bool_or(status = 'Hadir') then 'Hadir' when bool_or(status = 'Terlambat') then 'Terlambat' when bool_or(status = 'Sakit') then 'Sakit' when bool_or(status = 'Izin') then 'Izin' else 'Alpa' end st from r group by siswa_id, case when hr then tanggal::text else id::text end),
     b as (select s.id, s.nama, s.nis, count(*) filter (where h.st = 'Hadir') "Hadir", count(*) filter (where h.st = 'Terlambat') "Terlambat", count(*) filter (where h.st = 'Sakit') "Sakit", count(*) filter (where h.st = 'Izin') "Izin", count(*) filter (where h.st = 'Alpa') "Alpa" from public.pj_siswa s left join h on h.siswa_id = s.id where s.kelas = kl and s.aktif is not false group by s.id, s.nama, s.nis)
   select coalesce(json_agg(b order by lower(b.nama)), '[]'), json_build_object('Hadir', coalesce(sum("Hadir"), 0)::int, 'Terlambat', coalesce(sum("Terlambat"), 0)::int, 'Sakit', coalesce(sum("Sakit"), 0)::int, 'Izin', coalesce(sum("Izin"), 0)::int, 'Alpa', coalesce(sum("Alpa"), 0)::int) into j, t from b;
-  return json_build_object('ok', true, 'hari', n, 'pertemuan', m, 'baris', j, 'total', t);
+  return json_build_object('ok', true, 'hari', n, 'pertemuan', m, 'terakhir', z, 'baris', j, 'total', t);
+end $f$;
+create or replace function public.pj_rekap(p_token text, p_isi jsonb) returns json language plpgsql security definer set search_path = '' as $f$
+declare a public.pj_akun := private.pj_sesi(p_token, array['admin','guru']); kl text := private.pj_rapi(p_isi->>'kelas');
+begin
+  if not private.pj_boleh_kelas(a, kl) then return private.pj_tolak_kelas(); end if;
+  return private.pj_rekap_hitung(kl, nullif(p_isi->>'mapel', ''), coalesce(p_isi->>'cara', 'hari') <> 'pertemuan', coalesce((p_isi->>'dari')::date, '2000-01-01'), coalesce((p_isi->>'sampai')::date, '2100-01-01'));
+exception when invalid_text_representation or invalid_datetime_format or datetime_field_overflow then return json_build_object('ok', false, 'pesan', 'Format tanggal salah.');
+end $f$;
+
+-- absensi otomatis di Rapor SD. Rapor masuk dengan akun Firebase, jadi ia memakai kunci baca-saja, bukan sesi guru.
+-- Admin membuat kuncinya sekali dari Rapor SD; kunci hanya bisa membaca jumlah sakit, izin, dan alpa per kelas. Di sini hanya sidiknya yang disimpan.
+create table if not exists public.pj_kunci_rapor (id int primary key default 1 check (id = 1), hash text not null, dibuat timestamptz not null default now(), oleh bigint, terakhir timestamptz);
+alter table public.pj_kunci_rapor enable row level security;
+revoke all on public.pj_kunci_rapor from public, anon, authenticated;
+create or replace function public.pj_rapor_sambung(p_token text) returns json language plpgsql security definer set search_path = '' as $f$
+declare a public.pj_akun := private.pj_sesi(p_token, array['admin']); k text := encode(extensions.gen_random_bytes(32), 'hex');
+begin
+  insert into public.pj_kunci_rapor(id, hash, oleh) values (1, encode(sha256(convert_to(k, 'UTF8')), 'hex'), a.id) on conflict (id) do update set hash = excluded.hash, oleh = excluded.oleh, dibuat = now(), terakhir = null;
+  perform private.pj_catat(a, 'absensi otomatis dinyalakan', 'Rapor SD', null); return json_build_object('ok', true, 'kunci', k);
+end $f$;
+create or replace function public.pj_rapor_putus(p_token text) returns json language plpgsql security definer set search_path = '' as $f$
+declare a public.pj_akun := private.pj_sesi(p_token, array['admin']);
+begin delete from public.pj_kunci_rapor where id = 1; perform private.pj_catat(a, 'absensi otomatis dimatikan', 'Rapor SD', null); return json_build_object('ok', true); end $f$;
+create or replace function public.pj_rapor_absensi(p_kunci text, p_isi jsonb) returns json language plpgsql security definer set search_path = '' as $f$
+declare kl text := private.pj_rapi(p_isi->>'kelas'); r json;
+begin
+  if not exists (select 1 from public.pj_kunci_rapor where id = 1 and hash = encode(sha256(convert_to(coalesce(p_kunci, ''), 'UTF8')), 'hex')) then return json_build_object('ok', false, 'putus', true, 'pesan', 'Sambungan ke Presensi dan Jurnal sudah dimatikan.'); end if;
+  update public.pj_kunci_rapor set terakhir = now() where id = 1 and (terakhir is null or terakhir < now() - interval '10 minutes');
+  if kl is null or p_isi->>'dari' is null or p_isi->>'sampai' is null then return json_build_object('ok', false, 'pesan', 'Kelas dan tanggal wajib diisi.'); end if;
+  r := private.pj_rekap_hitung(kl, null, true, (p_isi->>'dari')::date, (p_isi->>'sampai')::date);
+  return json_build_object('ok', true, 'hari', r->'hari', 'terakhir', r->'terakhir', 'baris', (select coalesce(json_agg(json_build_object('nama', e->'nama', 'nis', e->'nis', 's', e->'Sakit', 'i', e->'Izin', 'a', e->'Alpa')), '[]') from json_array_elements(r->'baris') e));
 exception when invalid_text_representation or invalid_datetime_format or datetime_field_overflow then return json_build_object('ok', false, 'pesan', 'Format tanggal salah.');
 end $f$;
 
