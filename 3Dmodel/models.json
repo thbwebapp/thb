@@ -1,5 +1,5 @@
 {
- "versi": "1.27.0",
+ "versi": "1.27.1",
  "model": [
   {
    "id": "prahara",
@@ -3163,6 +3163,17 @@
    "versi": "1.0",
    "tanggal": "2026-12-30",
    "catatan": "v1.0 pendekar orisinal dengan payung yang bisa membuka dan menutup, rompi batik mega mendung; 14 klip: Diam, Jalan, Lari, Lompat, Siaga, Tebas, Tangkis, Buka_Payung, Tutup_Payung, Melayang, Melayang_Turun, Melambai, Duduk, Bicara"
+  },
+  {
+   "id": "forklift",
+   "nama": "Forklift",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/forklift.glb",
+   "pratinjau": "models/benda/forklift.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-31",
+   "catatan": "v3.2 nyata"
   }
  ]
 }
