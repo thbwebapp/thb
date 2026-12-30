@@ -1,5 +1,5 @@
 {
- "versi": "1.27.4",
+ "versi": "1.27.5",
  "model": [
   {
    "id": "prahara",
@@ -3204,6 +3204,17 @@
    "grup": "Model harian",
    "glb": "models/hewan/panda.glb",
    "pratinjau": "models/hewan/panda.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-31",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "dalang",
+   "nama": "Dalang",
+   "kategori": "profesi",
+   "grup": "Model harian",
+   "glb": "models/profesi/dalang.glb",
+   "pratinjau": "models/profesi/dalang.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-31",
    "catatan": "v3.2 nyata"
