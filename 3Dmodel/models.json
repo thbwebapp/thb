@@ -1,5 +1,5 @@
 {
- "versi": "1.27.2",
+ "versi": "1.27.3",
  "model": [
   {
    "id": "prahara",
@@ -3182,6 +3182,17 @@
    "grup": "Model harian",
    "glb": "models/benda/printer.glb",
    "pratinjau": "models/benda/printer.jpg",
+   "versi": "3.2",
+   "tanggal": "2026-12-31",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "gasing",
+   "nama": "Gasing",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/gasing.glb",
+   "pratinjau": "models/benda/gasing.jpg",
    "versi": "3.2",
    "tanggal": "2026-12-31",
    "catatan": "v3.2 nyata"
