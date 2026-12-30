@@ -23,3 +23,4 @@ header a.pt:hover,header a.pt:focus-visible{background:#ffffff1f;color:#fff}
 input[type=file]{max-width:100%}.spa .btn{white-space:nowrap}
 /* Rencana penilaian pelajaran 4 bagian (Mandarin/Inggris) */
 .t tr.bgh td{background:#e3eaed}.t tr.bgh .btn{margin-left:8px}.nl th.gb,.nl td.gb{border-left:2px solid #9fb0b8}.nl th small{display:block;color:#59707c;font-weight:600}.kt .nl td.gb{border-left:0}
+.pgs{display:block;color:#7d5200;font-size:11.5px;line-height:1.3}

@@ -1,4 +1,4 @@
-{"nama": "Presensi dan Jurnal", "awalan": "pj_", "versi": "1.1.0", "warna": "biru", "sekolah": "Sekolah Tunas Harum Bangsa", "kota": "Semarang",
+{"nama": "Presensi dan Jurnal", "awalan": "pj_", "versi": "1.2.0", "warna": "biru", "sekolah": "Sekolah Tunas Harum Bangsa", "kota": "Semarang",
  "supabase": {"url": "https://lrhagtxqswcwnpdorbuk.supabase.co", "kunci": "sb_publishable_O4xp8AHLKTgwcorGihycLA_dbb8LK6a"},
  "tabel": [
   {"nama": "siswa", "judul": "Siswa", "urut": "nama", "ikon": "akun",

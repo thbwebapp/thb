@@ -16,7 +16,11 @@ Alamat: https://portal.thbschool.com/presensi-jurnal/
 4. **Jurnal mengajar** dan **Rekap kehadiran** bisa dicetak F4 atau diunduh ke Excel.
 
 ## Absensi untuk Rapor
-Rekap kehadiran → bentuk **Per hari** → **Unduh untuk Rapor**, lalu impor di menu Absensi aplikasi Rapor. Aturan per hari: hadir di salah satu pertemuan berarti hadir hari itu; bila tidak hadir di semua pertemuan, dipakai urutan Sakit, Izin, Alpa.
+Terisi otomatis. Admin menyalakannya satu kali di Rapor SD: **Kelas & Siswa → Data Sekolah → Hubungkan → Nyalakan**. Setelah itu sakit, izin, dan alpa di Rapor mengikuti Presensi setiap kali wali kelas membuka Absensi atau Cetak. Angka yang diubah manual di Rapor tidak ditimpa.
+
+Cara manual tetap ada: Rekap kehadiran → bentuk **Per hari** → **Unduh untuk Rapor**, lalu impor di menu Absensi aplikasi Rapor.
+
+Aturan per hari: hadir di salah satu pertemuan berarti hadir hari itu; bila tidak hadir di semua pertemuan, dipakai urutan Sakit, Izin, Alpa. Hari yang tidak diisi guru mana pun tidak ikut dihitung.
 
 ## Hak akses
 | | Admin | Guru |
@@ -29,3 +33,5 @@ Akun, sandi, dan daftar siswa dipakai bersama aplikasi **Ujian THB** (awalan dat
 
 ## Mengubah aplikasi
 Ubah `spesifikasi.json`, `js/khusus.js`, `css/khusus.css`, atau `sql/khusus.sql`; naikkan versi dan `CHANGELOG.md`; lalu `sh alat/bangun.sh SKILL`, `aplikasi.py uji .`, dan `MODUL_UJI=~/.cache/modul-uji node alat/uji.mjs SKILL` (`SKILL` = folder skill aplikasi-sekolah). Tabel `siswa` dan bagian BERSAMA di `sql/khusus.sql` harus sama persis dengan yang ada di folder `ujian` dan `data-sekolah`.
+
+`pj_rapor_absensi` sengaja tidak memakai sesi: Rapor masuk lewat Firebase, jadi fungsi ini memeriksa kunci baca-saja (tabel `pj_kunci_rapor`, dibuat dan dimatikan admin). Karena itu `aplikasi.py uji .` melaporkan "pj_rapor_absensi memeriksa sesi" dan "tabel public tanpa RLS" di `khusus.sql`; RLS-nya ada dan aksesnya diuji di `alat/uji.mjs`.
