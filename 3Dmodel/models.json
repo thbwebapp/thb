@@ -1,5 +1,5 @@
 {
- "versi": "1.27.5",
+ "versi": "1.28.0",
  "model": [
   {
    "id": "prahara",
@@ -3163,6 +3163,18 @@
    "versi": "1.0",
    "tanggal": "2026-12-30",
    "catatan": "v1.0 pendekar orisinal dengan payung yang bisa membuka dan menutup, rompi batik mega mendung; 14 klip: Diam, Jalan, Lari, Lompat, Siaga, Tebas, Tangkis, Buka_Payung, Tutup_Payung, Melayang, Melayang_Turun, Melambai, Duduk, Bicara"
+  },
+  {
+   "id": "gadis_kunang_kunang",
+   "nama": "Gadis Kunang-kunang",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/gadis_kunang_kunang.glb",
+   "glb_ringan": "models/karakter/gadis_kunang_kunang_ringan.glb",
+   "pratinjau": "models/karakter/gadis_kunang_kunang.jpg",
+   "versi": "1.1",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.1 gaya anime bergaris tepi, 45 tulang (jari, rahang topeng, rambut, kain, lentera), efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang (tendangan memutar natural), Lompat, Gigit, Jurus; versi ringan tanpa garis tepi"
   },
   {
    "id": "forklift",
