@@ -11,14 +11,17 @@ def fk_lengan(Wb, n, x):
     """matriks tangan dari 8 sudut (angkat, buka, putar, siku, puntir, tekuk, puntir tangan, miring); rumus sama dengan pose()"""
     sd = -1 if n == "kanan" else 1; a, b, c, s, pu, h0, h1, h2 = x[:8]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); P_ = POS
     M = Wb @ M4(rb, P_[f"bahu_{n}"] - P_["badan"]); M = M @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, P_[f"lengan_atas_{n}"] - P_[f"bahu_{n}"]); M = M @ M4(R0 @ rx(-s) @ ry(-sd * pu) @ R0.T, P_[f"lengan_bawah_{n}"] - P_[f"lengan_atas_{n}"]); return M @ M4(R0 @ rx(-h0) @ ry(-sd * h1) @ rz(sd * h2) @ R0.T, P_[f"tangan_{n}"] - P_[f"lengan_bawah_{n}"])
+SIKU = [0.0, -.12]                                                       # [berat, tinggi]: siku dijaga lebih rendah dari bahu + tinggi (untuk mencabut dari belakang pinggang)
+def siku_dunia(Wb, n, x):
+    sd = -1 if n == "kanan" else 1; a, b, c = x[:3]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); M = Wb @ M4(rb, POS[f"bahu_{n}"] - POS["badan"]) @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, POS[f"lengan_atas_{n}"] - POS[f"bahu_{n}"]); return (M @ np.append(POS[f"lengan_bawah_{n}"] - POS[f"lengan_atas_{n}"], 1))[:3], M[:3, 3]
 LO = np.array([-65, -48, -75, 4, -75, -16, -26, -16., -24]); HI = np.array([172, 115, 95, 140, 80, 16, 26, 16., 66]); NOM = np.array([50, 14, 12, 62, 0, 0, 0, 0., TU.MIRING])
 _a55 = rangka_lokal("kanan")
 def Rl_x(n, x): return rangka_lokal(n, x[8])[0]
 def cari(Wb, n, p, R, x0, wz=4.0, wy=12.0, reg=.02, nom=.006, awal=False, kip=.022):
     """sudut lengan supaya genggaman tepat di p dan pedang searah R (kolom y = ujung, z = mata); unsur ke-9 = kemiringan gagang di telapak"""
     c = _a55[1] if n == "kanan" else rangka_lokal(n)[1]
-    def f(x): M = fk_lengan(Wb, n, x); Q = M[:3, :3] @ Rl_x(n, x); return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (reg if not awal else .001), (x - NOM)[:8] * nom, [(x[8] - TU.MIRING) * kip], x[5:8] * .03])
-    S = [x0] if not awal else [x0, NOM, A(95, 10, 10, 40, 0, 0, 0, 0, 40), A(40, -10, 40, 90, 0, 0, 0, 0, 40), A(120, 20, 0, 60, 0, 0, 0, 0, 40)]; r = min((least_squares(f, np.clip(s, LO + .01, HI - .01), bounds=(LO, HI), max_nfev=40, x_scale=30.0) for s in S), key=lambda r: r.cost); return r.x, np.linalg.norm(r.fun[:3])
+    def f(x): M = fk_lengan(Wb, n, x); Q = M[:3, :3] @ Rl_x(n, x); return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (reg if not awal else .001), (x - NOM)[:8] * nom, [(x[8] - TU.MIRING) * kip], x[5:8] * .03] + ([] if not SIKU[0] else [(lambda e, b: [SIKU[0] * max(0, e[1] - b[1] - SIKU[1])])(*siku_dunia(Wb, n, x))]))
+    S = [x0] if not awal else [x0, NOM, A(95, 10, 10, 40, 0, 0, 0, 0, 40), A(40, -10, 40, 90, 0, 0, 0, 0, 40), A(120, 20, 0, 60, 0, 0, 0, 0, 40), A(-35, 14, 50, 75, 0, 0, 0, 0, 40), A(-45, 30, -30, 60, 0, 0, 0, 0, 40), A(-30, 50, 0, 80, 40, 0, 0, 0, 60), A(-30, 50, 60, 80, -40, 0, 0, 0, 60)]; r = min((least_squares(f, np.clip(s, LO + .01, HI - .01), bounds=(LO, HI), max_nfev=40, x_scale=30.0) for s in S), key=lambda r: r.cost); return r.x, np.linalg.norm(r.fun[:3])
 def ambil_x(k, n): return np.r_[k[f"lengan_{n}"], k[f"siku_{n}"], k[f"puntir_{n}"], k[f"tangan_{n}"], k.get(f"miring_{n}", TU.MIRING)].astype(float)
 def isi_x(k, n, x): k[f"lengan_{n}"] = x[:3]; k[f"siku_{n}"] = float(x[3]); k[f"puntir_{n}"] = float(x[4]); k[f"tangan_{n}"] = x[5:8]; k[f"miring_{n}"] = float(x[8])
 
@@ -43,8 +46,8 @@ def pedang_di_sarung(W, s):
 def pch(K, dim=None):
     t = [k[0] for k in K]; v = np.array([np.atleast_1d(k[1]) for k in K], float); f = PchipInterpolator(t, v, axis=0) if len(t) > 1 else (lambda x: v[0]); return lambda x: f(min(max(x, t[0]), t[-1]))
 def halus(K): return lambda x: float(pch(K)(x)[0])
-def susun(nama, lama, badan, pedang, w_kanan, hunus, kiri_sarung=None, kiri_gagang=None, sarung=None, arah=None, ulang=False, fps=60, tambah=None, **efek):
-    """badan = [(t, pose)...]; pedang = [(t, "S", tercabut) | (t, "B", posisi terhadap tengah bahu, arah ujung, arah mata)...]; w_kanan, kiri_sarung, kiri_gagang = bobot 0-1; hunus = [(t0, t1)...] pedang di tangan; sarung = [(t, (mendatar, tarik))]; arah = putaran seluruh tubuh"""
+def susun(nama, lama, badan, pedang, w_kanan, hunus, kiri_sarung=None, kiri_gagang=None, sarung=None, arah=None, ulang=False, fps=60, tambah=None, mundur=False, **efek):
+    """badan = [(t, pose)...]; pedang = [(t, "S", tercabut) | (t, "B", posisi terhadap tengah bahu, arah ujung, arah mata)...]; w_kanan, kiri_sarung, kiri_gagang = bobot 0-1; hunus = [(t0, t1)...] pedang di tangan; sarung = [(t, (mendatar, tarik))]; arah = putaran seluruh tubuh; mundur = lengan dipecahkan dari akhir ke awal (untuk menyarungkan ke tempat yang sulit dijangkau)"""
     KB = Kurva(badan, lama); wk = halus(w_kanan); ws = halus(kiri_sarung or [(0, 0)]); wg = halus(kiri_gagang or [(0, 0)]); fs = pch(sarung or [(0, (0, 0))]); fa = halus(arah or [(0, 0)]); N = round(lama * fps) + 1; T = np.linspace(0, lama, N); TK.FPS[nama] = fps
     def dasar_(t):
         k = KB(t); ps = fa(t); k["sarung"] = tuple(fs(t))
@@ -66,10 +69,12 @@ def susun(nama, lama, badan, pedang, w_kanan, hunus, kiri_sarung=None, kiri_gaga
     def sasaran(t, W):
         if fsl and (any(a - 1e-9 <= t <= b + 1e-9 for a, b in seg) or (pedang[0][1] == "S" and t <= pedang[0][0]) or (pedang[-1][1] == "S" and t >= pedang[-1][0])): return pedang_di_sarung(W, float(fsl(t)[0]))
         Ra = ry(fa(t)); q = fq(t); return tengah(W) + Ra @ fp(t), Ra @ GR.dari_kuat(q / np.linalg.norm(q))
-    Rlk, ck = rangka_lokal("kanan"); XK, XS, XG = None, None, None; X = {"kanan": [], "kiri": []}; JR = {"kanan": [], "kiri": []}; gal = 0; CAT = []
-    for t, k, W in zip(T, KD, WD):
-        a = wk(t); x = ambil_x(k, "kanan"); 
-        if a > 1e-3: p, R = sasaran(t, W); XK, e = cari(W["badan"], "kanan", p, R, XK if XK is not None else NOM, awal=XK is None); gal = max(gal, e if a > .98 else 0); Q_ = fk_lengan(W['badan'], 'kanan', XK)[:3, :3] @ Rl_x('kanan', XK); CAT.append((t, e, math.degrees(math.acos(np.clip(Q_[:, 1] @ R[:, 1], -1, 1))))); x = x * (1 - a) + XK * a
+    Rlk, ck = rangka_lokal("kanan"); XK, XS, XG = None, None, None; X = {"kanan": [], "kiri": []}; JR = {"kanan": [], "kiri": []}; gal = 0; CAT = []; XA = {}
+    for i in (range(N - 1, -1, -1) if mundur else range(N)):
+        if wk(T[i]) > 1e-3: p, R = sasaran(T[i], WD[i]); XK, e = cari(WD[i]["badan"], "kanan", p, R, XK if XK is not None else NOM, awal=XK is None); XA[i] = (XK, e, p, R)
+    for i_, (t, k, W) in enumerate(zip(T, KD, WD)):
+        a = wk(t); x = ambil_x(k, "kanan")
+        if a > 1e-3: XK, e, p, R = XA[i_]; gal = max(gal, e if a > .98 else 0); Q_ = fk_lengan(W['badan'], 'kanan', XK)[:3, :3] @ Rl_x('kanan', XK); CAT.append((t, e, math.degrees(math.acos(np.clip(Q_[:, 1] @ R[:, 1], -1, 1))))); x = x * (1 - a) + XK * a
         X["kanan"].append(x); M = fk_lengan(W["badan"], "kanan", x); jk = np.array(k["jari_kanan"], float) * (1 - a) + np.array(GEN) * a; JR["kanan"].append(jk)
         b, c = ws(t), wg(t); y = ambil_x(k, "kiri"); z = y * (1 - max(0, min(1, b + c)))
         if b > 1e-3: S_ = W["sarung"]; R = S_[:3, :3] @ RP; p = S_[:3, 3] + R[:, 1] * .052; XS, _ = cari(W["badan"], "kiri", p, np.stack([R[:, 0], -R[:, 1], -R[:, 2]], 1), XS if XS is not None else NOM, wz=.4, wy=7, awal=XS is None); z = z + XS * b

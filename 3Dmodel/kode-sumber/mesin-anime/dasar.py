@@ -58,6 +58,13 @@ def tulang_kain():
         for n, sd in SISI:
             k = f"kain_{d}_{n}"
             if k not in IX: tulang(k, "pinggul", (sd * LP, L, z)); TK.KAIN.append((k, A(0, -.24, 0), 105, 7.0, .9, 70)); TK.TEGAK.add(k)
+def tulang_kain_bawah():
+    """sambungan bawah kain panjang (hakama, rok semata kaki): empat tulang lagi di lutut yang mengikuti betis"""
+    tulang_kain()
+    for d, z in (("depan", .075), ("belakang", -.085)):
+        for n, sd in SISI:
+            k = f"kain2_{d}_{n}"
+            if k not in IX: tulang(k, f"kain_{d}_{n}", (sd * LP, .43, z)); TK.KAIN.append((k, A(0, -.24, 0), 62, 5.0, .9, 95)); TK.TEGAK.add(k)
 def tulang_lengan_baju():
     """kantong lengan kimono: selalu jatuh ke bawah"""
     for n, sd in SISI: p = SENDI[n][1] + ARAH[n] * .06 - NORM[n] * .03; tulang(f"lengan_baju_{n}", f"lengan_bawah_{n}", p, nrm(A(sd * .250, .700, 0) - p) * .22, 26, 4.2, 1.5, 100, tegak=False)
@@ -83,6 +90,12 @@ def w_kain(V, y0=.755, y1=.60, kuat_=.97, pangkat=.75):
     """bagian bawah baju: empat tulang kain (depan/belakang x kanan/kiri)"""
     tulang_kain(); N = len(V); u = np.clip((y0 - V[:, 1]) / (y0 - y1), 0, 1); u = kuat_ * sst(u) ** pangkat; k = sst(V[:, 0], -.085, .085); dp = sst(V[:, 2], -.10, .085)
     W = bobot(N, kain_depan_kiri=k * dp, kain_depan_kanan=(1 - k) * dp, kain_belakang_kiri=k * (1 - dp), kain_belakang_kanan=(1 - k) * (1 - dp)); return campur(w_batang(V), W, u)
+def w_kain_panjang(V, y0=.80, y1=.60, kuat_=.97, pangkat=.8, lutut=(.52, .34)):
+    """seperti w_kain untuk kain semata kaki: di bawah lutut berpindah ke tulang kain2 yang mengikuti betis"""
+    tulang_kain_bawah(); return turun_kain(V, w_kain(V, y0, y1, kuat_, pangkat), lutut)
+def turun_kain(V, Wa, lutut=(.52, .34)):
+    """bobot kain apa pun diteruskan ke tulang kain2 di bawah lutut (jubah dan mantel panjang)"""
+    tulang_kain_bawah(); N = len(V); k = sst(V[:, 0], -.085, .085); dp = sst(V[:, 2], -.10, .085); W = bobot(N, kain2_depan_kiri=k * dp, kain2_depan_kanan=(1 - k) * dp, kain2_belakang_kiri=k * (1 - dp), kain2_belakang_kanan=(1 - k) * (1 - dp)); return campur(Wa, W, sst(-V[:, 1], -lutut[0], -lutut[1]))
 def w_rambut(V, y0=1.345, y1=1.215):
     tulang_rambut(); N = len(V); u = sst(-V[:, 1], -y0, -y1) ** 1.15; k = sst(V[:, 0], -.05, .05); dp = sst(V[:, 2], -.035, .035)
     W = bobot(N, rambut_kiri=k * dp, rambut_kanan=(1 - k) * dp, rambut_blk_kiri=k * (1 - dp), rambut_blk_kanan=(1 - k) * (1 - dp)); return campur(satu(N, "kepala"), W, u)
