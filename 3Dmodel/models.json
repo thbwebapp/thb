@@ -1,5 +1,5 @@
 {
- "versi": "1.38.0",
+ "versi": "1.39.0",
  "model": [
   {
    "id": "prahara",
@@ -3806,6 +3806,69 @@
    "tanggal": "2027-01-01",
    "catatan": "v1.0 (5 kostum) tokoh orisinal untuk Simpul Semesta: penari bersanggul kamboja, baju biru laut, rok songket, dua selendang berayun; 11 klip",
    "wajah": "mata anggun, muka hati, alis tegas, hidung kecil, mulut kecil, pola kelopak, sorot jendela, rona garis"
+  },
+  {
+   "id": "narumi_pemburu_badai",
+   "nama": "Narumi, Pemburu Badai",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/narumi_pemburu_badai.glb",
+   "glb_kostum": "models/karakter/narumi_pemburu_badai_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Pagi Buta",
+    "Merah Isyarat",
+    "Seragam Akademi",
+    "Jaket Kota Malam",
+    "Zirah Badai"
+   ],
+   "pratinjau": "models/karakter/narumi_pemburu_badai.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh anime orisinal untuk Simpul Semesta: rambut cokelat berkepang samping, mantel pendek putih-jingga, sabit besar berbilah listrik; 11 klip khusus",
+   "wajah": "mata tegas, muka lancip, alis tegas, hidung mancung, mulut miring, pola cincin, sorot lonjong"
+  },
+  {
+   "id": "rasi_navigator_komet",
+   "nama": "Rasi, Navigator Komet",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/rasi_navigator_komet.glb",
+   "glb_kostum": "models/karakter/rasi_navigator_komet_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Laut Dalam",
+    "Fajar Mars",
+    "Seragam Klub Antariksa",
+    "Hoodie Komet",
+    "Mantel Pelaut Bintang"
+   ],
+   "pratinjau": "models/karakter/rasi_navigator_komet.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh anime orisinal untuk Simpul Semesta: rambut jabrik jingga tembaga, jaket penjelajah krem-hijau laut, astrolab bercincin yang berputar di bahu; 11 klip",
+   "wajah": "mata lebar, muka lancip, alis tegas, hidung mancung, mulut senyum, pola bintang, sorot jendela, rona hidung"
+  },
+  {
+   "id": "puspa_penari_mawar",
+   "nama": "Puspa, Penari Mawar",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/puspa_penari_mawar.glb",
+   "glb_kostum": "models/karakter/puspa_penari_mawar_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Mawar Salju",
+    "Mawar Hitam",
+    "Seragam Klub Teater",
+    "Gaun Gala",
+    "Hoodie Latihan"
+   ],
+   "pratinjau": "models/karakter/puspa_penari_mawar.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh anime orisinal untuk Simpul Semesta: rambut merah ceri berhias mawar, rok berkelopak, pedang ramping; 10 klip tari pedang",
+   "wajah": "mata anggun, muka bulat, alis lembut, hidung kecil, mulut kecil, pola hati, sorot ganda, rona lembut"
   }
  ]
 }
