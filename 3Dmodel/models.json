@@ -1,5 +1,5 @@
 {
- "versi": "1.37.0",
+ "versi": "1.37.1",
  "model": [
   {
    "id": "prahara",
@@ -3688,6 +3688,17 @@
    "tanggal": "2027-01-01",
    "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) pahlawan angin dari gambar turnaround milik sendiri: rambut toska berantakan, kacamata pilot, baju tempur biru tua-putih berlis jingga, tali dada berkantong, turbin di bahu dan betis, sarung lengan bersirip, ransel jet; gaya anime bergaris tepi, 39 tulang, kedip dan mulut, bilah turbin berputar sendiri, efek semburan jet, pusaran angin, dan puting beliung; 7 klip: Diam, Jalan, Lompat, Lari, Terbang, Dorongan_Angin, Tendangan_Badai. Terbang adalah klip berulang di udara; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata kucing, muka khusus, alis tegas, hidung kecil, mulut senyum, pola cincin, sorot bulat, rona lembut"
+  },
+  {
+   "id": "truk_molen",
+   "nama": "Truk Molen",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/truk_molen.glb",
+   "pratinjau": "models/benda/truk_molen.jpg",
+   "versi": "3.2",
+   "tanggal": "2027-01-01",
+   "catatan": "v3.2 nyata"
   }
  ]
 }
