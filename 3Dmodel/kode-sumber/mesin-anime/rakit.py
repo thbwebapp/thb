@@ -114,7 +114,8 @@ def rakit(lihat=None):
         if b["warna"] in pal_ and b["tex"] == "kain": b["uv"] = np.tile(pal_[b["warna"]], (len(b["V"]), 1))
         a = np.ones(len(b["V"])) if TK.KILAP.get(b["warna"]) == "cahaya" else sst(b["ao"], .02, .86); q = lerp(A(.80, .60, .64) if b["tex"] == "wajah" or b["warna"].startswith("kulit") else A(.34, .33, .50), np.ones(3), a); m = TK.MOD[b["warna"]](b["V"], b["N"]) if b["warna"] in TK.MOD else 1.0; b["cv"] = np.concatenate([np.clip(q * m, 0, 1), np.ones((len(b["V"]), 1))], 1)
         if callable(b.get("tanpa_garis")): b["tanpa_garis"] = b["tanpa_garis"](b["V"])                 # lipatan dalam siku dan sejenisnya: tanpa garis tepi
-        for x in [x for x in b if x not in ("nama", "V", "T", "N", "W", "uv", "cv", "tex", "warna", "garis", "tanpa_garis")]: b.pop(x)
+        if callable(b.get("skala_garis")): b["skala_garis"] = b["skala_garis"](b["V"])                 # pengali tebal garis tepi per titik
+        for x in [x for x in b if x not in ("nama", "V", "T", "N", "W", "uv", "cv", "tex", "warna", "garis", "tanpa_garis", "skala_garis")]: b.pop(x)
     LID = _kelopak(); K = TK.WAJAH["K"].beku(); wim = np.asarray(Image.fromarray((K.im[0] * 255).astype(np.uint8)).resize((1024, 1024), 3)) / 255; pk = np.asarray(Image.fromarray((np.clip(pij, 0, 1) * 255).astype(np.uint8)).resize((512, 512) if RINGAN else (1024, 1024), 1)) / 255; rm = TK.RAMBUT["im"]
     TX = dict(kain=_jpg(base, 82 if RINGAN else 87), pijar=_jpg(pk, 82), wajah=_jpg(wim, 80 if RINGAN else 90), rambut=_jpg(rm[::2, ::2] if RINGAN else rm, 86))
     if lihat: Image.open(io.BytesIO(TX["kain"])).save(lihat)

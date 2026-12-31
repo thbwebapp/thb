@@ -52,15 +52,15 @@ def kulit(topeng=False, seg=6000):
     """Kepala + leher. topeng=True: wajah bawah dicekungkan gelap (untuk topeng yang rahangnya membuka)."""
     TK.topeng = topeng
     if topeng: f = lambda P: np.maximum(np.maximum(.030 - P[..., 2], P[..., 1] - 1.268), 1.150 - P[..., 1]); ro = medan(f, (-.12, 1.15, .03), (.12, 1.268, .2)).dan(tengkorak.tebal(.02)); k = muka_.kurang(ro).atau(elips((0, 1.262, .022), (.066, .054, .060)).dan(tengkorak.tebal(-.006)), 0).atau(leher, .02)
-    else: from muka import bentuk_kepala; k = bentuk_kepala().atau(leher, .016)
-    TK.kulit = k; V, T, N = sdf(k, .0030, seg); b = dict(nama="kulit", V=V, T=T, N=N, W=w_leher(V), warna="kulit", uv=None, tex="wajah", garis=.0015, rapat=1.0); c = V[T].mean(1)
+    else: from muka import bentuk_kepala; k = bentuk_kepala().atau(leher, .010)
+    TK.kulit = k; V, T, N = sdf(k, .0030 if topeng else .0021, seg if topeng else int(seg * 1.7)); b = dict(nama="kulit", V=V, T=T, N=N, W=w_leher(V), warna="kulit", uv=None, tex="wajah", garis=.0015, rapat=1.0, skala_garis=lambda V: 1 - .50 * np.exp(-(V[:, 0] / .012) ** 2) * sst(V[:, 1], 1.262, 1.272) * sst(-V[:, 1], -1.318, -1.300) * (V[:, 2] > .05)); c = V[T].mean(1)
     if topeng: m = (tengkorak(c) < -.004) & (c[:, 1] < 1.2755) & (c[:, 2] > -.01); TK.B.append(ambil(b, m, nama="rongga", warna="rongga", tex="kain", garis=0)); b = ambil(b, ~m); c = b["V"][b["T"]].mean(1)
     bl_ = c[:, 2] < -.004
-    if not topeng: from muka import normal_wajah; b["N"] = normal_wajah(b["V"], b["N"])
+    if not topeng: from muka import normal_wajah, bawah_rahang; bl_ = bawah_rahang(c); b["N"] = normal_wajah(b["V"], b["N"])
     for q, s in ((ambil(b, ~bl_), 0), (ambil(b, bl_, nama="kulit_blk"), 1)): V = q["V"]; q["uv"] = np.stack([(V[:, 0] + .13) / .26 if not s else np.full(len(V), .02), (1.435 - np.clip(V[:, 1], 1.157, 1.433)) / .28], 1); TK.B.append(q)      # tekstur wajah diproyeksikan dari depan
 
 # ================================================================= rambut: helai-helai pipih bertumpuk
-rng = np.random.default_rng(7); CR = A(0, 1.366, -.010); RR = A(.1165, .1250, .1290)
+rng = np.random.default_rng(7); CR = A(0, 1.366, -.010); RR = A(.1145, .1235, .1235)                              # rambut menempel dekat tengkorak supaya kepala tidak seperti helm
 def bl(az, el, off=0.0):                                               # titik di atas kepala; az 0 = depan, + = kiri tokoh (+X)
     a, e = math.radians(az), math.radians(el); return CR + (RR + off) * A(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
 def luar(p): q = (p - (CR + A(0, min(0, p[1] - CR[1]), 0))) / RR ** 2; return q / np.linalg.norm(q)
@@ -78,7 +78,7 @@ def rambut_dasar(garis_rambut=(24, 16, -8, -30, -46, -50)):
 def rambut_atas(n=17, dari=58, sampai=302, ujung=-14):
     """lapisan atas dari ubun-ubun menyelimuti samping dan belakang"""
     for i, az in enumerate(np.linspace(dari, sampai, n)):
-        j = rng.uniform(-1, 1, 2); rambut("rambut_ats", [bl(az * .9 + 18, 87, .0110), bl(az + 6, 76, .0115), bl(az + 3 * j[0], 60, .0100), bl(az, 37, .0085), bl(az, 12, .0055), bl(az, ujung, -.004)], [.004, .012, .022, .027, .027, .020], [.002, .006, .008, .010, .009, .0015], 12, bobot_=kep)
+        j = rng.uniform(-1, 1, 2); rambut("rambut_ats", [bl(az * .9 + 18, 87, .0110), bl(az + 6, 76, .0115), bl(az + 3 * j[0], 60, .0100), bl(az, 37, .0085), bl(az, 12, .0055), bl(az, ujung, -.004)], [.004, .012, .022, .027, .027, .020], [.002, .006, .008, .010, .009, .0015], 19, bobot_=kep)
 def rambut_belakang(y=1.196, n=17, dari=84, sampai=276, lentik=1.0, acak=.012):
     """lapisan bawah belakang. y = tinggi ujung: 1.24 pendek, 1.196 sebahu, 0.95 punggung, 0.75 pinggang (otomatis memakai tulang rambut panjang)"""
     pj = y < 1.12
@@ -97,15 +97,15 @@ PONI = dict(                                                             # (azim
 def poni(gaya="samping", isian=True):
     """gaya = nama di PONI atau daftar sendiri. Ujung di y 1.32-1.345 (alis di 1.345, mata di 1.315)."""
     for k, (a0, a1, x, y, w) in enumerate(PONI[gaya] if isinstance(gaya, str) else gaya):
-        z = -.010 + .1290 * math.sqrt(max(0, 1 - (x / .1165) ** 2)) * math.sqrt(max(.2, 1 - ((y - 1.366) / .150) ** 2)) + .002; up = .004 + .0035 * (k % 2)
-        rambut("poni", [bl(a0 * .5, 86, .0095), bl(a0 * .75, 74, up + .0055), bl(a0 * .9, 60, up + .0055), bl(a0, 40, up + .010), bl((a0 + a1) / 2, 18, up + .010), (x * 1.02, y + .020, z + .006), (x, y, z - .001)], [.004, w * .6, w * .95, w * 1.18, w * 1.15, w * .72, .0006], [.002, .006, .008, .010, .009, .006, .0006], 15, bobot_=kep)
+        z = -.010 + .1215 * math.sqrt(max(0, 1 - (x / .1165) ** 2)) * math.sqrt(max(.2, 1 - ((y - 1.366) / .150) ** 2)) + .002; up = .0005 + .0030 * (k % 2)
+        rambut("poni", [bl(a0 * .5, 86, .0095), bl(a0 * .75, 74, up + .0055), bl(a0 * .9, 60, up + .0055), bl(a0, 40, up + .007), bl((a0 + a1) / 2, 18, up + .006), (x * 1.02, y + .020, z + .004), (x, y, z - .001)], [.004, w * .6, w * .95, w * 1.18, w * 1.15, w * .72, .0006], [.002, .006, .008, .010, .009, .006, .0006], 20, bobot_=kep)
     if isian and gaya == "samping":
-        for a0, x, y in ((-60, -.0611, 1.3326), (12, -.0294, 1.3281), (24, .0321, 1.3322)): z = .112 * math.sqrt(max(0, 1 - (x / .1165) ** 2)) + .004; rambut("poni", [bl(a0 * .8, 66, .010), bl(a0, 40, .015), (x * 1.05, y + .035, z + .008), (x, y, z)], [.003, .008, .007, .0005], [.003, .006, .005, .0005], 11, bobot_=kep)
+        for a0, x, y in ((-60, -.0611, 1.3326), (12, -.0294, 1.3281), (24, .0321, 1.3322)): z = .106 * math.sqrt(max(0, 1 - (x / .1165) ** 2)) + .004; rambut("poni", [bl(a0 * .8, 66, .010), bl(a0, 40, .015), (x * 1.05, y + .035, z + .008), (x, y, z)], [.003, .008, .007, .0005], [.003, .006, .005, .0005], 11, bobot_=kep)
 def rambut_samping(y=1.178, tebal=1.0):
     """dua helai di tiap sisi wajah, di depan telinga"""
     for n, sd in SISI:
         for (az, x1, z1, x2, z2, dy, w) in ((60, .104, .062, .086, .072, 0, .0165 * tebal), (73, .111, .040, .101, .050, .022, .0150 * tebal)):
-            ye = y + dy; f = (1.318 - ye) / .140; rambut("rambut_smp", [bl(sd * az * .7, 72, .006), bl(sd * az * .95, 46, .014), bl(sd * az, 16, .013), (sd * x1, 1.318, z1), (sd * (x1 - .002), 1.318 - .053 * f, z1 + .006), (sd * x2, 1.318 - .103 * f, z2), (sd * (x2 + (.004 if az == 60 else -.012)), ye, z2 - .004)], [.005, .018, .022, w * 1.12, w * 1.05, w * .75, .0006], [.003, .009, .011, .010, .009, .007, .0006], 16)
+            ye = y + dy; f = (1.318 - ye) / .140; rambut("rambut_smp", [bl(sd * az * .7, 72, .006), bl(sd * az * .95, 46, .014), bl(sd * az, 16, .013), (sd * x1, 1.318, z1), (sd * (x1 - .002), 1.318 - .053 * f, z1 + .006), (sd * x2, 1.318 - .103 * f, z2), (sd * (x2 + (.004 if az == 60 else -.012)), ye, z2 - .004)], [.005, .018, .022, w * 1.12, w * 1.05, w * .75, .0006], [.003, .009, .011, .010, .009, .007, .0006], 25)
 def rambut_ikal(y=1.236):
     """helai luar bergelombang di samping, ujung melentik ke luar"""
     for n, sd in SISI:
