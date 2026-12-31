@@ -5,7 +5,7 @@ def siap(D):
     """pasang data tokoh (hasil rakit) ke mesin gerak"""
     global SL, PEGAS, KAIN, TEGAK, BATAS, POS_EK
     TK.GENGGAM = D.get("GENGGAM", {}); D0.update({f"jari_{n}": j for n, j in TK.GENGGAM.items()})
-    TL[:] = D["TL"]; INDUK.clear(); INDUK.update(D["INDUK"]); POS.clear(); POS.update(D["POS"]); IX.clear(); IX.update({n: i for i, n in enumerate(TL)}); PEGAS, KAIN, TEGAK, BATAS = D["PEGAS"], D["KAIN"], D["TEGAK"], D["BATAS"]; POS_EK = {n: nrm(e) for n, e, *_ in PEGAS + KAIN}; SL = (POS["paha_kanan"][1] - YA) / (L - YA)
+    TK.PUTAR = dict(D.get("PUTAR", {})); TL[:] = D["TL"]; INDUK.clear(); INDUK.update(D["INDUK"]); POS.clear(); POS.update(D["POS"]); IX.clear(); IX.update({n: i for i, n in enumerate(TL)}); PEGAS, KAIN, TEGAK, BATAS = D["PEGAS"], D["KAIN"], D["TEGAK"], D["BATAS"]; POS_EK = {n: nrm(e) for n, e, *_ in PEGAS + KAIN}; SL = (POS["paha_kanan"][1] - YA) / (L - YA)
     for n, _ in SISI: VPAHA[n] = POS[f"betis_{n}"] - POS[f"paha_{n}"]; VBETIS[n] = POS[f"kaki_{n}"] - POS[f"betis_{n}"]
 # ---- pose dasar: siaga santai
 D0 = dict(geser=(0, -.016, 0), pinggul=(0, 6, 0), badan=(3, -4, 0), kepala=(-1, -2, 0), rahang=0, kedip=0)
@@ -149,5 +149,10 @@ def hitung(fps=30, hanya=None):
                 w = float(sst(t[i], lama - .30, lama)); 
                 if w > 0:
                     for n, *_ in sorted(PEGAS + KAIN, key=lambda p: TL.index(p[0])): Pm = fr[i][INDUK[n]]; Rn = campur_putar(Pm[:3, :3].T @ fr[i][n][:3, :3], fr[0][INDUK[n]][:3, :3].T @ fr[0][n][:3, :3], w); fr[i][n] = Pm @ M4(Rn, POS[n] - POS[INDUK[n]])
+        if TK.PUTAR:                                                                                        # benda yang berputar sendiri (bilah turbin, roda): TK.PUTAR[tulang] = (sumbu, fungsi(klip, detik, lama) -> derajat)
+            fr = [dict(W) for W in fr]
+            for n, (sb, fn) in TK.PUTAR.items():
+                sb = np.asarray(sb, float) / np.linalg.norm(sb); Kx = np.array([[0, -sb[2], sb[1]], [sb[2], 0, -sb[0]], [-sb[1], sb[0], 0]])
+                for i in range(N): q = math.radians(fn(nama, t[i], lama)); fr[i][n] = fr[i][n] @ M4(np.eye(3) + math.sin(q) * Kx + (1 - math.cos(q)) * Kx @ Kx, (0, 0, 0))
         H_[nama] = dict(hunus=[float(k.get("hunus", 0)) for k in K_], t=t, W=fr, kedip=[float(k["kedip"]) for k in K_], mulut=[float(np.clip(k["rahang"] / 34, 0, 1)) for k in K_], ulang=ul, efek=ef, lama=lama)
     return H_
