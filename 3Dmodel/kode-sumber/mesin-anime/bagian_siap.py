@@ -15,6 +15,17 @@ def duri(az, el0, el1, L_, naik=.2, w=1.0, sisi=0.0, depan=0.0, up=0.0, lentur=.
     """helai runcing: mengikuti kepala dari elevasi el0 ke el1 lalu mencuat sepanjang L_. naik = ke atas, sisi = menyamping, depan = ke muka"""
     p, q = bl(az, el1 + 15, .016 + up), bl(az, el1, .019 + up); o = luar(q); t = nrm(q - p); s = nrm(np.cross(o, t)); e = nrm(t + o * lentur + A(0, naik, depan) + s * sisi)
     rambut(nama, [bl(az, min(89, el0 + 10), .008), bl(az, el0, .013 + up), bl(az, (el0 + el1 + 15) / 2, .017 + up), p, q, q + nrm(t + o * lentur * .45) * L_ * .42, q + nrm(t + o * lentur * .45) * L_ * .42 + e * L_ * .62], [.004, .015 * w, .026 * w, .031 * w, .030 * w, .019 * w, .0005], [.003, .008, .012, .014, .014, .010, .0005], n, bobot_=kep, naik_warna=naik_warna)
+def rambut_landak(n=54, L_=.095, w=.030, tegak=.50, condong=(0, 0, 0), naik=.15, mahkota=(180, 68), tepi=((0, 52), (50, 34), (90, 16), (130, 2), (180, -4)), benih=5, acak=.18, naik_warna=None, ruas=13):
+    """rambut pendek runcing yang menutup seluruh kepala: gumpalan mengalir menjauhi mahkota (azimut, elevasi) lalu ujungnya mencuat. L_ = panjang (angka atau fungsi az, el), tegak = seberapa menjauh dari kepala, condong = arah sisir bersama, naik = tarikan ke atas, tepi = (azimut, elevasi akar terendah). Tambah poni_runcing dan duri di tengkuk."""
+    g = np.random.default_rng(benih); LF = L_ if callable(L_) else (lambda az, el: L_); C0 = bl(*mahkota); N_ = int(n * 1.9); D = []
+    for i in range(N_):
+        y = 1 - 1.12 * (i + .5) / N_
+        if y < -.12: continue
+        az = (i * 137.508 + 11) % 360; el = math.degrees(math.asin(y)); ab = abs((az + 180) % 360 - 180)
+        if el >= np.interp(ab, [q[0] for q in tepi], [q[1] for q in tepi]): D.append((el, az, ab))
+    for el, az, ab in sorted(D):
+        k = g.uniform(-1, 1, 5); q = bl(az + 3 * k[0], el + 2 * k[1], .004); o = luar(q); t = q - C0; t = t - o * (t @ o); jt = np.linalg.norm(t); f = t / max(jt, .045) + A(*condong) + nrm(np.cross(o, A(0, 1, .01))) * acak * k[2]; f = f - o * (f @ o); f = nrm(f) if np.linalg.norm(f) > 1e-3 else A(1, 0, 0); L1 = LF(az, el) * (1 + acak * k[3]); e = nrm(f + o * tegak * (1 + .25 * k[4]) + A(0, naik, 0)); up = .008 * max(0, el) / 90
+        a = q - f * L1 * .42; a = CR + RR * nrm((a - CR) / RR) * 1.02; m = q + f * L1 * .22 + o * (.010 + .05 * L1 + up); rambut("rambut_ats", [a, q + o * (.012 + up), m, m + nrm(f + e) * L1 * .22, m + nrm(f + e) * L1 * .22 + e * L1 * .52], [.006, w * .92, w, w * .74, .0005], [.004, .012, .014, .011, .0005], ruas, bobot_=kep, naik_warna=naik_warna)
 def tengkuk(y=1.24, n=14, keluar_=1.14, acak=.010, benih=23, dari=66, sampai=294, naik_warna=None):
     """rambut pendek belakang yang menutup tengkuk, ujung runcing"""
     g = np.random.default_rng(benih)
@@ -224,3 +235,18 @@ def sisir_semua(T0, garis=((0, 50), (40, 44), (64, 16), (110, 8), (178, 2)), n=1
     g = np.random.default_rng(benih)
     for sd in (-1, 1):
         for i, az in enumerate(np.linspace(garis[0][0] + 5, garis[-1][0], n)): j = g.uniform(-1, 1, 2); sisir(T0, sd * (az + acak * j[0]), float(np.interp(az, [q[0] for q in garis], [q[1] for q in garis])) + acak * j[1], w, .0026 * (i % 2), **x)
+def rambut_ombak(y=.905, lebar=1.0, am=1.0, n=(13, 15), w=.0280, benih=19, tepi=96, naik_warna=None, acak=.022, tebal=1.0):
+    """rambut panjang bergelombang di punggung, dua lapis: y = tinggi ujung, lebar = sebaran ke samping, am = besar gelombang, tepi = sudut helai paling depan dari belakang (derajat)"""
+    g = np.random.default_rng(benih); Y = [y - .005, y + .065, y + .175, 1.17, 1.24]; bx = [.205 * lebar, .205 * lebar, .168 * lebar, .122, .112]; z0, z1 = [.120, .122, .112, .078, .040], [.030, .030, .034, .048, .080]
+    def blk(u, yy): return A(u * float(np.interp(yy, Y, bx)), yy, -float(np.interp(yy, Y, z0)) - (1 - u * u) * float(np.interp(yy, Y, z1)))
+    for lapis, (m, ww, yb, dalam_) in enumerate(((n[0], w * 1.02, y + .025, -.004), (n[1], w * .965, y, .004))):
+        for i in range(m):
+            u = max(-1, min(1, -1 + 2 * (i + (.5 if lapis else 0)) / (m - (0 if lapis else 1)))); k = g.uniform(-1, 1, 4); az = 180 - u * tepi; s = 1 if u >= 0 else -1; ph = i * 1.9 + k[0]; ye = yb + .040 * u * u + acak * k[1]; t0 = 1.185; gl = lambda yy, a_: (lambda p: p + nrm(A(p[0], 0, p[2] + .01)) * (dalam_ + .010 * am * sin(38 * (1.2 - yy) + ph)) + A(a_ * am * sin(33 * (1.2 - yy) + ph), 0, 0))(blk(u, yy)); L_ = np.linspace(t0, ye + .035, 5)
+            P_ = [bl(az * .30 + (0 if az < 180 else 252), 85, .008), bl(az * .85 + (0 if az < 180 else 54), 68, .0095 + .002 * lapis), bl(az, 44, .0112 + .002 * lapis), bl(az, 18, .0120 + .002 * lapis), bl(az, -8, .0110 + .002 * lapis)] + [gl(q, a_) for q, a_ in zip(L_, (.002, .006, .011, .014, .017))] + [gl(ye, .020) + A(s * .012, 0, 0), gl(ye - .030, .010) + A(s * .030 * abs(u) + .012 * k[2], .010, -.004)]
+            rambut("rambut_blk", P_, [.005, ww * .70, ww, ww * 1.05, ww, ww * .86, ww * .80, ww * .84, ww * .82, ww * .66, ww * .40, .0006], [.003, .009 * tebal, .012 * tebal, .013 * tebal, .013 * tebal, .012 * tebal, .0115 * tebal, .012 * tebal, .0115 * tebal, .009, .006, .0006], 40, bobot_=w_rambut_panjang, naik_warna=naik_warna)
+def bunga_kelopak(p, o, r, n=6, lapis=2, runcing=.0006, mekar=.45, tebal=.0030, putar=0.0):
+    """bunga berkelopak runcing: mengembalikan (jaring kelopak, jaring putik)"""
+    o = nrm(A(*o)); R = bingkai(o); J = []
+    for q in range(lapis):
+        for i in range(n): a = TAU * (i + .5 * q) / n + putar; e = R @ A(cos(a), sin(a), 0); k = r * (1 - .26 * q); m = mekar + .35 * q; J.append(helai([A(*p) + e * k * .10, A(*p) + e * k * .52 + o * k * m * .35, A(*p) + e * k + o * k * m * .55], [k * .10, k * .27, runcing], [tebal * .8, tebal, .0005], lambda _, e=e: nrm(o - e * m * .6), 9, 7, 1.0))
+    return gabung(*J), gabung(elip_jaring(A(*p) + o * r * .12, (r * .15, r * .15, r * .13), R, 7, 11), *[elip_jaring(A(*p) + o * r * .24 + R @ A(cos(b), sin(b), 0) * r * .12, (r * .045,) * 3, None, 4, 6) for b in np.arange(6) * TAU / 6])
