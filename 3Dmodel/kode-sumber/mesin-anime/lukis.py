@@ -60,7 +60,7 @@ def cat_putar(nama, K, jari=.17, zc=0.0):
     def f(P, N, b): u = np.arctan2(P[:, 0], P[:, 2] - zc) * jari; return K.contoh(u, P[:, 1]), K.contoh(u, P[:, 1], 1)
     TK.LUKIS[nama] = f
 def pijar(**w): TK.PIJAR.update({n: tuple(rgb(v) * k) for n, (v, k) in w.items()})          # pijar(permata=("#30ffe0", .4))
-def bahan(jenis, *nama): TK.KILAP.update({n: jenis for n in nama})         # jenis: "kilap" (logam, permata), "licin" (kulit sepatu, topeng), "cahaya" (menyala)
+def bahan(jenis, *nama): TK.KILAP.update({n: jenis for n in nama})         # jenis: "kilap" (logam, permata), "licin" (kulit sepatu, topeng), "cahaya" (menyala), "tipis" (kain tembus pandang; beri garis=0 dan pinggir padat)
 def rona(nama, f): TK.MOD[nama] = f                                       # f(V, N) -> pengali warna (n, 3) per titik: gradasi halus tanpa tekstur
 def rona_tegak(nama, y0, w0, y1, w1): rona(nama, lambda V, N: lerp(A(*np.broadcast_to(w0, 3)), A(*np.broadcast_to(w1, 3)), sst(V[:, 1], y0, y1)))          # w = pengali, angka atau (r, g, b)
 def garis_tipis(d, r=.0007): return np.clip(1 - np.abs(d) / r, 0, 1)      # garis gambar tipis pada d = 0

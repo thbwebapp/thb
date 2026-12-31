@@ -62,7 +62,7 @@ gr.addColorStop(0, '#ffffff'); gr.addColorStop(.18, '{{SOROT}}'); gr.addColorSto
 const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
 const kilat = new T.PointLight('{{KILAU}}', 0, 7, 1.6); kilat.position.set(0, 1.1, 1.3); s.add(kilat);
 const PETIR = { Tebasan_Kilat: [1.24, .9], Naga_Kilat: [3.04, 1.1] };           // saat sambaran: [mulai, lama] detik
-const JAUH = { Naga_Kilat: 1.28, Tebasan_Kilat: 1.14, Jurus: 1.08 }, BIASA = ['Diam', 'Siaga', 'Siaga_Pedang', 'Siaga_Golok', 'Cabut_Golok', 'Salam_Kipas', 'Tangkis', 'Jalan', 'Lari', 'Pukul', 'Tendang', 'Lompat', 'Gigit', 'Bicara', 'Melambai', 'Kena', 'Tebas', 'Cabut_Pedang', 'Sarungkan', 'Benahi_Kacamata'], jauh = (n) => JAUH[n] || (BIASA.includes(n) ? 1 : 1.26), ikut = new T.Vector3(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(); let zum = 1, pusat, py = 0;
+const JAUH = { Naga_Kilat: 1.28, Tebasan_Kilat: 1.14, Jurus: 1.08 }, BIASA = ['Diam', 'Siaga', 'Siaga_Pedang', 'Siaga_Golok', 'Cabut_Golok', 'Salam_Kipas', 'Tangkis', 'Jalan', 'Lari', 'Pukul', 'Tendang', 'Lompat', 'Gigit', 'Bicara', 'Melambai', 'Kena', 'Tebas', 'Cabut_Pedang', 'Sarungkan', 'Benahi_Kacamata'], jauh = (n) => JAUH[n] || (BIASA.includes(n) || /^(Cabut_|Siaga_|Sarungkan|Salam_)/.test(n) ? 1 : 1.26), ikut = new T.Vector3(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(); let zum = 1, pusat, py = 0, PD = {};          // PD = arah pandang per klip dari berkas GLB: maju (m ke depan tokoh), jauh (pengali jarak kamera)
 const kunang = new T.Points(pg, new T.PointsMaterial({ map: new T.CanvasTexture(c2), size: .06, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); kunang.frustumCulled = false; s.add(kunang);
 
 // kendali kamera
@@ -76,8 +76,9 @@ async function ambil(u) { const q = await fetch(u); if (!q.ok) throw new Error(q
 let mx, klip = {}, kini, tulang, garis;
 const LOOP = { indexOf: (n) => ['Siaga', 'Diam', 'Jalan', 'Lari', 'Bicara'].findIndex((k) => n === k || (k === 'Siaga' && n.startsWith('Siaga_'))), includes: (n) => LOOP.indexOf(n) >= 0 };     // berulang; yang lain sekali main
 // tokoh yang pedangnya bersarung: klip yang dimulai dengan pedang di tangan didahului Cabut_Pedang, yang dimulai dari sarung didahului Sarungkan
-const hunusDi = (nama, akhir) => { const t = klip[nama] && klip[nama].getClip().tracks.find((t) => t.name === 'pedang_tangan.scale'); return !!t && (akhir ? t.values[t.values.length - 3] : t.values[0]) > .5; };          // pedang di tangan pada awal / akhir klip
+const hunusDi = (nama, akhir) => { const t = klip[nama] && klip[nama].getClip().tracks.find((t) => /^(pedang|tongkat)_tangan\.scale$/.test(t.name)); return !!t && (akhir ? t.values[t.values.length - 3] : t.values[0]) > .5; };          // pedang di tangan pada awal / akhir klip
 const URUT = ['Cabut_Pedang', 'Cabut_Golok', 'Pukul', 'Tendang', 'Tebas', 'Lompat', 'Gigit', 'Jurus', 'Tebasan_Kilat', 'Naga_Kilat', 'Sarungkan'];
+const urut = (n) => (n.startsWith('Cabut_') ? 0 : n.startsWith('Sarungkan') ? 99 : 1 + ((URUT.indexOf(n) + 98) % 98));
 let pilih = 'Diam', berikut = null, tangan; const awalnya = () => (klip.Diam ? 'Diam' : Object.keys(klip)[0]);
 const nyala = (i) => el(i).getAttribute('aria-pressed') === 'true';
 const cari = (a) => Object.keys(klip).find((n) => n.startsWith(a)), dihunus = () => !!(cari('Cabut_') && tangan && tangan.scale.x > .5);
@@ -97,11 +98,12 @@ function selesai() {
 }
 try {
   const g = await new GLTFLoader().parseAsync(await ambil('model.glb'), '');
+  (g.parser.json.animations || []).forEach((a) => { if (a.extras) PD[a.name] = a.extras; });
   g.scene.traverse((x) => { if (!x.isMesh) return; x.frustumCulled = false; const efek = x.name.startsWith('efek'); x.castShadow = !efek && x.name !== 'garis_tepi'; x.receiveShadow = !efek; if (efek && x.material.transparent) { x.material.depthWrite = false; x.renderOrder = 3; } });
   s.add(g.scene); garis = g.scene.getObjectByName('garis_tepi'); tulang = new T.SkeletonHelper(g.scene); tulang.visible = false; tulang.material.depthTest = false; s.add(tulang);
   mx = new T.AnimationMixer(g.scene); for (const a of g.animations) klip[a.name] = mx.clipAction(a);
-  tangan = g.scene.getObjectByName('pedang_tangan'); mx.addEventListener('finished', (e) => { if (e.action === kini) selesai(); });
-  el('gerak').replaceChildren(...Object.keys(klip).sort((a, b) => LOOP.includes(a) - LOOP.includes(b) || (LOOP.includes(a) ? LOOP.indexOf(a) - LOOP.indexOf(b) : (URUT.indexOf(a) + 99) % 99 - (URUT.indexOf(b) + 99) % 99)).map((k) => { const b = document.createElement('button'); b.textContent = k.replaceAll('_', ' '); b.dataset.n = k; if (!LOOP.includes(k)) b.className = 'aksi'; b.onclick = () => mainkan(k); return b; }));
+  tangan = g.scene.getObjectByName('pedang_tangan') || g.scene.getObjectByName('tongkat_tangan'); mx.addEventListener('finished', (e) => { if (e.action === kini) selesai(); });
+  el('gerak').replaceChildren(...Object.keys(klip).sort((a, b) => LOOP.includes(a) - LOOP.includes(b) || (LOOP.includes(a) ? LOOP.indexOf(a) - LOOP.indexOf(b) : urut(a) - urut(b))).map((k) => { const b = document.createElement('button'); b.textContent = k.replaceAll('_', ' '); b.dataset.n = k; if (!LOOP.includes(k)) b.className = 'aksi'; b.onclick = () => mainkan(k); return b; }));
   el('muat').remove(); ukur(); el('gerak').style.setProperty('--kolom', Object.keys(klip).some((k) => k.length > 9) ? 3 : 4); pusat = g.scene.getObjectByName('pinggul'); g.scene.updateMatrixWorld(true); pusat.getWorldPosition(v1); py = v1.y; mainkan(awalnya());
 } catch (e) { el('ket').textContent = 'Model gagal dimuat. Coba buka ulang halaman ini.'; console.error(e); }
 for (const i of ['ulang', 'lambat', 'garis', 'rangka']) el(i).onclick = () => { el(i).setAttribute('aria-pressed', !nyala(i)); if (mx) mx.timeScale = nyala('lambat') ? .3 : 1; if (garis) garis.visible = nyala('garis'); if (tulang) tulang.visible = nyala('rangka'); };
@@ -112,7 +114,7 @@ r.setAnimationLoop((t) => {
   asal.forEach(([x, y, z, f], i) => { pos[i * 3] = x + Math.sin(jam * .5 + f) * .18; pos[i * 3 + 1] = y + Math.sin(jam * .8 + f * 2) * .12; pos[i * 3 + 2] = z + Math.cos(jam * .45 + f) * .18; }); pg.attributes.position.needsUpdate = true; kunang.material.opacity = .75 + .25 * Math.sin(jam * 2.2);
   riak.forEach((m, i) => m.scale.setScalar(1 + .02 * Math.sin(jam * .9 - i)));
   const p = kini && PETIR[kini.getClip().name], w = p ? kini.time - p[0] : -1; kilat.intensity = w > 0 && w < p[1] ? 4.5 * Math.min(1, w / .07) * (1 - w / p[1]) ** 2 : 0;
-  if (kini && pusat) { pusat.getWorldPosition(v1); const zz = jauh(kini.getClip().name); v2.set(v1.x * .6, Math.max(0, v1.y - py) * .75, v1.z * .6); v3.copy(v2).sub(ikut).multiplyScalar(1 - Math.exp(-d * 7)); ikut.add(v3); o.target.add(v3); cam.position.add(v3); const z1 = zum + (zz - zum) * (1 - Math.exp(-d * 3)); v3.copy(cam.position).sub(o.target).multiplyScalar(z1 / zum); cam.position.copy(o.target).add(v3); zum = z1; }   // kamera mengikuti tokoh
+  if (kini && pusat) { pusat.getWorldPosition(v1); const px = PD[kini.getClip().name] || {}, zz = px.jauh || jauh(kini.getClip().name); v2.set(v1.x * .6, Math.max(0, v1.y - py) * .75, v1.z * .6 + (px.maju || 0)); v3.copy(v2).sub(ikut).multiplyScalar(1 - Math.exp(-d * 7)); ikut.add(v3); o.target.add(v3); cam.position.add(v3); const z1 = zum + (zz - zum) * (1 - Math.exp(-d * 3)); v3.copy(cam.position).sub(o.target).multiplyScalar(z1 / zum); cam.position.copy(o.target).add(v3); zum = z1; }   // kamera mengikuti tokoh
   o.update(); r.render(s, cam);
 });
 window.uji = { mainkan, klip: () => klip, mx: () => mx, dihunus, kini: () => kini?.getClip().name };

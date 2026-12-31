@@ -7,7 +7,7 @@ from halus3d import (A, rx, ry, rz, rot, M4, E, arah, Bentuk, smin, bola, elips,
 poli2, jarang = _poli2, _jarang
 RINGAN = bool(os.environ.get("RINGAN"))
 # TK = data tokoh yang sedang dibuat; diisi oleh berkas tokoh lewat fungsi di bagian.py, baju.py, lukis.py
-TK = types.SimpleNamespace(B=[], PEGAS=[], KAIN=[], BATAS={}, TEGAK=set(), POLOS={}, PIJAR={}, MOD={}, KILAP={}, LUKIS={}, KLIP=[], kulit=None, topeng=False, WAJAH={}, RAMBUT={}, EFEK={}, UKURAN={}, GENGGAM={}, KAKU=set(), FPS={}, SKALA={}, PINDAH=set(), LUAR={}, KERUCUT=None)
+TK = types.SimpleNamespace(B=[], PEGAS=[], KAIN=[], BATAS={}, TEGAK=set(), POLOS={}, PIJAR={}, MOD={}, KILAP={}, LUKIS={}, KLIP=[], kulit=None, topeng=False, WAJAH={}, RAMBUT={}, EFEK={}, UKURAN={}, GENGGAM={}, KAKU=set(), FPS={}, SKALA={}, PINDAH=set(), LUAR={}, KERUCUT=None, PANDANG={})
 
 PX = 0.0022624
 def sst(x, a=0.0, b=1.0):
