@@ -1,5 +1,5 @@
 {
- "versi": "1.37.1",
+ "versi": "1.37.2",
  "model": [
   {
    "id": "prahara",
@@ -3696,6 +3696,17 @@
    "grup": "Model harian",
    "glb": "models/benda/truk_molen.glb",
    "pratinjau": "models/benda/truk_molen.jpg",
+   "versi": "3.2",
+   "tanggal": "2027-01-01",
+   "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "timbangan",
+   "nama": "Timbangan",
+   "kategori": "benda",
+   "grup": "Model harian",
+   "glb": "models/benda/timbangan.glb",
+   "pratinjau": "models/benda/timbangan.jpg",
    "versi": "3.2",
    "tanggal": "2027-01-01",
    "catatan": "v3.2 nyata"
