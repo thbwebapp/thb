@@ -8,6 +8,14 @@ def alat(validator=True):
     os.makedirs(CACHE, exist_ok=True)
     if not os.path.exists(f"{CACHE}/node_modules/three/build/three.module.js"): print("Memasang three.js dan gltf-validator (sekali) …", flush=True); subprocess.run(f"npm init -y >/dev/null 2>&1; npm i --no-audit --no-fund three@{VERSI} gltf-validator@2.0.0-dev.3.10 >/dev/null 2>&1", shell=True, cwd=CACHE, check=True)
     return f"{CACHE}/node_modules"
+def alat_padat():
+    """alat pengecil GLB (gltf-transform, meshoptimizer, sharp), sekali saja"""
+    alat(); q = ["@gltf-transform/core", "@gltf-transform/extensions", "@gltf-transform/functions", "meshoptimizer", "sharp"]
+    if not all(os.path.isdir(f"{CACHE}/node_modules/{n}") for n in q): print("Memasang alat pengecil GLB (sekali) …", flush=True); subprocess.run("npm i --no-audit --no-fund @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp >/dev/null 2>&1", shell=True, cwd=CACHE, check=True)
+    return f"{CACHE}/node_modules"
+def padat(masuk, keluar, mode="penuh", mutu=82):
+    """kecilkan GLB; mode ringkas = WebP + 16 bit (tanpa pembaca tambahan), penuh = ditambah meshopt (perlu MeshoptDecoder)"""
+    tmp = keluar + ".tmp"; subprocess.run(["node", DIR + "/padat.mjs", masuk, tmp, mode, str(mutu)], check=True, env={**os.environ, "MODUL": alat_padat()}, stdout=subprocess.DEVNULL); a, b = os.path.getsize(masuk), os.path.getsize(tmp); os.replace(tmp, keluar); print(f"{keluar}  {a // 1024} KB -> {b // 1024} KB ({mode})"); return keluar
 
 
 class Layar:

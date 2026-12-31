@@ -33,12 +33,15 @@ class GLB:
         if morph: o["targets"] = [dict(POSITION=s.aks((d * s.skala).astype(np.float32), "VEC3", 5126, 34962, True)) for d in morph]
         return o
     def simpan(s, path, skin, extras):
-        pk = sorted({p["material"] for m in s.mesh for p in m["primitives"]}); mp = {a: i for i, a in enumerate(pk)}; s.mat = [s.mat[a] for a in pk]
+        pk = sorted({x for m in s.mesh for p in m["primitives"] for x in [p["material"]] + [q["material"] for q in p.get("extensions", {}).get("KHR_materials_variants", {}).get("mappings", [])]}); mp = {a: i for i, a in enumerate(pk)}; s.mat = [s.mat[a] for a in pk]
         for m in s.mesh:
-            for p in m["primitives"]: p["material"] = mp[p["material"]]
-        J = dict(asset=dict(version="2.0", generator="model-3d-anime 1.2", extras=extras), scene=0, scenes=[dict(name=s.nama, nodes=skin["akar_scene"])], nodes=s.node, meshes=s.mesh, materials=s.mat, skins=[skin["skin"]], accessors=s.ac, bufferViews=s.bv, buffers=[dict(byteLength=0)])
+            for p in m["primitives"]:
+                p["material"] = mp[p["material"]]
+                for q in p.get("extensions", {}).get("KHR_materials_variants", {}).get("mappings", []): q["material"] = mp[q["material"]]
+        J = dict(asset=dict(version="2.0", generator="model-3d-anime 1.7", extras=extras), scene=0, scenes=[dict(name=s.nama, nodes=skin["akar_scene"])], nodes=s.node, meshes=s.mesh, materials=s.mat, skins=[skin["skin"]], accessors=s.ac, bufferViews=s.bv, buffers=[dict(byteLength=0)])
         if s.img: J.update(images=s.img, textures=s.tex, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)])
         if s.anim: J["animations"] = s.anim
+        if getattr(s, "varian", None): J["extensions"] = dict(KHR_materials_variants=dict(variants=[dict(name=v) for v in s.varian]))
         if s.ext: J["extensionsUsed"] = sorted(s.ext); r = [e for e in s.ext if e == "KHR_mesh_quantization"]; r and J.update(extensionsRequired=r)
         while len(s.bin) % 4: s.bin.append(0)
         J["buffers"][0]["byteLength"] = len(s.bin); j = json.dumps(J, separators=(",", ":")).encode(); j += b" " * (-len(j) % 4)

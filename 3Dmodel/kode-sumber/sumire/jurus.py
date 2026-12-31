@@ -1,5 +1,5 @@
 # jurus.py - gerakan Sumire: Cambuk Sulur (sulur berduri keluar dari pelindung lengan, dua lecutan), Perisai Daun (lima daun raksasa membuka di depan), Taman Mekar (telapak ke tanah, akar menjalar, bunga raksasa mekar)
-from gerak_alat import *; import gerak_alat as GA, efek_jurus as EJ
+from gerak_alat import *; import gerak_alat as GT, efek_jurus as EJ
 from efek_kartun import *; from efek_jurus import PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan, tahan
 EFEK_SENDIRI = {}; HJ, HM, UN, KN_ = lin("#6fd048"), lin("#c6f07a"), lin("#b07ae6"), lin("#fff0a0"); NS, NA, NK, NP = 16, 13, 4, 5
 DN = [(0, -1.0), (.24, -.55), (.36, 0), (.24, .55), (0, 1.0), (-.24, .55), (-.36, 0), (-.24, -.55)]

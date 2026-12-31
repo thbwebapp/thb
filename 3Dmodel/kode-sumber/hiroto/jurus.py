@@ -1,5 +1,5 @@
 # jurus.py - gerakan Hiroto: Tinju Palu (kepalan baja raksasa terbentuk di atas kepala lalu menghantam tanah), Benteng Baja (hentakan kaki menaikkan dinding lempeng baja, lalu dinding ditinju ke depan)
-from gerak_alat import *; import gerak_alat as GA, efek_jurus as EJ
+from gerak_alat import *; import gerak_alat as GT, efek_jurus as EJ
 from efek_kartun import *; from efek_kartun import _balok
 from efek_jurus import PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan
 from klip import KEPAL, jaga, pukul_kanan

@@ -83,7 +83,7 @@ def selubung_lengan(nama, n, prof, warna, p=4.5, seg=36, W=None, putar=0.0, gari
     b, d, o = SENDI[n][0], ARAH[n], NORM[n]; th = np.linspace(0, TAU, seg, endpoint=False) + putar; c, s_ = np.cos(th), np.sin(th); r = (np.abs(c) ** p + np.abs(s_) ** p) ** (-1 / p); L_ = list(prof); L_ = ([(prof[0][0] + .004, prof[0][1] * .72, prof[0][2] * .72)] if tutup[0] else []) + L_ + ([(prof[-1][0] - .004, prof[-1][1] * .72, prof[-1][2] * .72)] if tutup[1] else [])
     V = np.concatenate([b + d * s + o * pusat[0] + Z_ * pusat[1] + np.outer(c * r * a, o) + np.outer(s_ * r * z, Z_) for s, a, z in L_]); T = kisi(len(L_), seg, True); q = V[T]; f_ = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); m = len(L_) // 2; k = slice((m - 1) * seg * 2, m * seg * 2); ax = b + d * np.array([l[0] for l in L_]).mean(); T = T if (f_[k] * (q[k].mean(1) - ax - ((q[k].mean(1) - ax) @ d)[:, None] * d)).sum() > 0 else T[:, ::-1]
     return jaring(nama, (V, T, np.zeros((len(V), 2))), W or kaku(n), warna, 45, garis=garis, uv2=np.stack([np.tile(th, len(L_)), np.repeat([l[0] for l in L_], seg)], 1), **x)
-def buku_jari(n, warna, r=(.0068, .0062, .0056), s=.050, luar_=.0150, lebar=.0118, W=None):
+def buku_jari(n, warna, r=(.0068, .0062, .0056), s=.050, luar_=.0116, lebar=.0118, W=None):
     """empat paku logam di pangkal jari (punggung kepalan)"""
     d, o = ARAH[n], NORM[n]; jaring("buku_jari", gabung(*[elip_jaring(SENDI[n][2] + d * (s - .0016 * abs(i)) + o * luar_ + Z_ * (i * lebar + .002), r, np.stack([np.cross(d, o), d, o], 1), 6, 9) for i in (-1.5, -.5, .5, 1.5)]), W or f"tangan_{n}", warna, garis=.0008)
 def selang(nama, P, r, W0, W1, warna, n=30, a=.25, b=.75, garis=.0010, ruas=0, **x):

@@ -1,6 +1,6 @@
 # Kenjiro - petarung bersyal merah dengan golok di belakang pinggang, dibuat dari gambar turnaround (depan, samping, belakang).
 from perlengkapan import *; from tokoh_ukuran import *; from muka import kulit_rata
-NAMA = "Kenjiro"; VERSI = "1.0"
+NAMA = "Kenjiro"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.78, kepala=.84, kaki=1.15, badan=1.11, lengan=1.14, bahu=1.10, pinggul=1.0)
 EFEK = dict(utama="#ff4a2e", terang="#ffd9a8", kedua="#c81f2e", percik="#ffb02e", inti="#ffffff")
 KULIT = "#f6d3bb"; BADAN = lambda V: satu(len(V), "badan"); WP = lambda V: w_batang(V, .815, .955)
@@ -147,8 +147,10 @@ def lengan_bawah():
         papan("pelat_punggung", h, 9, 6, .0052, f"tangan_{n}", "pelat_t", 60, uk=(.019, .032), garis=.0011); J = [elip_jaring(SENDI[n][2] + d * .0545 + o * .0145 + Z_ * z, (.0046, .0075, .0046), np.stack([Z_, d, o], 1), 6, 8) for z in (-.021, -.007, .007, .021)]; jaring("buku_jari", gabung(*J), f"tangan_{n}", "pelat_t", garis=.0009)
 
 # ================================================================= golok
+def ramping_(J, tsu, k=.80):                                             # gagang ramping di telapak supaya jari melingkar penuh
+    V = np.array(J[0], float); r = np.hypot(V[:, 0], V[:, 2]); V[:, 1] = np.where(V[:, 1] < 0, V[:, 1] * .52, V[:, 1]); q = np.where(V[:, 1] < tsu + .002, k + (1 - k) * sst(r, .0175, .027), 1.0); V[:, 0] *= q; V[:, 2] *= q; return (V, *J[1:])
 def rangka_tangan():
-    d, pn, z = ARAH["kanan"], JARI["kanan"]["pn"], A(0, 0, 1); m = rad(MIRING); y = z * cos(m) + d * sin(m); f = d * cos(m) - z * sin(m); return np.stack([np.cross(y, f), y, f], 1), SENDI["kanan"][2] + d * TG * .41 + pn * TG * .165
+    R, c = rangka_genggam("kanan", MIRING, TSU - .042); return R, SENDI["kanan"][2] + c
 def bagian_golok():
     """bilah satu mata melebar dengan ujung condong; +Z mata"""
     k = 26; t = np.linspace(0, 1, k); y = TSU + .006 + BIL * t; lb = np.interp(t, [0, .10, .55, .80, .92, 1], [.0165, .0180, .0205, .0190, .0120, .0006]); pg = np.interp(t, [0, .60, .82, 1], [-.0165, -.0165, -.0150, -.0010]); ms = np.interp(t, [0, .10, .60, .84, .95, 1], [.0165, .0190, .0245, .0200, .0100, .0000]); zc = lengkung_z(y); V = []
@@ -156,7 +158,7 @@ def bagian_golok():
     V = np.array(V); T = np.concatenate([kisi(k, 5, True), [(0, 2, 1), (0, 3, 2), (0, 4, 3)], [((k - 1) * 5 + a, (k - 1) * 5 + b, (k - 1) * 5 + c) for a, b, c in ((0, 1, 2), (0, 2, 3), (0, 3, 4))]]); bil = (V, pal(V - V.mean(0), T), np.zeros((len(V), 2)))
     E_ = lambda pr, seg: (lambda J: (J[0] * A(.84, 1, 1.12), J[1], J[2]))(putar_jaring(pr, (0, 0, 0), seg)); gag = E_([(0, -.074), (.0140, -.073), (.0136, -.03), (.0128, .01), (.0136, .05), (.0144, .076), (0, .077)], 16); bs = [E_([(0, -.094), (.0125, -.093), (.0165, -.086), (.0165, -.074), (.0140, -.070), (0, -.069)], 12), E_([(.010, TSU - .010), (.0170, TSU - .009), (.0170, TSU - .001), (.0150, TSU + .012), (.006, TSU + .016)], 12), helai([A(0, TSU - .004, -.034), A(0, TSU - .004, -.012), A(0, TSU - .004, .014), A(0, TSU - .002, .038)], [.0068, .0085, .0085, .0060], [.0060, .0066, .0066, .0052], lambda p: A(1, 0, 0), 12, 8, .9)]; return bil, gag, gabung(*bs)
 def golok():
-    R, o = rangka_pedang(), MULUT; tulang("sarung", "pinggul", o); TK.KAKU.add("sarung"); g0 = o - T_SARUNG * TSU; tulang("pedang_sarung", "sarung", g0); TK.KAKU.add("pedang_sarung"); Rt, ct = rangka_tangan(); tulang("pedang_tangan", "tangan_kanan", ct); TK.KAKU.add("pedang_tangan"); TK.SKALA.update(pedang_sarung=lambda h: h < .5, pedang_tangan=lambda h: h >= .5); bil, gag, bs = bagian_golok(); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
+    R, o = rangka_pedang(), MULUT; tulang("sarung", "pinggul", o); TK.KAKU.add("sarung"); g0 = o - T_SARUNG * TSU; tulang("pedang_sarung", "sarung", g0); TK.KAKU.add("pedang_sarung"); Rt, ct = rangka_tangan(); tulang("pedang_tangan", "tangan_kanan", ct); TK.KAKU.add("pedang_tangan"); TK.SKALA.update(pedang_sarung=lambda h: h < .5, pedang_tangan=lambda h: h >= .5); bil, gag, bs = bagian_golok(); gag, bs = ramping_(gag, TSU), ramping_(bs, TSU); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
     for Rr, c, t in ((R, g0, "pedang_sarung"), (Rt, ct, "pedang_tangan")): jaring("golok_bilah", ps(bil, Rr, c), t, "golok_bilah", 20, garis=.0012, lokal=(Rr, c), rapat=2.0); jaring("golok_gagang", ps(gag, Rr, c), t, "golok_gagang", garis=.0011, lokal=(Rr, c), rapat=2.0); jaring("golok_besi", ps(bs, Rr, c), t, "besi_tua", 40, garis=.0010)
     for s_ in (.16, .235): p = g0 + R[:, 1] * s_; jaring("pengait", ps(gabung(helai([A(0, 0, -.030), A(-.0065, 0, -.018), A(-.0075, 0, .010), A(-.0060, 0, .034), A(.004, 0, .038)], [.0085] * 5, [.0030] * 5, lambda q: A(-1, 0, 0) if q[2] < .030 else A(0, 0, 1), 16, 7, .8)), np.stack([-R[:, 0] if R[:, 0][2] > 0 else R[:, 0], R[:, 1], R[:, 2]], 1), p), "pinggul", "kulit", 60, garis=.0011)
 

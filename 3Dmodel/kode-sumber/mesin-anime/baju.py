@@ -195,11 +195,11 @@ def pita(warna="pita", p=(0, .90, -.135), ukuran=1.0, ekor=True, hadap=-1):
 
 # ================================================================= alat yang dipegang
 GENGGAM = (.88, .92, .90)
-def pegang(nama, J, n="kanan", warna="alat", miring=55, sudut=40, **x):
+def pegang(nama, J, n="kanan", warna="alat", miring=GM, sudut=40, **x):
     """Pasang jaring J di genggaman. J dibuat di koordinat lokal: titik genggam = (0, 0, 0), sumbu alat = +Y (ke arah ibu jari), sisi tajam / depan = +Z.
-    miring = 0: tegak lurus lengan bawah; 90: segaris lengan bawah. 55 cocok untuk pedang, tongkat pendek, payung; 0 untuk tombak dan tongkat panjang. Jari otomatis menggenggam di semua gerakan, pergelangan tidak perlu ditekuk."""
-    d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); m = math.radians(miring); y = z * math.cos(m) + d * math.sin(m); f = d * math.cos(m) - z * math.sin(m); R = np.stack([np.cross(y, f), y, f], 1); c = SENDI[n][2] + d * TG * .41 + pn * TG * .165; V, T, u = J; TK.GENGGAM[n] = GENGGAM; return jaring(nama, (V @ R.T + c, T, u), f"tangan_{n}", warna, sudut, **x)
-def pedang(n="kanan", panjang=.60, lebar=.017, lengkung_=.030, bilah="bilah", gagang="gagang", pelindung="logam", miring=55):
+    miring = 0: gagang tegak lurus lengan bawah; bawaan GM (26) untuk pedang, tongkat pendek, payung; 0 untuk tombak dan tongkat panjang. Jari-jari gagang di telapak paling besar .0115 m supaya jari bisa melingkar. Jari otomatis menggenggam di semua gerakan, pergelangan tidak perlu ditekuk."""
+    R, c = rangka_genggam(n, miring); c = c + SENDI[n][2]; V, T, u = J; TK.GENGGAM[n] = GENGGAM; return jaring(nama, (V @ R.T + c, T, u), f"tangan_{n}", warna, sudut, **x)
+def pedang(n="kanan", panjang=.60, lebar=.017, lengkung_=.030, bilah="bilah", gagang="gagang", pelindung="logam", miring=GM):
     """pedang ramping melengkung. Gerakan pasangannya: Tebas"""
     k = 16; t = np.linspace(0, 1, k); y = .062 + panjang * t; zc = -lengkung_ * t ** 2; w = lebar * np.where(t < .90, 1, np.sqrt(np.clip((1 - t) / .10, 0, 1))) + .0004; V = []
     for i in range(k): V += [(0, y[i] + (.012 * (w[i] / lebar) if i == k - 2 else 0), zc[i] + w[i]), (.0028, y[i], zc[i] + w[i] * .25), (.0022, y[i], zc[i] - w[i]), (-.0022, y[i], zc[i] - w[i]), (-.0028, y[i], zc[i] + w[i] * .25)]

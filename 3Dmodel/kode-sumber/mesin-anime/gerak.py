@@ -15,7 +15,14 @@ for n, sd in SISI: D0[f"ayun_{n}"] = (0, 0, 0, 0, 0)                      # buka
 D0["asli"] = 0                                                           # 1 = geser/tapak sudah dalam ukuran kaki tokoh (dipakai jalan dan lari)
 D0["pandang"] = (0, 0, 0)                                                # bobot 0-1, arah toleh dunia, tunduk: kepala tetap melihat sasaran saat badan berputar
 def P(dasar=None, **x): return {**(dasar or D0), **x}
-IBU = (.30, .26, .24)                                                    # arah ibu jari saat mengepal: menyilang di depan jari
+# nilai jari 0-1: 0 = lurus, .9 = melingkari gagang, 1 = mengepal penuh; di antaranya bercampur
+JR_ = dict(telunjuk=((58, 56, 55), (78, 100, 60)), manis=((80, 20, 70), (86, 98, 58)))
+IB_ = dict(genggam=((-59.5, 11.3, -22.3), 67.5), kepal=((-67.9, -1.1, -25.9), 58.7))                   # ibu jari: (vektor putar pangkal (derajat; sepanjang d, z, telapak), tekuk ruas ujung)
+def sudut_jari(P_, v): g, k = np.array(P_[0], float), np.array(P_[1], float); return g * v / .9 if v <= .9 else g + (k - g) * min(1.1, (v - .9) / .1)
+def _rod(r): a = np.linalg.norm(r); u = np.asarray(r, float) / max(a, 1e-9); K = np.array([[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]]); a = math.radians(a); return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+def putar_ibu(n, sd, v):
+    g, k = IB_["genggam"], IB_["kepal"]; g0, k0 = np.array(g[0], float), np.array(k[0], float); r, t = (g0 * v / .9, g[1] * v / .9) if v <= .9 else (g0 + (k0 - g0) * (v - .9) / .1, g[1] + (k[1] - g[1]) * (v - .9) / .1); d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); s = -sd          # dicermin: putaran berlawanan tanda untuk tangan kiri
+    v1 = d * (IBU_[1][0] - IBU_[0][0]) + z * (IBU_[1][1] - IBU_[0][1]) + pn * (IBU_[1][2] - IBU_[0][2]); sb = np.cross(nrm(v1), pn); return _rod(s * (d * r[0] + z * r[1] + pn * r[2])), _rod(nrm(sb) * t)
 def pose(k):
     """sudut -> matriks dunia semua tulang"""
     W = {"akar": M4(None, (0, 0, 0))}; rel = lambda n: POS[n] - POS[INDUK[n]]
@@ -26,8 +33,9 @@ def pose(k):
     anak("kepala", Rk_); anak("rahang", rx(k["rahang"]))
     for n, sd in SISI:
         a, b, c = k[f"lengan_{n}"]; rb = ry(-sd * max(0, min(a, 100) - 40) * -.0) @ rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); anak(f"bahu_{n}", rb); anak(f"lengan_atas_{n}", rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0[n].T); anak(f"lengan_bawah_{n}", R0[n] @ rx(-k[f"siku_{n}"]) @ ry(-sd * k[f"puntir_{n}"]) @ R0[n].T); h = k[f"tangan_{n}"]; anak(f"tangan_{n}", R0[n] @ rx(-h[0]) @ ry(-sd * h[1]) @ rz(sd * h[2]) @ R0[n].T); j = k[f"jari_{n}"]
-        for q, v in (("telunjuk", j[0]), ("manis", j[1])): anak(f"{q}1_{n}", rz(-sd * 84 * v)); anak(f"{q}2_{n}", rz(-sd * 98 * v))
-        z_ = A(0, 0, 1); v0 = ARAH[n] * .41 + z_ * .22 + JARI[n]['pn'] * .11; v1 = ARAH[n] * IBU[0] - z_ * IBU[1] + JARI[n]['pn'] * IBU[2]; v0, v1 = nrm(v0), nrm(v1); K = nrm(np.cross(v0, v1)); th = math.acos(v0 @ v1) * j[2]; Kx = np.array([[0, -K[2], K[1]], [K[2], 0, -K[0]], [-K[1], K[0], 0]]); anak(f"ibu_jari_{n}", np.eye(3) + math.sin(th) * Kx + (1 - math.cos(th)) * Kx @ Kx)
+        for q, v in (("telunjuk", j[0]), ("manis", j[1])):
+            for i_, a_ in enumerate(sudut_jari(JR_[q], v)): anak(f"{q}{i_ + 1}_{n}", rz(-sd * a_))
+        a_, b_ = putar_ibu(n, sd, j[2]); anak(f"ibu_jari_{n}", a_); anak(f"ibu_jari2_{n}", b_)
         # kaki: IK dari pinggul ke mata kaki
         dx, dy, dz, yaw, jr, jj, gt = k[f"tapak_{n}"]; dx, dy, dz = dx * sk_, dy * sk_, dz * sk_; Ry = ry(yaw); bal = A(0, -YA, .112); tj = POS[f"kaki_{n}"] + A(dx, dy, dz) + Ry @ bal - Ry @ rx(jj) @ bal; Rk = Ry @ rx(jj - jr); hp = (W["pinggul"] @ np.append(POS[f"paha_{n}"] - POS["pinggul"], 1))[:3]; a, b = np.linalg.norm(VPAHA[n]), np.linalg.norm(VBETIS[n]); ay = k[f"ayun_{n}"]; aw = float(np.clip(ay[4], 0, 1)); gt = max(gt, aw)
         if aw > 0: Rf = W["pinggul"][:3, :3] @ rx(-ay[1]) @ rz(sd * ay[0]) @ ry(-sd * ay[2]); hf = Rf[:, 0]; kf = hp + Rf @ A(0, -a, 0); af = kf + Rf @ rx(ay[3]) @ A(0, -b, 0); tj = tj * (1 - aw) + af * aw

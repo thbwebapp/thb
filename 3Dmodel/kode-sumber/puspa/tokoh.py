@@ -1,6 +1,6 @@
 # Puspa - pendekar berkepang empat dan berhaori peoni, dibuat dari gambar turnaround (depan, samping, belakang).
 from alat import *; from muka import kulit_rata; from tokoh_ukuran import *
-NAMA = "Puspa"; VERSI = "1.0"
+NAMA = "Puspa"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.62, kepala=.90, kaki=1.06, badan=1.08, lengan=1.12, bahu=1.0, pinggul=1.0)
 EFEK = dict(utama="#ff8fb0", terang="#ffe0e6", kedua="#ffb27d", percik="#d8f0b0", inti="#ffffff")
 sin, cos, rad = math.sin, math.cos, math.radians
@@ -156,8 +156,10 @@ def lengan_bawah():
         for s in (.374,): jaring("gelang", pipa([b + d * s + (o * cos(t) + z * sin(t)) * (pr(s) + .0072) for t in np.linspace(0, TAU, 24, endpoint=False)], .0044, m=7, acuan=lambda p, d=d: d, tutup=True), w, "tali_kaki", garis=.0010)
 
 # ================================================================= katana: satu di sarung, satu di tangan (bergantian tampil)
+def ramping_(J, tsu, k=.80):                                             # gagang ramping di telapak supaya jari melingkar penuh
+    V = np.array(J[0], float); r = np.hypot(V[:, 0], V[:, 2]); q = np.where(V[:, 1] < tsu + .002, k + (1 - k) * sst(r, .0175, .027), 1.0); V[:, 0] *= q; V[:, 2] *= q; return (V, *J[1:])
 def rangka_tangan():
-    d, pn, z = ARAH["kanan"], JARI["kanan"]["pn"], A(0, 0, 1); m = rad(MIRING); y = z * cos(m) + d * sin(m); f = d * cos(m) - z * sin(m); return np.stack([np.cross(y, f), y, f], 1), SENDI["kanan"][2] + d * TG * .41 + pn * TG * .165
+    R, c = rangka_genggam("kanan", MIRING, TSU - .042); return R, SENDI["kanan"][2] + c
 def bagian_pedang():
     """jaring lokal: titik genggam = 0"""
     k = 20; t = np.linspace(0, 1, k); y = TSU + .010 + BIL * t; zc = lengkung_z(y); L_ = .0165; w = L_ * np.where(t < .92, 1, np.sqrt(np.clip((1 - t) / .08, 0, 1))) + .0004; V = []
@@ -168,7 +170,7 @@ def bagian_pedang():
     return bil, gag, gabung(*em)
 def katana():
     R, o = rangka_pedang(), MULUT; tulang("sarung", "pinggul", o); TK.KAKU.add("sarung"); g0 = o - T_SARUNG * TSU; tulang("pedang_sarung", "sarung", g0); TK.KAKU.add("pedang_sarung"); Rt, ct = rangka_tangan(); tulang("pedang_tangan", "tangan_kanan", ct); TK.KAKU.add("pedang_tangan"); TK.SKALA.update(pedang_sarung=lambda h: h < .5, pedang_tangan=lambda h: h >= .5)
-    bil, gag, em = bagian_pedang(); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
+    bil, gag, em = bagian_pedang(); gag, em = ramping_(gag, TSU), ramping_(em, TSU); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
     for nm, Rr, c, t in (("sarung", R, g0, "pedang_sarung"), ("tangan", Rt, ct, "pedang_tangan")):
         if nm == "tangan": jaring("bilah", ps(bil, Rr, c), t, "bilah", 25, garis=.0011)
         jaring("gagang", ps(gag, Rr, c), t, "gagang", garis=.0011, lokal=(Rr, c), rapat=2.2); jaring("emas_pedang", ps(em, Rr, c), t, "emas", 38, garis=.0009)

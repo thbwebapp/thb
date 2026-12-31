@@ -1,6 +1,6 @@
 # Ryuuto - naga petir: rambut merah tua jabrik, dua tanduk, bekas luka bakar petir, jaket hitam-marun bergaris kuning menyala, tulang punggung alat dengan kabel, sarung lengan berduri, celana kargo hitam-kuning, ekor kabel. Dibuat dari gambar turnaround (depan, samping, belakang).
 from baju_tempur import *
-NAMA = "Ryuuto"; VERSI = "1.0"
+NAMA = "Ryuuto"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.80, kepala=.835, kaki=1.14, badan=1.09, lengan=1.11, bahu=1.17, pinggul=1.03, tebal=1.05)
 EFEK = dict(utama="#ffd23c", terang="#fff6c8", kedua="#ff7a3c", percik="#ffe68a", inti="#ffffff")
 KULIT = "#f4c9a8"; rad = math.radians

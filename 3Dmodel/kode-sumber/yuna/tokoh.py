@@ -1,6 +1,6 @@
 # Yuna - penjaga lentera: kimono merah putih dengan satu lengan lepas, hakama gembung, jimat kertas, lonceng, lentera kertas. Dibuat dari gambar turnaround (depan, samping, belakang).
 from bagian_siap import *; import lukisan as LK
-NAMA = "Yuna"; VERSI = "1.0"
+NAMA = "Yuna"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.60, kepala=.89, kaki=1.10, badan=1.05, lengan=1.09, bahu=.99, pinggul=1.0)
 EFEK = dict(utama="#ff6a5a", terang="#fff2e6", kedua="#ffb870", percik="#ffe0a0", inti="#ffffff")
 KULIT = "#fdece3"; WB = lambda V: w_batang(V, .84, .905)

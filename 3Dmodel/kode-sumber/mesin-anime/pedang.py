@@ -4,8 +4,8 @@ import tokoh_ukuran as TU
 GEN = (.88, .92, .90); BUKA = (.10, .16, .05)
 def ry_(v, d): return ry(d) @ v
 def bing(y, tepi): y = nrm(A(*y)); z = A(*tepi); z = nrm(z - y * (z @ y)); return np.stack([np.cross(y, z), y, z], 1)
-def rangka_lokal(n, miring=TU.MIRING):
-    d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); m = math.radians(miring); y = z * math.cos(m) + d * math.sin(m); f = d * math.cos(m) - z * math.sin(m); return np.stack([np.cross(y, f), y, f], 1), d * TG * .41 + pn * TG * .165
+GESER = getattr(TU, "GESER", TU.TSU - .042); KIRI_G = getattr(TU, "KIRI_G", -.078)      # telapak kanan tepat di bawah pelindung; telapak kiri di dekat ujung gagang (jarak dari titik nol pedang)
+def rangka_lokal(n, miring=TU.MIRING): return rangka_genggam(n, miring, GESER if n == "kanan" else 0)
 KIP = lambda m: rangka_lokal("kanan", m)[0] @ rangka_lokal("kanan")[0].T                                                    # genggaman longgar: gagang berputar di telapak
 def fk_lengan(Wb, n, x):
     """matriks tangan dari 8 sudut (angkat, buka, putar, siku, puntir, tekuk, puntir tangan, miring); rumus sama dengan pose()"""
@@ -14,13 +14,13 @@ def fk_lengan(Wb, n, x):
 SIKU = [0.0, -.12]                                                       # [berat, tinggi]: siku dijaga lebih rendah dari bahu + tinggi (untuk mencabut dari belakang pinggang)
 def siku_dunia(Wb, n, x):
     sd = -1 if n == "kanan" else 1; a, b, c = x[:3]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); M = Wb @ M4(rb, POS[f"bahu_{n}"] - POS["badan"]) @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, POS[f"lengan_atas_{n}"] - POS[f"bahu_{n}"]); return (M @ np.append(POS[f"lengan_bawah_{n}"] - POS[f"lengan_atas_{n}"], 1))[:3], M[:3, 3]
-LO = np.array([-65, -48, -75, 4, -75, -16, -26, -16., -24]); HI = np.array([172, 115, 95, 140, 80, 16, 26, 16., 66]); NOM = np.array([50, 14, 12, 62, 0, 0, 0, 0., TU.MIRING])
+LO = np.array([-65, -48, -75, 4, -75, -22, -24, -11., 6]); HI = np.array([172, 115, 95, 140, 80, 10, 24, 11., 42]); NOM = np.array([50, 14, 12, 62, 0, -6, 0, 0., TU.MIRING])
+LO[8], HI[8] = getattr(TU, "KIP", (6, 42))                                # batas kemiringan gagang di telapak; senjata dari belakang pinggang perlu lebih lebar
 _a55 = rangka_lokal("kanan")
 def Rl_x(n, x): return rangka_lokal(n, x[8])[0]
-def cari(Wb, n, p, R, x0, wz=4.0, wy=12.0, reg=.02, nom=.006, awal=False, kip=.022):
+def cari(Wb, n, p, R, x0, wz=4.0, wy=10.0, reg=.02, nom=.006, awal=False, kip=.022):
     """sudut lengan supaya genggaman tepat di p dan pedang searah R (kolom y = ujung, z = mata); unsur ke-9 = kemiringan gagang di telapak"""
-    c = _a55[1] if n == "kanan" else rangka_lokal(n)[1]
-    def f(x): M = fk_lengan(Wb, n, x); Q = M[:3, :3] @ Rl_x(n, x); return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (reg if not awal else .001), (x - NOM)[:8] * nom, [(x[8] - TU.MIRING) * kip], x[5:8] * .03] + ([] if not SIKU[0] else [(lambda e, b: [SIKU[0] * max(0, e[1] - b[1] - SIKU[1])])(*siku_dunia(Wb, n, x))]))
+    def f(x): M = fk_lengan(Wb, n, x); Rl_, c = rangka_lokal(n, x[8]); Q = M[:3, :3] @ Rl_; return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (reg if not awal else .001), (x - NOM)[:8] * nom, [(x[8] - TU.MIRING) * kip], x[5:8] * .03] + ([] if not SIKU[0] else [(lambda e, b: [SIKU[0] * max(0, e[1] - b[1] - SIKU[1])])(*siku_dunia(Wb, n, x))]))
     S = [x0] if not awal else [x0, NOM, A(95, 10, 10, 40, 0, 0, 0, 0, 40), A(40, -10, 40, 90, 0, 0, 0, 0, 40), A(120, 20, 0, 60, 0, 0, 0, 0, 40), A(-35, 14, 50, 75, 0, 0, 0, 0, 40), A(-45, 30, -30, 60, 0, 0, 0, 0, 40), A(-30, 50, 0, 80, 40, 0, 0, 0, 60), A(-30, 50, 60, 80, -40, 0, 0, 0, 60)]; r = min((least_squares(f, np.clip(s, LO + .01, HI - .01), bounds=(LO, HI), max_nfev=40, x_scale=30.0) for s in S), key=lambda r: r.cost); return r.x, np.linalg.norm(r.fun[:3])
 def ambil_x(k, n): return np.r_[k[f"lengan_{n}"], k[f"siku_{n}"], k[f"puntir_{n}"], k[f"tangan_{n}"], k.get(f"miring_{n}", TU.MIRING)].astype(float)
 def isi_x(k, n, x): k[f"lengan_{n}"] = x[:3]; k[f"siku_{n}"] = float(x[3]); k[f"puntir_{n}"] = float(x[4]); k[f"tangan_{n}"] = x[5:8]; k[f"miring_{n}"] = float(x[8])
@@ -35,7 +35,7 @@ def pose_narumi(k):
     if "sode" in IX: W["sode"] = M4(campur_putar(W["bahu_kanan"][:3, :3], W["lengan_atas_kanan"][:3, :3], .62), W["sode"][:3, 3])      # zirah bahu mengikuti lengan sebagian
     R0 = GR.R0["kanan"]
     if "lengan_longgar" in IX: W["lengan_longgar"] = W["lengan_atas_kanan"] @ M4(R0 @ rx(-k["siku_kanan"]) @ ry(.20 * k["puntir_kanan"]) @ R0.T, POS["lengan_longgar"] - POS["lengan_atas_kanan"])          # kain lengan ikut menekuk di siku tetapi tidak ikut terpuntir
-    W["pedang_tangan"] = W["tangan_kanan"] @ M4(KIP(k.get("miring_kanan", TU.MIRING)), POS["pedang_tangan"] - POS["tangan_kanan"]); return W
+    m_ = k.get("miring_kanan", TU.MIRING); W["pedang_tangan"] = W["tangan_kanan"] @ M4(KIP(m_), rangka_lokal("kanan", m_)[1]); return W
 pose_pedang = pose_narumi; campur_putar = GR.campur_putar
 RP = TU.rangka_pedang()
 def pedang_di_sarung(W, s):
@@ -62,7 +62,7 @@ def susun(nama, lama, badan, pedang, w_kanan, hunus, kiri_sarung=None, kiri_gaga
     for q in pedang:
         i = ke(q[0]); W = WD[i]; C = tengah(W); Ra = ry(fa(q[0]))
         if q[1] == "S": p, R = pedang_di_sarung(W, q[2]); F.append((q[0], Ra.T @ (p - C), kuat(Ra.T @ R)))
-        else: F.append((q[0], A(*q[2]), kuat(bing(q[3], q[4]))))
+        else: Rb = bing(q[3], q[4]); F.append((q[0], A(*q[2]) - Rb[:, 1] * GESER, kuat(Rb)))          # kunci "B" menyebut letak telapak kanan
     Q = [F[0][2]]
     for f in F[1:]: Q.append(f[2] if f[2] @ Q[-1] >= 0 else -f[2])
     fp = pch([(f[0], f[1]) for f in F]); fq = pch([(f[0], q) for f, q in zip(F, Q)]); seg = [(a[0], b[0]) for a, b in zip(pedang[:-1], pedang[1:]) if a[1] == "S" and b[1] == "S"]; fsl = pch([(q[0], q[2] if q[1] == "S" else 0) for q in pedang if q[1] == "S"]) if any(q[1] == "S" for q in pedang) else None
@@ -70,15 +70,23 @@ def susun(nama, lama, badan, pedang, w_kanan, hunus, kiri_sarung=None, kiri_gaga
         if fsl and (any(a - 1e-9 <= t <= b + 1e-9 for a, b in seg) or (pedang[0][1] == "S" and t <= pedang[0][0]) or (pedang[-1][1] == "S" and t >= pedang[-1][0])): return pedang_di_sarung(W, float(fsl(t)[0]))
         Ra = ry(fa(t)); q = fq(t); return tengah(W) + Ra @ fp(t), Ra @ GR.dari_kuat(q / np.linalg.norm(q))
     Rlk, ck = rangka_lokal("kanan"); XK, XS, XG = None, None, None; X = {"kanan": [], "kiri": []}; JR = {"kanan": [], "kiri": []}; gal = 0; CAT = []; XA = {}
-    for i in (range(N - 1, -1, -1) if mundur else range(N)):
-        if wk(T[i]) > 1e-3: p, R = sasaran(T[i], WD[i]); XK, e = cari(WD[i]["badan"], "kanan", p, R, XK if XK is not None else NOM, awal=XK is None); XA[i] = (XK, e, p, R)
+    def pecah(urut):
+        H, x0 = {}, None
+        for i in urut:
+            if wk(T[i]) > 1e-3: p, R = sasaran(T[i], WD[i]); x0, e = cari(WD[i]["badan"], "kanan", p, R, x0 if x0 is not None else NOM, awal=x0 is None); H[i] = (x0, e, p, R)
+        return H
+    def salah(h, i): Q_ = fk_lengan(WD[i]["badan"], "kanan", h[0])[:3, :3] @ Rl_x("kanan", h[0]); return h[1] + 6 * max(0, 1 - Q_[:, 1] @ h[3][:, 1])
+    XA = pecah(range(N - 1, -1, -1) if mundur else range(N)); I_ = sorted(XA)
+    if len(I_) > 20 and max(salah(XA[i], i) for i in I_) > 3:             # lengan tersesat di tengah gerakan: pecahkan dari kedua ujung, lalu sambungkan di tempat yang paling dekat
+        XB = pecah(range(N) if mundur else range(N - 1, -1, -1)); a_, b_ = (XB, XA) if mundur else (XA, XB); ea, eb = np.array([salah(a_[i], i) for i in I_]), np.array([salah(b_[i], i) for i in I_]); lm = np.array([np.abs(a_[i][0][:5] - b_[i][0][:5]).max() for i in I_]); biaya = np.r_[0, np.cumsum(ea)] + np.r_[np.cumsum(eb[::-1])[::-1], 0] + np.r_[lm, 0] * .35 + np.r_[0, lm] * .35; c_ = int(np.argmin(biaya)); lb = max(5, round(.11 * fps)); XA = {}
+        for j, i in enumerate(I_): w_ = float(sst(j, c_ - lb, c_ + lb)) if 0 < c_ < len(I_) else float(c_ == 0); XA[i] = ((1 - w_) * a_[i][0] + w_ * b_[i][0], (1 - w_) * a_[i][1] + w_ * b_[i][1], *a_[i][2:])
     for i_, (t, k, W) in enumerate(zip(T, KD, WD)):
         a = wk(t); x = ambil_x(k, "kanan")
         if a > 1e-3: XK, e, p, R = XA[i_]; gal = max(gal, e if a > .98 else 0); Q_ = fk_lengan(W['badan'], 'kanan', XK)[:3, :3] @ Rl_x('kanan', XK); CAT.append((t, e, math.degrees(math.acos(np.clip(Q_[:, 1] @ R[:, 1], -1, 1))))); x = x * (1 - a) + XK * a
         X["kanan"].append(x); M = fk_lengan(W["badan"], "kanan", x); jk = np.array(k["jari_kanan"], float) * (1 - a) + np.array(GEN) * a; JR["kanan"].append(jk)
         b, c = ws(t), wg(t); y = ambil_x(k, "kiri"); z = y * (1 - max(0, min(1, b + c)))
         if b > 1e-3: S_ = W["sarung"]; R = S_[:3, :3] @ RP; p = S_[:3, 3] + R[:, 1] * .052; XS, _ = cari(W["badan"], "kiri", p, np.stack([R[:, 0], -R[:, 1], -R[:, 2]], 1), XS if XS is not None else NOM, wz=.4, wy=7, awal=XS is None); z = z + XS * b
-        if c > 1e-3: Rs = M[:3, :3] @ Rl_x('kanan', x); p = M[:3, :3] @ ck + M[:3, 3] - Rs[:, 1] * .094; XG, _ = cari(W["badan"], "kiri", p, Rs, XG if XG is not None else NOM, wz=.6, wy=8, awal=XG is None); z = z + XG * c
+        if c > 1e-3: Rs = M[:3, :3] @ Rl_x('kanan', x); p = M[:3, :3] @ rangka_lokal("kanan", x[8])[1] + M[:3, 3] + Rs[:, 1] * KIRI_G; XG, _ = cari(W["badan"], "kiri", p, Rs, XG if XG is not None else NOM, wz=.6, wy=8, awal=XG is None); z = z + XG * c
         X["kiri"].append(z); q = max(0, min(1, b + c)); JR["kiri"].append(np.array(k["jari_kiri"], float) * (1 - q) + np.array(GEN) * q)
     X = {n: np.array(v) for n, v in X.items()}; JR = {n: np.array(v) for n, v in JR.items()}
     if ulang: [v.__setitem__(-1, v[0]) for v in X.values()]

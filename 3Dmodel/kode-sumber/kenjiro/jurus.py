@@ -1,5 +1,5 @@
 # jurus.py - gerakan Kenjiro: golok ditarik mendatar dari belakang pinggang, tebasan satu tangan, tiga pisau lempar, dan Tebasan Bara (golok membara, putaran melompat, ledakan api)
-from gerak_pedang import *; import gerak_pedang as GP, efek_jurus as EJ, gerak_alat as GA
+from gerak_pedang import *; import gerak_pedang as GP, efek_jurus as EJ, gerak_alat as GT
 from efek_jurus import lin, PUTIH, percikan, percik_kilau, lidah, sabit, gelombang, kejut, taburan, cincin, sabit_waktu, gelombang_maju, tahan, garis3
 EFEK_SENDIRI = {}; MB, OR, KN_ = lin("#ff3a22"), lin("#ff8a2a"), lin("#ffd27a"); GP.WARNA_JEJAK[:] = [lin("#fff0d8"), lin("#ff9a4a"), lin("#d8301f")]
 bara = lambda lo=.010, hi=.024: (lambda c: EJ.bintang(c, EJ._r.uniform(lo, hi), OR if EJ._r.uniform() < .6 else MB, 1.0, .34))
@@ -89,4 +89,4 @@ def sarungkan_g():
     susun("Sarungkan", 1.6, K, p, [(0, 1), (1.04, 1), (1.42, 0)], [(0, 1.0)], mundur=True, efek_sendiri=GP.percik(lambda W: ujung_pedang(W, .1), [(.98, 1.12, .3)]))
 def gerak():
     from tokoh import UKURAN
-    siap_pedang(); TK.PINDAH.update(("Cabut_Golok", "Sarungkan")); diam(); klip_siap("Jalan", "Lari", "Pukul", "Tendang", "Lompat"); GA.lari_biasa(38, 78, 20); import pedang as PD; PD.SIKU[0] = 60; cabut_g(); PD.SIKU[0] = 0; siaga_g(); tebas_g(); bara_(); lempar(); PD.SIKU[0] = 60; sarungkan_g(); PD.SIKU[0] = 0
+    siap_pedang(); TK.PINDAH.update(("Cabut_Golok", "Sarungkan")); diam(); klip_siap("Jalan", "Lari", "Pukul", "Tendang", "Lompat"); GT.lari_biasa(38, 78, 20); import pedang as PD; PD.SIKU[0] = 60; cabut_g(); PD.SIKU[0] = 0; siaga_g(); tebas_g(); bara_(); lempar(); PD.SIKU[0] = 60; sarungkan_g(); PD.SIKU[0] = 0

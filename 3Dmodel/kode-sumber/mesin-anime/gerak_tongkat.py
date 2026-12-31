@@ -1,6 +1,6 @@
 # gerak_tongkat.py - tongkat panjang dua tangan: tongkat bergerak menurut kunci, kedua tangan menggenggam di titik mana pun sepanjang tongkat (boleh bergeser, melepas, dan menyambut lagi)
 # Pakai: bentuk memanggil tongkat_kembar(...) -> tulang tongkat_punggung dan tongkat_tangan; di jurus.py: from gerak_tongkat import *; siap_tongkat(PUNGGUNG, SETENGAH)
-from gerak_alat import *; import gerak_alat as GA
+from gerak_alat import *; import gerak_alat as GT
 MT = 30                                                                  # kemiringan genggaman bawaan (derajat): 0 = tongkat tegak lurus lengan bawah
 RT, CT = rangka_lokal("kanan", MT)                                        # bentuk tongkat_tangan dibuat dengan rangka ini di titik genggam tangan kanan
 PUNGGUNG = [None]; SETENGAH = [.64]

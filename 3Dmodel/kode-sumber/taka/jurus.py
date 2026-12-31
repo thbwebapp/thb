@@ -1,5 +1,5 @@
 # jurus.py - gerakan Taka: pisau rimba satu tangan (cabut, siaga, tebas berputar, sarungkan), memanggil elang ke sarung tangan, dan Sambaran Elang
-from gerak_pedang import *; import gerak_pedang as GP, efek_jurus as EJ, gerak_alat as GA
+from gerak_pedang import *; import gerak_pedang as GP, efek_jurus as EJ, gerak_alat as GT
 from efek_jurus import lin, PUTIH, bintang, lingkaran, garis3, kejut, percikan, percik_kilau, percik_sekali, taburan, cincin, hujan, tahan
 from burung import *
 EFEK_SENDIRI = {}; EM, KR_, CK, HJ = lin("#ffb84a"), lin("#fff0c8"), lin("#b9763a"), lin("#8fc06a"); GP.WARNA_JEJAK[:] = [lin("#fff6e2"), lin("#ffcf7a"), lin("#d08a35")]
@@ -61,11 +61,11 @@ def pijakan(W): M = W["lengan_bawah_kiri"]; q = M[:3, 3] + M[:3, :3] @ (ARAH["ki
 LK = dict(lengan_kiri=(58, 50, 14), siku_kiri=54, puntir_kiri=30, jari_kiri=KP); LB = (.10, .22, .06)
 def panggil():
     """bersiul, mengangkat lengan bersarung, elang datang dan hinggap, lalu dilepas terbang lagi"""
-    z = lambda g, pg, bd, kn, kr, **x: T_(g, pg, bd, kn=kn, kr=kr, **x); kn, kr = TK_K(-.060, toleh=-18), (.020, 0, .070, 10, 0, 0, 0); mulut = lambda W: GA.di_kepala(W, (-.006, 1.2430, .108)); LL = dict(lengan_kiri=(6, 26, 8), siku_kiri=30, jari_kiri=(.3, .4, .2)); L2 = dict(lengan_kiri=(66, 52, 14), siku_kiri=42, puntir_kiri=30, jari_kiri=KP); L3 = {**LK, "lengan_kiri": (51, 50, 14), "siku_kiri": 58}
+    z = lambda g, pg, bd, kn, kr, **x: T_(g, pg, bd, kn=kn, kr=kr, **x); kn, kr = TK_K(-.060, toleh=-18), (.020, 0, .070, 10, 0, 0, 0); mulut = lambda W: GT.di_kepala(W, (-.006, 1.2430, .108)); LL = dict(lengan_kiri=(6, 26, 8), siku_kiri=30, jari_kiri=(.3, .4, .2)); L2 = dict(lengan_kiri=(66, 52, 14), siku_kiri=42, puntir_kiri=30, jari_kiri=KP); L3 = {**LK, "lengan_kiri": (51, 50, 14), "siku_kiri": 58}
     K = [(0, D0), (.45, z((0, -.022, 0), (2, 2, 0), (2, 4, 0), kn, kr, pd=(.8, 14, -8), **LL)), (1.00, z((0, -.018, .002), (0, 4, 0), (-3, 6, 0), kn, kr, pd=(1, 30, -20), **LL)), (1.45, z((0, -.030, .004), (1, 8, 0), (0, 10, 0), TK_K(-.090, toleh=-20, jin=6), kr, pd=(1, 40, -22), **LK)), (1.95, z((0, -.036, -.006), (0, 10, 0), (-3, 12, -2), TK_K(-.090, toleh=-20, jin=4), kr, pd=(1, 34, -12), **L2)), (2.08, z((0, -.052, -.014), (2, 10, 0), (-1, 12, -2), TK_K(-.090, toleh=-20), kr, pd=(1, 34, 0), **L3)), (2.35, z((0, -.036, -.004), (1, 10, 0), (0, 10, 0), TK_K(-.080, toleh=-20), kr, pd=(1, 32, 2), **LK)),
          (2.95, z((0, -.036, 0), (1, 8, 0), (1, 10, 0), TK_K(-.080, toleh=-20), kr, pd=(1, 30, 4), **LK)), (3.30, z((0, -.075, .010), (4, 6, 0), (7, 8, 0), TK_K(-.080, toleh=-20), kr, pd=(1, 26, 2), **{**LK, "lengan_kiri": (42, 46, 14), "siku_kiri": 66})), (3.52, z((0, -.010, .020), (-1, 8, 0), (-7, 12, -2), TK_K(-.080, toleh=-20, jin=12), kr, pd=(1, 26, -20), **{**L2, "lengan_kiri": (98, 48, 8), "siku_kiri": 28})), (3.95, z((0, -.016, .016), (0, 6, 0), (-4, 8, 0), TK_K(-.080, toleh=-20, jin=8), kr, pd=(1, 10, -24), **{**L2, "lengan_kiri": (82, 44, 12), "siku_kiri": 40})), (4.5, D0)]
-    R_ = [GA.G(0, (-.20, -.34, .10), (0, -.9, .3), (0, 0, -1), 0), GA.G(.45, mulut, (.42, .82, -.38), (.30, -.10, -.94)), GA.G(1.15, mulut, (.42, .82, -.38), (.30, -.10, -.94)), GA.G(1.70, (-.20, -.30, .12), (0, -.9, .3), (0, 0, -1), 0)]
-    elus = lambda W: pijakan(W) + A(-.075, .115, .075); R_ += [GA.G(2.40, (-.18, -.30, .14), (.2, -.6, .7), (.6, 0, -.5), 0), GA.G(2.68, elus, (.75, .20, .55), (.55, -.80, -.1)), GA.G(2.98, lambda W: pijakan(W) + A(-.068, .070, .085), (.75, .05, .60), (.55, -.80, -.1)), GA.G(3.25, (-.16, -.28, .16), (.2, -.6, .7), (.6, 0, -.5), 0)]
+    R_ = [GT.G(0, (-.20, -.34, .10), (0, -.9, .3), (0, 0, -1), 0), GT.G(.45, mulut, (.42, .82, -.38), (.30, -.10, -.94)), GT.G(1.15, mulut, (.42, .82, -.38), (.30, -.10, -.94)), GT.G(1.70, (-.20, -.30, .12), (0, -.9, .3), (0, 0, -1), 0)]
+    elus = lambda W: pijakan(W) + A(-.075, .115, .075); R_ += [GT.G(2.40, (-.18, -.30, .14), (.2, -.6, .7), (.6, 0, -.5), 0), GT.G(2.68, elus, (.75, .20, .55), (.55, -.80, -.1)), GT.G(2.98, lambda W: pijakan(W) + A(-.068, .070, .085), (.75, .05, .60), (.55, -.80, -.1)), GT.G(3.25, (-.16, -.28, .16), (.2, -.6, .7), (.6, 0, -.5), 0)]
     DT = terbang([(.90, (2.3, 2.9, -2.2)), (1.20, (1.75, 2.45, -1.0)), (1.50, (1.35, 2.05, .15)), (1.75, (.95, 1.72, .72)), (1.95, (.62, 1.42, .62)), (2.10, (.45, 1.30, .50))], 3.0, 36, [(1.05, 1.60, 4)]); PG = terbang([(3.40, (.42, 1.30, .46)), (3.62, (.52, 1.72, .86)), (3.90, (.50, 2.12, 1.60)), (4.20, (.10, 2.65, 2.5)), (4.48, (-.7, 3.3, 3.2))], 3.6, 44)
     def el(t, W):
         if not .92 < t < 4.44: return None
@@ -76,8 +76,8 @@ def panggil():
         if t < 3.24: return h
         if t < 3.40: return {**h, "buka": 1.0, "kepak": 20 + 34 * float(sst(t, 3.24, 3.40)), "siku": -40 * (1 - float(sst(t, 3.24, 3.38))), "sapu": 30 * (1 - float(sst(t, 3.24, 3.38)))}
         a = PG(t); w = float(sst(t, 3.40, 3.70)); b = {**h, "buka": 1.0, "kepak": a["kepak"], "siku": a["siku"], "sapu": 0}; q = campur_burung(b, a, w); q["s"] = 1 - .999 * float(sst(t, 4.25, 4.44)); return q
-    def siul(t, W): u = ((t - .52) / .30) % 1; return (GA.di_kepala(W, (0, 1.244, .13)), W["kepala"][:3, :3], .35 + .9 * u) if .52 < t < 1.12 else NOL
-    GA.susun_alat("Panggil_Elang", 4.5, K, {"kanan": R_}, jari=("kanan",), jari_kunci={"kanan": [(0, (.14, .2, .1)), (.40, (.10, 1.0, .8)), (1.15, (.10, 1.0, .8)), (1.6, LS), (2.5, LB), (3.1, LB), (4.4, (.14, .2, .1))]}, efek_sendiri={**gerak_elang(el), "efek_siul": siul, **percik_sekali(lambda W: pijakan(W) + A(0, .12, 0), [(2.06, 2.6, .55), (3.42, 4.0, .75)], jatuh=.25)})
+    def siul(t, W): u = ((t - .52) / .30) % 1; return (GT.di_kepala(W, (0, 1.244, .13)), W["kepala"][:3, :3], .35 + .9 * u) if .52 < t < 1.12 else NOL
+    GT.susun_alat("Panggil_Elang", 4.5, K, {"kanan": R_}, jari=("kanan",), jari_kunci={"kanan": [(0, (.14, .2, .1)), (.40, (.10, 1.0, .8)), (1.15, (.10, 1.0, .8)), (1.6, LS), (2.5, LB), (3.1, LB), (4.4, (.14, .2, .1))]}, efek_sendiri={**gerak_elang(el), "efek_siul": siul, **percik_sekali(lambda W: pijakan(W) + A(0, .12, 0), [(2.06, 2.6, .55), (3.42, 4.0, .75)], jatuh=.25)})
 def sambaran():
     """lengan diayun ke depan, elang melesat dari balik bahu, menukik menyambar sasaran dengan cakarnya, lalu melambung pulang"""
     z = lambda g, pg, bd, kn, kr, **x: T_(g, pg, bd, kn=kn, kr=kr, **x); RK = lambda a, b, c, s, j=LS: dict(lengan_kanan=(a, b, c), siku_kanan=s, jari_kanan=j); LK_ = lambda a, b, c, s, pu=0, j=KP: dict(lengan_kiri=(a, b, c), siku_kiri=s, puntir_kiri=pu, jari_kiri=j); TJK = (.02, 1.0, .85)
@@ -102,4 +102,4 @@ def pose_taka(k):
     W = pose_pedang(k); W["zirah_bahu_kiri"] = M4(campur_putar(W["bahu_kiri"][:3, :3], W["lengan_atas_kiri"][:3, :3], .55), W["zirah_bahu_kiri"][:3, 3]); return W
 def gerak():
     from tokoh import UKURAN
-    siap_pedang(); GR.pose = pose_taka; GA.KEPALA[0] = UKURAN["kepala"]; TK.PINDAH.update(("Cabut_Pisau", "Sarungkan")); TK.PANDANG.update(Sambaran_Elang=(.55, 1.45)); diam(); klip_siap("Jalan", "Lari", "Lompat"); GA.lari_biasa(38, 76, 22); cabut_t(); siaga_t(); tebas_t(); panggil(); sambaran(); sarungkan_t()
+    siap_pedang(); GR.pose = pose_taka; GT.KEPALA[0] = UKURAN["kepala"]; TK.PINDAH.update(("Cabut_Pisau", "Sarungkan")); TK.PANDANG.update(Sambaran_Elang=(.55, 1.45)); diam(); klip_siap("Jalan", "Lari", "Lompat"); GT.lari_biasa(38, 76, 22); cabut_t(); siaga_t(); tebas_t(); panggil(); sambaran(); sarungkan_t()

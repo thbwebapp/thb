@@ -1,6 +1,6 @@
 # Selene - pemanah bulan: gaun biru malam bersulam sabit perak, selendang putih dan jubah tipis tembus pandang, busur perak, tempat panah di pinggul, bot zirah. Dibuat dari gambar turnaround (depan, samping, belakang).
 from bagian_siap import *; import lukisan as LK; from gerak_busur import busur_panah, panah_jaring, BUSUR
-NAMA = "Selene"; VERSI = "1.0"
+NAMA = "Selene"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.70, kepala=.865, kaki=1.17, badan=1.05, lengan=1.10, bahu=1.0, pinggul=1.0)
 EFEK = dict(utama="#9db4ff", terang="#f4f7ff", kedua="#c3a9f5", percik="#dfe8ff", inti="#ffffff")
 KULIT = "#fbe3d8"; WB = lambda V: w_batang(V, .84, .905)
