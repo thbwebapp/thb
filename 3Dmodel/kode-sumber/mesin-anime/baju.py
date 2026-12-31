@@ -137,8 +137,8 @@ def kain_tipis(nama, bentuk, potong, W, warna, warna_dalam, h=.0126, tebal=.0062
 def buang_ketiak(d, r=.088):
     """lapisan dalam di sekitar ketiak dibuang supaya tidak menyembul ke luar saat lengan diangkat (dari luar tidak pernah terlihat)"""
     buang(d, np.min([np.linalg.norm(d["V"][d["T"]].mean(1) - (SENDI[n][0] + A(-sd * .012, -.050, 0)), axis=1) for n, sd in SISI], 0) < r)
-def w_jubah(V, lengan_f=None, badan_f=None, kantong=False, y=(.80, .60), kuat_=.95):
-    """bobot untuk kain luar: badan -> tulang kain di bawah pinggang; titik lengan dipilih dari jarak ke bentuk lengan"""
+def w_jubah(V, lengan_f=None, badan_f=None, kantong=False, y=(.80, .60), kuat_=.95, ketiak=0):
+    """bobot untuk kain luar: badan -> tulang kain di bawah pinggang; titik lengan dipilih dari jarak ke bentuk lengan. ketiak = .02-.03: sisi badan sejauh itu dari lengan tidak ikut tertarik saat lengan ke belakang atau ke atas; pada haori berkantong (kantong=True) ketiak = .09: punggung tetap di tempatnya saat lengan ditarik ke belakang"""
     Wk = w_kain(V, y[0], y[1], kuat_, .8); W = np.zeros((len(V), len(TL)))
     if lengan_f is None: return Wk
     if kantong: tulang_lengan_baju(); Wk, W = lebarkan(Wk), np.zeros((len(V), len(TL)))
@@ -146,7 +146,7 @@ def w_jubah(V, lengan_f=None, badan_f=None, kantong=False, y=(.80, .60), kuat_=.
         b1 = SENDI[n][0]; s = (V - b1) @ ARAH[n]; nn = (V - b1) @ NORM[n]; bdn = campur(w_batang(V), satu(len(V), f"bahu_{n}"), sst(sd * V[:, 0], .03, .10) * sst(V[:, 1], 1.02, 1.12) * .7); w = w_lengan(V, sd, bdn, (-.060, .075), .045, .02); w[:, IX[f"lengan_bawah_{n}"]] += w[:, IX[f"tangan_{n}"]]; w[:, IX[f"tangan_{n}"]] = 0
         if kantong: w = campur(w, satu(len(V), f"lengan_baju_{n}"), sst(-nn, .052, .135) * sst(s, .10, .22) * .92)
         mk = sst(badan_f(V) - lengan_f(sd)(V), -.012, .030); q = (V[:, 0] * sd > 0) if sd > 0 else (V[:, 0] <= 0); jr = np.linalg.norm(np.cross(V - b1, ARAH[n]), axis=1); dekat = sst(sd * V[:, 0], .060, .125) * (1 - sst(jr, .070, .120))          # panel dada tidak ikut tertarik lengan
-        dekat = sst(V[:, 1], .93, 1.06) if kantong else dekat; W[q] = campur(campur(Wk if kantong else campur(Wk, bdn, sst(V[:, 1], .93, 1.06)), w, dekat), w, mk)[q]          # lengan berkantong lebar: seluruh bahu haori ikut lengan
+        dekat = dekat * (1 - sst(lengan_f(sd)(V), .0, ketiak)) if ketiak else dekat; dekat = sst(V[:, 1], .93, 1.06) * (sst(sd * V[:, 0], .045, .045 + ketiak) if ketiak else 1) if kantong else dekat; W[q] = campur(campur(Wk if kantong else campur(Wk, bdn, sst(V[:, 1], .93, 1.06)), w, dekat), w, mk)[q]          # lengan berkantong lebar: seluruh bahu haori ikut lengan
     return W
 def jaket(warna="jaket", warna_dalam="jaket_dalam", y_bawah=.80, lengan=.345, r0=.060, r1=.052, longgar=.016, buka=(.030, .060), leher=.066, mekar=0.0, perempuan=False, gelombang=0.0, kerah=None, nama="jaket"):
     """Jaket / jas / rompi terbuka di depan. y_bawah .80 pinggang, .50 paha, .22 betis (jubah); lengan 0 = rompi; buka = setengah lebar bukaan depan di (atas, bawah); mekar = pelebaran ujung bawah; kerah = warna kerah tegak."""

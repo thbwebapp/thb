@@ -77,7 +77,13 @@ def pegas(fr, dt, ulang, sub=6):
                 if n in BATAS:                                            # tidak menembus badan
                     Q, lim, s_ = BATAS[n]; Bm = fr[i][Q][:3, :3]; l = Bm.T @ d; l0 = Bm.T @ r0 if 0 else (POS_EK[n]); 
                     if s_ * l[2] < s_ * l0[2] + lim: l[2] = l0[2] + s_ * lim; l = nrm(l); d = Bm @ l
-                if n.startswith("kain"):
+                if n.startswith("kain2"):                                 # bagian bawah kain panjang: di depan / di belakang betis dan telapak
+                    sisi_ = n.split("_")[2]; s_ = 1 if "depan" in n else -1; a = min(i + 1, N - 1); H0 = Mp[:3, :3].T; ak = lambda j: fr[j][f"kaki_{sisi_}"][:3, 3] + fr[j][f"kaki_{sisi_}"][:3, :3] @ A(0, -.035, .075 if s_ > 0 else -.050); q_ = ak(i) * (1 - f) + ak(a) * f - o; Pg = fr[i]["pinggul"][:3, :3]; l, t = Pg.T @ d, Pg.T @ q_; Lt = np.linalg.norm(t); t = t / max(Lt, 1e-6); th = math.atan2(s_ * l[2], -l[1]); tt = math.atan2(s_ * t[2], -t[1]) + .12; dl = tt - th + .10
+                    if dl > 0 and Lt > .03: w = float(sst(dl, 0, .35)); th = th * (1 - w) + max(th, min(tt, 1.75)) * w; m_ = math.hypot(l[1], l[2]); l = nrm(A(l[0], -math.cos(th) * m_, s_ * math.sin(th) * m_))
+                    sd = -1 if sisi_ == "kanan" else 1; ls = sd * (t[0] - l[0])
+                    if ls > 0: l = nrm(l + A(sd * ls * .7, 0, 0))
+                    d = Pg @ l
+                elif n.startswith("kain"):
                     sisi_ = n.split("_")[2]; s_ = 1 if "depan" in n else -1; a = min(i + 1, N - 1); tp = nrm(fr[i][f"paha_{sisi_}"][:3, :3] @ VPAHA[sisi_] * (1 - f) + fr[a][f"paha_{sisi_}"][:3, :3] @ VPAHA[sisi_] * f); B_ = Mp[:3, :3].T; l, t = B_ @ d, B_ @ tp; dl = s_ * (t[2] - l[2]) + .03
                     if dl > 0: w = float(sst(dl, 0, .16)); l = nrm(l * (1 - w) + nrm(t + A(0, 0, s_ * .035)) * w)
                     sd = -1 if sisi_ == "kanan" else 1; ls = sd * (t[0] - l[0])

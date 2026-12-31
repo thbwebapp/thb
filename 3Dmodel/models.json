@@ -1,5 +1,5 @@
 {
- "versi": "1.33.0",
+ "versi": "1.34.0",
  "model": [
   {
    "id": "prahara",
@@ -3307,6 +3307,71 @@
    "tanggal": "2026-12-31",
    "catatan": "v1.0 ksatria berzirah perak dari gambar turnaround milik sendiri: sayap di bahu dan kepala, mahkota, rok biru emas, jubah putih dari bahu kiri, pedang panjang bersarung; gaya anime bergaris tepi, 52 tulang (jari, rambut, jubah, pelindung bahu, sarung), kedip dan mulut, efek sayap cahaya; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.3",
    "wajah": "mata tegas, muka khusus, alis tegas, hidung mancung, mulut datar, pola cincin, sorot ganda, rona lembut"
+  },
+  {
+   "id": "talia",
+   "nama": "Talia",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/talia.glb",
+   "glb_ringan": "models/karakter/talia_ringan.glb",
+   "pratinjau": "models/karakter/talia.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 ksatria berperisai dari gambar turnaround milik sendiri: zirah perak bersayap terukir, permata biru, jubah ungu dari bahu kanan, perisai bundar di lengan kiri, pedang lurus bersarung; gaya anime bergaris tepi, 48 tulang, kedip dan mulut, efek dinding cahaya; 10 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.4",
+   "wajah": "mata tajam, muka khusus, alis tegas, hidung mancung, mulut datar, pola polos, sorot jendela, rona lembut"
+  },
+  {
+   "id": "mirei",
+   "nama": "Mirei",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/mirei.glb",
+   "glb_ringan": "models/karakter/mirei_ringan.glb",
+   "pratinjau": "models/karakter/mirei.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 penari kipas dari gambar turnaround milik sendiri: haori daun musim gugur, hakama cokelat, obi catur, dua kepang berpita tali, lonceng, kipas lipat hitam di tangan kiri; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek daun maple dan ginkgo; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Kipas, Kibas_Kipas, Tarian_Daun, Badai_Musim_Gugur. Semua klip memegang kipas di tangan kiri; dibuat dengan skill model-3d-anime v1.4",
+   "wajah": "mata lebar, muka bulat, alis lembut, hidung bulat, mulut senyum, pola cincin, sorot ganda, rona lembut"
+  },
+  {
+   "id": "kenjiro",
+   "nama": "Kenjiro",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/kenjiro.glb",
+   "glb_ringan": "models/karakter/kenjiro_ringan.glb",
+   "pratinjau": "models/karakter/kenjiro.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 petarung dari gambar turnaround milik sendiri: rambut jabrik hitam berujung merah, plester di wajah, syal merah sobek, jaket pendek bertudung, celana kargo, golok di belakang pinggang, tiga pisau lempar; gaya anime bergaris tepi, 42 tulang, kedip dan mulut, efek bara dan api; 12 klip: Diam, Jalan, Pukul, Tendang, Lompat, Lari, Cabut_Golok, Siaga_Golok, Tebas, Tebasan_Bara, Lempar_Pisau, Sarungkan. Putar Cabut_Golok sebelum Siaga_Golok, Tebas, Tebasan_Bara dan Sarungkan sebelum Diam; Pukul, Tendang, Lompat, Lempar_Pisau tanpa golok; dibuat dengan skill model-3d-anime v1.4",
+   "wajah": "mata tegas, muka tegas, alis tegas, hidung tegas, mulut cemberut, pola polos, sorot lonjong, rona lembut"
+  },
+  {
+   "id": "soraia",
+   "nama": "Soraia",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/soraia.glb",
+   "glb_ringan": "models/karakter/soraia_ringan.glb",
+   "pratinjau": "models/karakter/soraia.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 ahli bintang dari gambar turnaround milik sendiri: monokel, mantel panjang bermotif rasi dan fase bulan, jubah langit malam, rok berbintang, lentera, gulungan peta, astrolab; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek bulan dan gerbang rasi; 7 klip: Diam, Jalan, Lari, Benahi_Monokel, Lentera_Penuntun, Fase_Bulan, Gerbang_Rasi. Lentera_Penuntun memindahkan lentera dari pinggul ke tangan kanan; dibuat dengan skill model-3d-anime v1.4",
+   "wajah": "mata anggun, muka oval, alis lembut, hidung mancung, mulut kecil, pola bintang, sorot ganda, rona lembut"
+  },
+  {
+   "id": "rakael",
+   "nama": "Rakael",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/rakael.glb",
+   "glb_ringan": "models/karakter/rakael_ringan.glb",
+   "pratinjau": "models/karakter/rakael.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 pengembara dari gambar turnaround milik sendiri: rambut kuncir berujung perak, jubah hijau bertudung, kain krem di bahu kiri, bros sayap, selempang mustar, celana gembung, pedang bersarung berbalut; gaya anime bergaris tepi, 57 tulang, kedip dan mulut, efek elang angin; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Angin, Elang_Badai, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Elang_Badai dan Sarungkan sebelum Diam; Tebasan_Angin mulai dari sarung; dibuat dengan skill model-3d-anime v1.4",
+   "wajah": "mata tajam, muka lancip, alis tegas, hidung tegas, mulut datar, pola polos, sorot jendela, rona lembut"
   }
  ]
 }
