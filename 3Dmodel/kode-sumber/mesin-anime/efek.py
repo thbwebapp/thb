@@ -64,7 +64,7 @@ def bangun(pakai, warna, H_=None):
     for nama, v in (H_ or {}).items():                                    # jejak senjata: potongan pita di sepanjang lintasan ujung yang sebenarnya, muncul berurutan lalu menyusut
       js = v["efek"].get("jejak") or []; js = [js] if isinstance(js, dict) else js
       for jk, j in enumerate(js):
-        n = j["tangan"]; m = math.radians(j["miring"]); d = ARAH[n]; y = A(0, 0, 1) * math.cos(m) + d * math.sin(m); c = d * TG * .41 + JARI[n]["pn"] * TG * .165; tt = np.linspace(j["t0"], j["t1"], 57); W = v["W"]; P = []; tl = j.get("tulang") or f"tangan_{n}"; c = c * 0 if j.get("tulang") else c                    # tulang = tulang senjata sendiri (titik genggam di pangkalnya)
+        n = j["tangan"]; m = math.radians(j["miring"]); d = ARAH[n]; y = A(0, 0, 1) * math.cos(m) + d * math.sin(m); c = d * TG * GA + JARI[n]["pn"] * TG * GC; tt = np.linspace(j["t0"], j["t1"], 57); W = v["W"]; P = []; tl = j.get("tulang") or f"tangan_{n}"; c = c * 0 if j.get("tulang") else c                    # tulang = tulang senjata sendiri (titik genggam di pangkalnya)
         for r in (j["ujung"], j["pangkal"]): X = np.array([(w[tl] @ np.append(c + y * r, 1))[:3] for w in W]); P.append(PchipInterpolator(v["t"], X, axis=0)(tt))
         g = 7; j["bagian"] = []
         for i in range(g):

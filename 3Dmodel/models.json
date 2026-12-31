@@ -1,5 +1,5 @@
 {
- "versi": "1.36.0",
+ "versi": "1.37.0",
  "model": [
   {
    "id": "prahara",
@@ -3159,10 +3159,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/kazumi_penjaga_hujan.glb",
+   "glb_kostum": "models/karakter/kazumi_penjaga_hujan_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Senja Jingga",
+    "Hujan Ungu",
+    "Padi Hijau",
+    "Batik Sogan",
+    "Musim Dingin"
+   ],
    "pratinjau": "models/karakter/kazumi_penjaga_hujan.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-30",
-   "catatan": "v1.0 pendekar orisinal dengan payung yang bisa membuka dan menutup, rompi batik mega mendung; 14 klip: Diam, Jalan, Lari, Lompat, Siaga, Tebas, Tangkis, Buka_Payung, Tutup_Payung, Melayang, Melayang_Turun, Melambai, Duduk, Bicara"
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (5 kostum ganti warna) pendekar orisinal dengan payung yang bisa membuka dan menutup, rompi batik mega mendung; 14 klip: Diam, Jalan, Lari, Lompat, Siaga, Tebas, Tangkis, Buka_Payung, Tutup_Payung, Melayang, Melayang_Turun, Melambai, Duduk, Bicara"
   },
   {
    "id": "gadis_kunang_kunang",
@@ -3170,11 +3179,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/gadis_kunang_kunang.glb",
-   "glb_ringan": "models/karakter/gadis_kunang_kunang_ringan.glb",
+   "glb_kostum": "models/karakter/gadis_kunang_kunang_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Kunang Merah Jambu",
+    "Kunang Emas",
+    "Silat Telaga",
+    "Hoodie Malam Musim Panas",
+    "Yukata Kolam"
+   ],
    "pratinjau": "models/karakter/gadis_kunang_kunang.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.1 gaya anime bergaris tepi, 45 tulang (jari, rahang topeng, rambut, kain, lentera), efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang (tendangan memutar natural), Lompat, Gigit, Jurus; versi ringan tanpa garis tepi"
+   "versi": "1.3",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.3 (bentuk tangan diperbarui, 5 kostum) gaya anime bergaris tepi, 45 tulang (jari, rahang topeng, rambut, kain, lentera), efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang (tendangan memutar natural), Lompat, Gigit, Jurus; versi ringan tanpa garis tepi"
   },
   {
    "id": "kaizen",
@@ -3182,11 +3199,20 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/kaizen.glb",
+   "glb_kostum": "models/karakter/kaizen_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Merah Bara",
+    "Putih Latihan",
+    "Nila Malam",
+    "Hijau Lumut",
+    "Emas Upacara"
+   ],
    "glb_ringan": "models/karakter/kaizen_ringan.glb",
    "pratinjau": "models/karakter/kaizen.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.1 pendekar bela diri orisinal bergaya anime, 68 tulang (semua jari, rambut, ekor tunik, sabuk), wajah dan mulut bergerak; 11 klip: Diam, Jalan, Lari, Lompat, Lambai, Duduk, Bicara, Kuda_kuda, Pukul, Tendang, Hormat; tendangan dan rambut natural; ada versi ringan"
+   "versi": "1.2",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.2 (5 kostum ganti warna) pendekar bela diri orisinal bergaya anime, 68 tulang (semua jari, rambut, ekor tunik, sabuk), wajah dan mulut bergerak; 11 klip: Diam, Jalan, Lari, Lompat, Lambai, Duduk, Bicara, Kuda_kuda, Pukul, Tendang, Hormat; tendangan dan rambut natural; ada versi ringan"
   },
   {
    "id": "wira_macan_kumbang",
@@ -3194,11 +3220,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/wira_macan_kumbang.glb",
-   "glb_ringan": "models/karakter/wira_macan_kumbang_ringan.glb",
+   "glb_kostum": "models/karakter/wira_macan_kumbang_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Macan Salju",
+    "Macan Api",
+    "Silat Macan",
+    "Batik Parang Macan",
+    "Kaos Pelari Rimba"
+   ],
    "pratinjau": "models/karakter/wira_macan_kumbang.jpg",
-   "versi": "1.1",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.1 kepala lebih proporsional, hidung berbatang, wajah anime baru (mata lebar berpupil celah, taring); pendekar muda berjiwa macan kumbang, rancangan orisinal Nusantara (rompi batik kawung, kain parang, kelat bahu), gaya anime bergaris tepi, 45 tulang, kedip dan mulut, efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang, Lompat, Gigit, Jurus; dibuat dengan skill model-3d-anime v1.3",
+   "versi": "1.2",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.2 (bentuk tangan diperbarui, 5 kostum) kepala lebih proporsional, hidung berbatang, wajah anime baru (mata lebar berpupil celah, taring); pendekar muda berjiwa macan kumbang, rancangan orisinal Nusantara (rompi batik kawung, kain parang, kelat bahu), gaya anime bergaris tepi, 45 tulang, kedip dan mulut, efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang, Lompat, Gigit, Jurus; dibuat dengan skill model-3d-anime v1.3",
    "wajah": "mata lebar, muka khusus, alis tegas, hidung tegas, mulut taring, pola cincin, sorot jendela, rona hidung"
   },
   {
@@ -3262,11 +3296,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/narumi.glb",
-   "glb_ringan": "models/karakter/narumi_ringan.glb",
+   "glb_kostum": "models/karakter/narumi_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Badai Merah",
+    "Kabut Nila",
+    "Yukata Kembang Api",
+    "Kebaya Lembayung",
+    "Seragam Akademi"
+   ],
    "pratinjau": "models/karakter/narumi.jpg",
-   "versi": "1.2",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.2 (kepala lebih proporsional, hidung berbatang, poni terbelah) samurai berkatana dari gambar turnaround milik sendiri, gaya anime bergaris tepi dengan wajah anime baru, 60 tulang (jari, rambut kepang, lengan panjang, selendang, zirah, sarung), kedip dan mulut, efek petir dan naga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kilat, Naga_Kilat, Sarungkan. Putar Cabut_Pedang sebelum Tebas dan Sarungkan sebelum Diam; Tebasan_Kilat dan Naga_Kilat mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.2",
+   "versi": "1.3",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.3 (genggaman tangan diperbaiki, 5 kostum) samurai berkatana dari gambar turnaround milik sendiri, gaya anime bergaris tepi dengan wajah anime baru, 60 tulang (jari, rambut kepang, lengan panjang, selendang, zirah, sarung), kedip dan mulut, efek petir dan naga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kilat, Naga_Kilat, Sarungkan. Putar Cabut_Pedang sebelum Tebas dan Sarungkan sebelum Diam; Tebasan_Kilat dan Naga_Kilat mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.2",
    "wajah": "mata anggun, muka oval, alis lurus, hidung mancung, mulut datar, pola kilat, sorot lonjong, rona lembut"
   },
   {
@@ -3275,11 +3317,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/rasi.glb",
-   "glb_ringan": "models/karakter/rasi_ringan.glb",
+   "glb_kostum": "models/karakter/rasi_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Fajar Jingga",
+    "Aurora",
+    "Varsity Rasi Bintang",
+    "Jas Observatorium",
+    "Mantel Malam Bersalju"
+   ],
    "pratinjau": "models/karakter/rasi.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 tokoh berambut perak dari gambar turnaround milik sendiri: kacamata hitam bulat, ikat kepala, jubah panjang bermotif rasi bintang, syal ungu, celana kargo, bot; gaya anime bergaris tepi, 46 tulang (jari, rambut, syal, kalung, liontin, jubah, kacamata), kedip dan mulut; 9 klip: Diam, Siaga, Jalan, Lari, Pukul, Tendang, Lompat, Benahi_Kacamata, Hujan_Bintang; dibuat dengan skill model-3d-anime v1.3",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) tokoh berambut perak dari gambar turnaround milik sendiri: kacamata hitam bulat, ikat kepala, jubah panjang bermotif rasi bintang, syal ungu, celana kargo, bot; gaya anime bergaris tepi, 46 tulang (jari, rambut, syal, kalung, liontin, jubah, kacamata), kedip dan mulut; 9 klip: Diam, Siaga, Jalan, Lari, Pukul, Tendang, Lompat, Benahi_Kacamata, Hujan_Bintang; dibuat dengan skill model-3d-anime v1.3",
    "wajah": "mata tajam, muka khusus, alis lurus, hidung mancung, mulut senyum, pola bintang, sorot bulat, rona lembut"
   },
   {
@@ -3288,11 +3338,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/puspa.glb",
-   "glb_ringan": "models/karakter/puspa_ringan.glb",
+   "glb_kostum": "models/karakter/puspa_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Peoni Biru",
+    "Senja Persik",
+    "Yukata Sakura",
+    "Kebaya Melati",
+    "Pelaut Musim Semi"
+   ],
    "pratinjau": "models/karakter/puspa.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pendekar berkepang empat dari gambar turnaround milik sendiri: haori peoni, obi catur, rok lipit, kaus kaki bunga, katana dengan liontin; gaya anime bergaris tepi, 53 tulang (jari, kepang, lengan haori, liontin, sarung), kedip dan mulut, efek kelopak bunga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kelopak, Tarian_Peoni, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tarian_Peoni dan Sarungkan sebelum Diam; Tebasan_Kelopak mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.3",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) pendekar berkepang empat dari gambar turnaround milik sendiri: haori peoni, obi catur, rok lipit, kaus kaki bunga, katana dengan liontin; gaya anime bergaris tepi, 53 tulang (jari, kepang, lengan haori, liontin, sarung), kedip dan mulut, efek kelopak bunga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kelopak, Tarian_Peoni, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tarian_Peoni dan Sarungkan sebelum Diam; Tebasan_Kelopak mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.3",
    "wajah": "mata bulat, muka hati, alis lembut, hidung kecil, mulut senyum, pola kelopak, sorot lonjong, rona lembut"
   },
   {
@@ -3301,11 +3359,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/aurelia.glb",
-   "glb_ringan": "models/karakter/aurelia_ringan.glb",
+   "glb_kostum": "models/karakter/aurelia_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Zirah Mawar",
+    "Zirah Tengah Malam",
+    "Gaun Pesta Fajar",
+    "Seragam Latihan Ksatria",
+    "Mantel Benteng Utara"
+   ],
    "pratinjau": "models/karakter/aurelia.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 ksatria berzirah perak dari gambar turnaround milik sendiri: sayap di bahu dan kepala, mahkota, rok biru emas, jubah putih dari bahu kiri, pedang panjang bersarung; gaya anime bergaris tepi, 52 tulang (jari, rambut, jubah, pelindung bahu, sarung), kedip dan mulut, efek sayap cahaya; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.3",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) ksatria berzirah perak dari gambar turnaround milik sendiri: sayap di bahu dan kepala, mahkota, rok biru emas, jubah putih dari bahu kiri, pedang panjang bersarung; gaya anime bergaris tepi, 52 tulang (jari, rambut, jubah, pelindung bahu, sarung), kedip dan mulut, efek sayap cahaya; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.3",
    "wajah": "mata tegas, muka khusus, alis tegas, hidung mancung, mulut datar, pola cincin, sorot ganda, rona lembut"
   },
   {
@@ -3314,11 +3380,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/talia.glb",
-   "glb_ringan": "models/karakter/talia_ringan.glb",
+   "glb_kostum": "models/karakter/talia_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Zirah Perunggu",
+    "Zirah Zamrud",
+    "Seragam Penjaga Gerbang",
+    "Gaun Biru Bulan",
+    "Mantel Jaga Malam"
+   ],
    "pratinjau": "models/karakter/talia.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 ksatria berperisai dari gambar turnaround milik sendiri: zirah perak bersayap terukir, permata biru, jubah ungu dari bahu kanan, perisai bundar di lengan kiri, pedang lurus bersarung; gaya anime bergaris tepi, 48 tulang, kedip dan mulut, efek dinding cahaya; 10 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.4",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) ksatria berperisai dari gambar turnaround milik sendiri: zirah perak bersayap terukir, permata biru, jubah ungu dari bahu kanan, perisai bundar di lengan kiri, pedang lurus bersarung; gaya anime bergaris tepi, 48 tulang, kedip dan mulut, efek dinding cahaya; 10 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tangkis, Hantam_Perisai, Benteng_Cahaya dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata tajam, muka khusus, alis tegas, hidung mancung, mulut datar, pola polos, sorot jendela, rona lembut"
   },
   {
@@ -3327,11 +3401,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/mirei.glb",
-   "glb_ringan": "models/karakter/mirei_ringan.glb",
+   "glb_kostum": "models/karakter/mirei_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Musim Semi",
+    "Musim Dingin",
+    "Yukata Festival Maple",
+    "Kebaya Daun Jati",
+    "Mantel Jalan-jalan"
+   ],
    "pratinjau": "models/karakter/mirei.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 penari kipas dari gambar turnaround milik sendiri: haori daun musim gugur, hakama cokelat, obi catur, dua kepang berpita tali, lonceng, kipas lipat hitam di tangan kiri; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek daun maple dan ginkgo; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Kipas, Kibas_Kipas, Tarian_Daun, Badai_Musim_Gugur. Semua klip memegang kipas di tangan kiri; dibuat dengan skill model-3d-anime v1.4",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) penari kipas dari gambar turnaround milik sendiri: haori daun musim gugur, hakama cokelat, obi catur, dua kepang berpita tali, lonceng, kipas lipat hitam di tangan kiri; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek daun maple dan ginkgo; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Kipas, Kibas_Kipas, Tarian_Daun, Badai_Musim_Gugur. Semua klip memegang kipas di tangan kiri; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata lebar, muka bulat, alis lembut, hidung bulat, mulut senyum, pola cincin, sorot ganda, rona lembut"
   },
   {
@@ -3340,11 +3422,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/kenjiro.glb",
-   "glb_ringan": "models/karakter/kenjiro_ringan.glb",
+   "glb_kostum": "models/karakter/kenjiro_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Bayangan Biru",
+    "Pasir Gurun",
+    "Silat Bara",
+    "Hoodie Jalanan",
+    "Jas Malam"
+   ],
    "pratinjau": "models/karakter/kenjiro.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 petarung dari gambar turnaround milik sendiri: rambut jabrik hitam berujung merah, plester di wajah, syal merah sobek, jaket pendek bertudung, celana kargo, golok di belakang pinggang, tiga pisau lempar; gaya anime bergaris tepi, 42 tulang, kedip dan mulut, efek bara dan api; 12 klip: Diam, Jalan, Pukul, Tendang, Lompat, Lari, Cabut_Golok, Siaga_Golok, Tebas, Tebasan_Bara, Lempar_Pisau, Sarungkan. Putar Cabut_Golok sebelum Siaga_Golok, Tebas, Tebasan_Bara dan Sarungkan sebelum Diam; Pukul, Tendang, Lompat, Lempar_Pisau tanpa golok; dibuat dengan skill model-3d-anime v1.4",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) petarung dari gambar turnaround milik sendiri: rambut jabrik hitam berujung merah, plester di wajah, syal merah sobek, jaket pendek bertudung, celana kargo, golok di belakang pinggang, tiga pisau lempar; gaya anime bergaris tepi, 42 tulang, kedip dan mulut, efek bara dan api; 12 klip: Diam, Jalan, Pukul, Tendang, Lompat, Lari, Cabut_Golok, Siaga_Golok, Tebas, Tebasan_Bara, Lempar_Pisau, Sarungkan. Putar Cabut_Golok sebelum Siaga_Golok, Tebas, Tebasan_Bara dan Sarungkan sebelum Diam; Pukul, Tendang, Lompat, Lempar_Pisau tanpa golok; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata tegas, muka tegas, alis tegas, hidung tegas, mulut cemberut, pola polos, sorot lonjong, rona lembut"
   },
   {
@@ -3353,11 +3443,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/soraia.glb",
-   "glb_ringan": "models/karakter/soraia_ringan.glb",
+   "glb_kostum": "models/karakter/soraia_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Senja Anggur",
+    "Fajar Emas",
+    "Gaun Galaksi",
+    "Kebaya Langit Malam",
+    "Seragam Klub Astronomi"
+   ],
    "pratinjau": "models/karakter/soraia.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 ahli bintang dari gambar turnaround milik sendiri: monokel, mantel panjang bermotif rasi dan fase bulan, jubah langit malam, rok berbintang, lentera, gulungan peta, astrolab; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek bulan dan gerbang rasi; 7 klip: Diam, Jalan, Lari, Benahi_Monokel, Lentera_Penuntun, Fase_Bulan, Gerbang_Rasi. Lentera_Penuntun memindahkan lentera dari pinggul ke tangan kanan; dibuat dengan skill model-3d-anime v1.4",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) ahli bintang dari gambar turnaround milik sendiri: monokel, mantel panjang bermotif rasi dan fase bulan, jubah langit malam, rok berbintang, lentera, gulungan peta, astrolab; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek bulan dan gerbang rasi; 7 klip: Diam, Jalan, Lari, Benahi_Monokel, Lentera_Penuntun, Fase_Bulan, Gerbang_Rasi. Lentera_Penuntun memindahkan lentera dari pinggul ke tangan kanan; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata anggun, muka oval, alis lembut, hidung mancung, mulut kecil, pola bintang, sorot ganda, rona lembut"
   },
   {
@@ -3366,11 +3464,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/rakael.glb",
-   "glb_ringan": "models/karakter/rakael_ringan.glb",
+   "glb_kostum": "models/karakter/rakael_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Rimba Gugur",
+    "Rimba Salju",
+    "Batik Daun Jati",
+    "Silat Rimba",
+    "Mantel Musim Dingin"
+   ],
    "pratinjau": "models/karakter/rakael.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pengembara dari gambar turnaround milik sendiri: rambut kuncir berujung perak, jubah hijau bertudung, kain krem di bahu kiri, bros sayap, selempang mustar, celana gembung, pedang bersarung berbalut; gaya anime bergaris tepi, 57 tulang, kedip dan mulut, efek elang angin; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Angin, Elang_Badai, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Elang_Badai dan Sarungkan sebelum Diam; Tebasan_Angin mulai dari sarung; dibuat dengan skill model-3d-anime v1.4",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) pengembara dari gambar turnaround milik sendiri: rambut kuncir berujung perak, jubah hijau bertudung, kain krem di bahu kiri, bros sayap, selempang mustar, celana gembung, pedang bersarung berbalut; gaya anime bergaris tepi, 57 tulang, kedip dan mulut, efek elang angin; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Angin, Elang_Badai, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Elang_Badai dan Sarungkan sebelum Diam; Tebasan_Angin mulai dari sarung; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata tajam, muka lancip, alis tegas, hidung tegas, mulut datar, pola polos, sorot jendela, rona lembut"
   },
   {
@@ -3379,11 +3485,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/taka.glb",
-   "glb_ringan": "models/karakter/taka_ringan.glb",
+   "glb_kostum": "models/karakter/taka_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Elang Salju",
+    "Elang Senja",
+    "Batik Sayap Elang",
+    "Varsity Klub Lari",
+    "Silat Angin Gunung"
+   ],
    "pratinjau": "models/karakter/taka.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pengelana pemanggil elang dari gambar turnaround milik sendiri: rambut pirang berbulu elang dan kepang kecil, rompi kulit, mantel bulu di bahu kiri, sarung tangan elang, pisau rimba bersarung, terompet tanduk; gaya anime bergaris tepi, 44 tulang, kedip dan mulut, efek elang padat yang terbang, hinggap di lengan, dan menyambar; 10 klip: Diam, Jalan, Lompat, Lari, Cabut_Pisau, Siaga_Pisau, Tebas, Panggil_Elang, Sambaran_Elang, Sarungkan. Putar Cabut_Pisau sebelum Siaga_Pisau, Tebas dan Sarungkan sebelum Diam; Panggil_Elang dan Sambaran_Elang tanpa pisau; dibuat dengan skill model-3d-anime v1.5",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) pengelana pemanggil elang dari gambar turnaround milik sendiri: rambut pirang berbulu elang dan kepang kecil, rompi kulit, mantel bulu di bahu kiri, sarung tangan elang, pisau rimba bersarung, terompet tanduk; gaya anime bergaris tepi, 44 tulang, kedip dan mulut, efek elang padat yang terbang, hinggap di lengan, dan menyambar; 10 klip: Diam, Jalan, Lompat, Lari, Cabut_Pisau, Siaga_Pisau, Tebas, Panggil_Elang, Sambaran_Elang, Sarungkan. Putar Cabut_Pisau sebelum Siaga_Pisau, Tebas dan Sarungkan sebelum Diam; Panggil_Elang dan Sambaran_Elang tanpa pisau; dibuat dengan skill model-3d-anime v1.5",
    "wajah": "mata lebar, muka khusus, alis tegas, hidung mancung, mulut miring, pola cincin, sorot lonjong, rona lembut"
   },
   {
@@ -3392,11 +3506,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/yuna.glb",
-   "glb_ringan": "models/karakter/yuna_ringan.glb",
+   "glb_kostum": "models/karakter/yuna_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Lentera Biru",
+    "Lentera Zamrud",
+    "Yukata Malam Lentera",
+    "Kebaya Putih Merah",
+    "Pelaut Senja"
+   ],
    "pratinjau": "models/karakter/yuna.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 penjaga lentera dari gambar turnaround milik sendiri: rambut hitam keunguan berponi rata, kimono merah putih, lengan lebar yang terlepas dari bahu, lonceng, lentera kertas, jimat, celana kembung; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek jimat, kubah lentera, dan bangau kertas; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Hormat, Lempar_Jimat, Lentera_Penjaga, Seribu_Bangau. Semua klip tanpa senjata; dibuat dengan skill model-3d-anime v1.5",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) penjaga lentera dari gambar turnaround milik sendiri: rambut hitam keunguan berponi rata, kimono merah putih, lengan lebar yang terlepas dari bahu, lonceng, lentera kertas, jimat, celana kembung; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek jimat, kubah lentera, dan bangau kertas; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Hormat, Lempar_Jimat, Lentera_Penjaga, Seribu_Bangau. Semua klip tanpa senjata; dibuat dengan skill model-3d-anime v1.5",
    "wajah": "mata sayu, muka oval, alis lurus, hidung kecil, mulut datar, pola kelopak, sorot lonjong, rona lembut"
   },
   {
@@ -3405,11 +3527,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/lin.glb",
-   "glb_ringan": "models/karakter/lin_ringan.glb",
+   "glb_kostum": "models/karakter/lin_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Bambu Emas",
+    "Teratai Merah Muda",
+    "Silat Bambu",
+    "Seragam Latihan",
+    "Hoodie Kebun Bambu"
+   ],
    "pratinjau": "models/karakter/lin.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 petarung tongkat dari gambar turnaround milik sendiri: kuncir tinggi bergelang giok dan dua kepang, baju silang hijau bermotif bambu, celana kulot, balutan betis berpita, liontin giok, tongkat bambu di punggung; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek angin daun dan bambu yang tumbuh; 11 klip: Diam, Jalan, Lompat, Lari, Cabut_Tongkat, Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu, Sarungkan_Tongkat. Putar Cabut_Tongkat sebelum Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu dan Sarungkan_Tongkat sebelum Diam; dibuat dengan skill model-3d-anime v1.5",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) petarung tongkat dari gambar turnaround milik sendiri: kuncir tinggi bergelang giok dan dua kepang, baju silang hijau bermotif bambu, celana kulot, balutan betis berpita, liontin giok, tongkat bambu di punggung; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek angin daun dan bambu yang tumbuh; 11 klip: Diam, Jalan, Lompat, Lari, Cabut_Tongkat, Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu, Sarungkan_Tongkat. Putar Cabut_Tongkat sebelum Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu dan Sarungkan_Tongkat sebelum Diam; dibuat dengan skill model-3d-anime v1.5",
    "wajah": "mata kucing, muka hati, alis tegas, hidung mancung, mulut senyum, pola polos, sorot jendela, rona lembut"
   },
   {
@@ -3418,11 +3548,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/kaien.glb",
-   "glb_ringan": "models/karakter/kaien_ringan.glb",
+   "glb_kostum": "models/karakter/kaien_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Api Biru",
+    "Abu Putih",
+    "Silat Lahar",
+    "Batik Lidah Api",
+    "Mantel Bara"
+   ],
    "pratinjau": "models/karakter/kaien.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pendekar katana dari gambar turnaround milik sendiri: rambut merah marun terikat tali jerami, kimono hitam hangus satu lengan, pelindung bahu baja, perban, selempang jingga, jubah berujung bara, labu, sandal jerami, katana bersarung retakan lahar; gaya anime bergaris tepi, 53 tulang, kedip dan mulut, efek sabit lahar dan gunung api kecil; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sabit_Lahar, Gunung_Meletus, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Gunung_Meletus dan Sarungkan sebelum Diam; Sabit_Lahar mulai dari sarung; lengan kanan mengikuti gambar tampak depan; dibuat dengan skill model-3d-anime v1.5",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) pendekar katana dari gambar turnaround milik sendiri: rambut merah marun terikat tali jerami, kimono hitam hangus satu lengan, pelindung bahu baja, perban, selempang jingga, jubah berujung bara, labu, sandal jerami, katana bersarung retakan lahar; gaya anime bergaris tepi, 53 tulang, kedip dan mulut, efek sabit lahar dan gunung api kecil; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sabit_Lahar, Gunung_Meletus, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Gunung_Meletus dan Sarungkan sebelum Diam; Sabit_Lahar mulai dari sarung; lengan kanan mengikuti gambar tampak depan; dibuat dengan skill model-3d-anime v1.5",
    "wajah": "mata tajam, muka khusus, alis tegas, hidung tegas, mulut miring, pola polos, sorot bulat, rona lembut"
   },
   {
@@ -3431,11 +3569,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/selene.glb",
-   "glb_ringan": "models/karakter/selene_ringan.glb",
+   "glb_kostum": "models/karakter/selene_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Bulan Merah",
+    "Bulan Aurora",
+    "Gaun Purnama",
+    "Kebaya Sinar Bulan",
+    "Mantel Malam Kutub"
+   ],
    "pratinjau": "models/karakter/selene.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pemanah bulan dari gambar turnaround milik sendiri: rambut perak panjang bergelombang dengan kepang mahkota, tanda sabit di dahi, gaun biru malam bersulam perak, selendang putih, jubah tembus pandang, tempat panah, bot zirah, busur perak yang talinya bergerak; gaya anime bergaris tepi, 61 tulang, kedip dan mulut, efek sabit bulan raksasa dan hujan panah cahaya; 7 klip: Diam, Jalan, Lari, Lompat, Tembak_Panah, Panah_Bulan, Hujan_Bintang. Semua klip memegang busur di tangan kiri; dibuat dengan skill model-3d-anime v1.5",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (genggaman tangan diperbaiki, 5 kostum) pemanah bulan dari gambar turnaround milik sendiri: rambut perak panjang bergelombang dengan kepang mahkota, tanda sabit di dahi, gaun biru malam bersulam perak, selendang putih, jubah tembus pandang, tempat panah, bot zirah, busur perak yang talinya bergerak; gaya anime bergaris tepi, 61 tulang, kedip dan mulut, efek sabit bulan raksasa dan hujan panah cahaya; 7 klip: Diam, Jalan, Lari, Lompat, Tembak_Panah, Panah_Bulan, Hujan_Bintang. Semua klip memegang busur di tangan kiri; dibuat dengan skill model-3d-anime v1.5",
    "wajah": "mata anggun, muka hati, alis lembut, hidung mancung, mulut senyum, pola polos, sorot ganda, rona lembut"
   },
   {
@@ -3444,11 +3590,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/sumire.glb",
-   "glb_ringan": "models/karakter/sumire_ringan.glb",
+   "glb_kostum": "models/karakter/sumire_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Kebun Mawar",
+    "Hutan Musim Gugur",
+    "Hoodie Tukang Kebun",
+    "Kebaya Bunga Hutan",
+    "Olahraga Musim Panas"
+   ],
    "pratinjau": "models/karakter/sumire.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pahlawan tumbuhan dari gambar turnaround milik sendiri: rambut hijau tua bergelombang berujung ungu, dua kepang, baju tempur hijau-lavender bermotif daun, jubah pendek di bahu kiri, pelindung lengan dari sulur, sabuk berkantong, bot; gaya anime bergaris tepi, 47 tulang, kedip dan mulut, efek cambuk sulur berduri, perisai daun, dan bunga raksasa; 7 klip: Diam, Jalan, Lompat, Lari, Cambuk_Sulur, Perisai_Daun, Taman_Mekar. Semua klip tanpa senjata; dibuat dengan skill model-3d-anime v1.6",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) pahlawan tumbuhan dari gambar turnaround milik sendiri: rambut hijau tua bergelombang berujung ungu, dua kepang, baju tempur hijau-lavender bermotif daun, jubah pendek di bahu kiri, pelindung lengan dari sulur, sabuk berkantong, bot; gaya anime bergaris tepi, 47 tulang, kedip dan mulut, efek cambuk sulur berduri, perisai daun, dan bunga raksasa; 7 klip: Diam, Jalan, Lompat, Lari, Cambuk_Sulur, Perisai_Daun, Taman_Mekar. Semua klip tanpa senjata; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata tajam, muka oval, alis tegas, hidung kecil, mulut senyum, pola cincin, sorot lonjong, rona lembut"
   },
   {
@@ -3457,11 +3611,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/hiroto.glb",
-   "glb_ringan": "models/karakter/hiroto_ringan.glb",
+   "glb_kostum": "models/karakter/hiroto_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Baja Merah",
+    "Baja Rimba",
+    "Seragam Gim",
+    "Batik Roda Besi",
+    "Silat Besi"
+   ],
    "pratinjau": "models/karakter/hiroto.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 petarung baja dari gambar turnaround milik sendiri: rambut perak cepak runcing, pelindung leher, pelat dada dan punggung, pelindung bahu kiri, sarung lengan berpiston, celana kargo, karabiner, bot berlapis baja; gaya anime bergaris tepi, 36 tulang, kedip dan mulut, efek kepalan baja raksasa dan dinding lempeng baja; 9 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Lari, Tinju_Palu, Benteng_Baja. Lengan kanan telanjang dengan bekas luka mengikuti gambar; dibuat dengan skill model-3d-anime v1.6",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) petarung baja dari gambar turnaround milik sendiri: rambut perak cepak runcing, pelindung leher, pelat dada dan punggung, pelindung bahu kiri, sarung lengan berpiston, celana kargo, karabiner, bot berlapis baja; gaya anime bergaris tepi, 36 tulang, kedip dan mulut, efek kepalan baja raksasa dan dinding lempeng baja; 9 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Lari, Tinju_Palu, Benteng_Baja. Lengan kanan telanjang dengan bekas luka mengikuti gambar; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata tegas, muka khusus, alis lurus, hidung tegas, mulut datar, pola polos, sorot bulat, rona lembut"
   },
   {
@@ -3470,11 +3632,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/chika.glb",
-   "glb_ringan": "models/karakter/chika_ringan.glb",
+   "glb_kostum": "models/karakter/chika_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Neon Biru",
+    "Neon Jeruk",
+    "Varsity Konser",
+    "Pelaut Panggung",
+    "Hoodie Nada"
+   ],
    "pratinjau": "models/karakter/chika.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pahlawan suara dari gambar turnaround milik sendiri: bob merah muda berjambul, headphone, jaket pendek berpengeras suara, ransel alat, meriam lengan berlayar ekualiser dan kumparan emas, celana pendek, ketat bergelombang suara, bot tebal; gaya anime bergaris tepi, 37 tulang, kedip dan mulut, efek cincin suara, not musik, dan batang ekualiser; 7 klip: Diam, Jalan, Lompat, Lari, Melambai, Gelombang_Suara, Konser_Gema. Konser_Gema menari delapan ketukan pada 120 bpm; dibuat dengan skill model-3d-anime v1.6",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) pahlawan suara dari gambar turnaround milik sendiri: bob merah muda berjambul, headphone, jaket pendek berpengeras suara, ransel alat, meriam lengan berlayar ekualiser dan kumparan emas, celana pendek, ketat bergelombang suara, bot tebal; gaya anime bergaris tepi, 37 tulang, kedip dan mulut, efek cincin suara, not musik, dan batang ekualiser; 7 klip: Diam, Jalan, Lompat, Lari, Melambai, Gelombang_Suara, Konser_Gema. Konser_Gema menari delapan ketukan pada 120 bpm; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata lebar, muka hati, alis lembut, hidung kecil, mulut kucing, pola cincin, sorot bulat, rona lembut"
   },
   {
@@ -3483,11 +3653,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/ryuuto.glb",
-   "glb_ringan": "models/karakter/ryuuto_ringan.glb",
+   "glb_kostum": "models/karakter/ryuuto_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Naga Biru",
+    "Naga Zamrud",
+    "Varsity Naga",
+    "Silat Naga",
+    "Batik Sisik Naga"
+   ],
    "pratinjau": "models/karakter/ryuuto.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 naga petir dari gambar turnaround milik sendiri: rambut merah tua jabrik, dua tanduk, bekas luka bakar, jaket hitam-marun bergaris menyala, alat punggung berkabel, sarung lengan berduri, celana kargo hitam-kuning, ekor kabel; gaya anime bergaris tepi, 39 tulang, kedip dan mulut, efek kilat dan naga petir; 9 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Lari, Tinju_Petir, Raungan_Naga. Ekor hanya terlihat di gambar samping dan dibuat berayun; dibuat dengan skill model-3d-anime v1.6",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) naga petir dari gambar turnaround milik sendiri: rambut merah tua jabrik, dua tanduk, bekas luka bakar, jaket hitam-marun bergaris menyala, alat punggung berkabel, sarung lengan berduri, celana kargo hitam-kuning, ekor kabel; gaya anime bergaris tepi, 39 tulang, kedip dan mulut, efek kilat dan naga petir; 9 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Lari, Tinju_Petir, Raungan_Naga. Ekor hanya terlihat di gambar samping dan dibuat berayun; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata tajam, muka lancip, alis tegas, hidung mancung, mulut cemberut, pola kilat, sorot jendela, rona lembut"
   },
   {
@@ -3496,11 +3674,19 @@
    "kategori": "karakter",
    "grup": "Karakter",
    "glb": "models/karakter/rei.glb",
-   "glb_ringan": "models/karakter/rei_ringan.glb",
+   "glb_kostum": "models/karakter/rei_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Langit Senja",
+    "Badai Hijau",
+    "Hoodie Penerbang",
+    "Seragam Pelari",
+    "Batik Mega Mendung"
+   ],
    "pratinjau": "models/karakter/rei.jpg",
-   "versi": "1.0",
-   "tanggal": "2026-12-31",
-   "catatan": "v1.0 pahlawan angin dari gambar turnaround milik sendiri: rambut toska berantakan, kacamata pilot, baju tempur biru tua-putih berlis jingga, tali dada berkantong, turbin di bahu dan betis, sarung lengan bersirip, ransel jet; gaya anime bergaris tepi, 39 tulang, kedip dan mulut, bilah turbin berputar sendiri, efek semburan jet, pusaran angin, dan puting beliung; 7 klip: Diam, Jalan, Lompat, Lari, Terbang, Dorongan_Angin, Tendangan_Badai. Terbang adalah klip berulang di udara; dibuat dengan skill model-3d-anime v1.6",
+   "versi": "1.1",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.1 (bentuk tangan diperbarui, 5 kostum) pahlawan angin dari gambar turnaround milik sendiri: rambut toska berantakan, kacamata pilot, baju tempur biru tua-putih berlis jingga, tali dada berkantong, turbin di bahu dan betis, sarung lengan bersirip, ransel jet; gaya anime bergaris tepi, 39 tulang, kedip dan mulut, bilah turbin berputar sendiri, efek semburan jet, pusaran angin, dan puting beliung; 7 klip: Diam, Jalan, Lompat, Lari, Terbang, Dorongan_Angin, Tendangan_Badai. Terbang adalah klip berulang di udara; dibuat dengan skill model-3d-anime v1.6",
    "wajah": "mata kucing, muka khusus, alis tegas, hidung kecil, mulut senyum, pola cincin, sorot bulat, rona lembut"
   }
  ]

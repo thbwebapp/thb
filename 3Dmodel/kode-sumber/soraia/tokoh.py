@@ -1,6 +1,6 @@
 # Soraia - ahli bintang bermonokel, mantel rasi dan jubah langit malam, dibuat dari gambar turnaround (depan, samping, belakang).
 from perlengkapan import *; from muka import kulit_rata
-NAMA = "Soraia"; VERSI = "1.0"
+NAMA = "Soraia"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.70, kepala=.88, kaki=1.15, badan=1.05, lengan=1.10, bahu=1.0, pinggul=1.0)
 EFEK = dict(utama="#6a7cff", terang="#dfe4ff", kedua="#a06cf0", percik="#ffe08a", inti="#ffffff")
 KULIT = "#fce6dc"; BADAN = lambda V: satu(len(V), "badan"); WP = lambda V: w_batang(V, .815, .955)

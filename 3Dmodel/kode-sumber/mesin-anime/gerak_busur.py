@@ -1,6 +1,6 @@
 # gerak_busur.py - busur panah: busur selalu di tangan kiri, tali benar-benar tertarik (tulang tali_busur), dahan busur melentur, anak panah diambil dari tempatnya lalu dipasang dan dilepas
 # Pakai: bentuk memanggil busur_panah(...) -> tulang busur, busur_atas, busur_bawah, tali_busur, panah_tangan; di jurus.py: from gerak_busur import *; siap_busur(tempat=(titik ekor panah, arah keluar))
-from gerak_alat import *; import gerak_alat as GA
+from gerak_alat import *; import gerak_alat as GT
 RB, CB = rangka_lokal("kiri", 0); M_LEPAS = [34]; BUSUR = dict(sendi=.085, nok=(.452, -.112), tarik=.36, lentur=13.0); TEMPAT = [None, None]          # RB = rangka busur pada tangan kiri: +Y dahan atas (sisi ibu jari), +Z arah sasaran
 PJG_PANAH = .56
 def panah_jaring(p=PJG_PANAH, k=1.0):

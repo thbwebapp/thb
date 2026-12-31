@@ -1,6 +1,6 @@
 # Hiroto - petarung baja: rambut perak cepak, pelat dada dan punggung, pelindung leher, pelindung bahu kiri, sarung lengan berpiston, celana kargo, bot berlapis baja. Dibuat dari gambar turnaround (depan, samping, belakang).
 from baju_tempur import *
-NAMA = "Hiroto"; VERSI = "1.0"
+NAMA = "Hiroto"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.86, kepala=.805, kaki=1.14, badan=1.13, lengan=1.13, bahu=1.27, pinggul=1.06, tebal=1.13)
 EFEK = dict(utama="#ffb04a", terang="#fff0d0", kedua="#9aa6bd", percik="#ffd27a", inti="#ffffff")
 KULIT = "#f3cbab"

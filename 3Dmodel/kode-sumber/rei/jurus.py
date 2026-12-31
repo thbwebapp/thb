@@ -1,5 +1,5 @@
 # jurus.py - gerakan Rei: Terbang (melayang dengan semburan jet, berulang), Dorongan Angin (dua telapak mendorong pusaran angin ke depan), Tendangan Badai (lompat berputar menendang di dalam puting beliung)
-from gerak_alat import *; import gerak_alat as GA, efek_jurus as EJ, baju_tempur as BT
+from gerak_alat import *; import gerak_alat as GT, efek_jurus as EJ, baju_tempur as BT
 from efek_kartun import *; from efek_jurus import PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan, pusaran
 EFEK_SENDIRI = {}; TS, TM, PT_, JG = lin("#34bccb"), lin("#a4eef4"), lin("#ffffff"), lin("#ffb25a"); NJ, NG = 3, 7; sin, cos, rad = math.sin, math.cos, math.radians
 BT.CEPAT_TURBIN.update(Terbang=5, Dorongan_Angin=5, Tendangan_Badai=5, Lari=3)

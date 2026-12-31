@@ -7,7 +7,7 @@ from halus3d import (A, rx, ry, rz, rot, M4, E, arah, Bentuk, smin, bola, elips,
 poli2, jarang = _poli2, _jarang
 RINGAN = bool(os.environ.get("RINGAN"))
 # TK = data tokoh yang sedang dibuat; diisi oleh berkas tokoh lewat fungsi di bagian.py, baju.py, lukis.py
-TK = types.SimpleNamespace(PUTAR={}, B=[], PEGAS=[], KAIN=[], BATAS={}, TEGAK=set(), POLOS={}, PIJAR={}, MOD={}, KILAP={}, LUKIS={}, KLIP=[], kulit=None, topeng=False, WAJAH={}, RAMBUT={}, EFEK={}, UKURAN={}, GENGGAM={}, KAKU=set(), FPS={}, SKALA={}, PINDAH=set(), LUAR={}, KERUCUT=None, PANDANG={})
+TK = types.SimpleNamespace(PUTAR={}, GANTI=None, UK=None, B=[], PEGAS=[], KAIN=[], BATAS={}, TEGAK=set(), POLOS={}, PIJAR={}, MOD={}, KILAP={}, LUKIS={}, KLIP=[], kulit=None, topeng=False, WAJAH={}, RAMBUT={}, EFEK={}, UKURAN={}, GENGGAM={}, KAKU=set(), FPS={}, SKALA={}, PINDAH=set(), LUAR={}, KERUCUT=None, PANDANG={})
 
 PX = 0.0022624
 def sst(x, a=0.0, b=1.0):
@@ -39,12 +39,18 @@ for n, sd in SISI:
     b1 = A(sd * .116, 1.112, 0); b2 = b1 + d * LA; b3 = b2 + d * LB; SENDI[n] = (b1, b2, b3)
     tulang(f"bahu_{n}", "badan", (sd * .042, 1.128, 0)); tulang(f"lengan_atas_{n}", f"bahu_{n}", b1); tulang(f"lengan_bawah_{n}", f"lengan_atas_{n}", b2); tulang(f"tangan_{n}", f"lengan_bawah_{n}", b3)
 for n, sd in SISI: tulang(f"paha_{n}", "pinggul", (sd * LP, L, 0)); tulang(f"betis_{n}", f"paha_{n}", (sd * LP, YL, .004)); tulang(f"kaki_{n}", f"betis_{n}", (sd * LP, YA, -.004))
-TG = .118; JARI = {}                                                     # panjang tangan; sendi jari
+TG = .130; JARI = {}                                                     # panjang tangan; sendi jari
+BUKU = dict(telunjuk=((.475, .012), (.680, .024), (.815, .045)), manis=((.445, .012), (.632, .024), (.752, .045))); IBU_ = ((.13, .15, .05), (.36, .33, .10)); GA, GC, GM = .365, .188, 26          # sendi jari (sepanjang tangan, ke telapak) x TG; titik genggam dan kemiringan gagang bawaan (derajat) di telapak
 for n, sd in SISI:
-    b3, d = SENDI[n][2], ARAH[n]; pn = -NORM[n]                           # pn = arah telapak tangan (menghadap badan)
-    JARI[n] = dict(pangkal=b3 + d * TG * .49, buku=b3 + d * TG * .70, ibu=b3 + d * TG * .14 + A(0, 0, TG * .20) + pn * .004, pn=pn, d=d)
-    for g, z in (("telunjuk", .013), ("manis", -.013)): tulang(f"{g}1_{n}", f"tangan_{n}", JARI[n]["pangkal"] + A(0, 0, z)); tulang(f"{g}2_{n}", f"{g}1_{n}", JARI[n]["buku"] + A(0, 0, z))
-    tulang(f"ibu_jari_{n}", f"tangan_{n}", JARI[n]["ibu"])
+    b3, d = SENDI[n][2], ARAH[n]; pn = -NORM[n]; q = lambda a, b, c: b3 + d * a * TG + A(0, 0, b * TG) + pn * c * TG                           # pn = arah telapak tangan (menghadap badan)
+    JARI[n] = dict(pangkal=q(.475, 0, 0), buku=q(.68, 0, 0), ibu=q(*IBU_[0]), pn=pn, d=d)
+    for g, b in (("telunjuk", .11), ("manis", -.108)):
+        ib = f"tangan_{n}"
+        for k in range(3): ib = tulang(f"{g}{k + 1}_{n}", ib, q(BUKU[g][k][0], b, BUKU[g][k][1]))
+    tulang(f"ibu_jari_{n}", f"tangan_{n}", q(*IBU_[0])); tulang(f"ibu_jari2_{n}", f"ibu_jari_{n}", q(*IBU_[1]))
+def rangka_genggam(n, miring=GM, geser=0.0):
+    """rangka benda di genggaman terhadap tulang tangan: kolom y = arah ujung (ke ibu jari), z = mata / muka (ke arah jari); dan letak titik nol benda. miring = 0: gagang tegak lurus lengan bawah; geser = jarak telapak dari titik nol benda ke arah ujung"""
+    d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); m = math.radians(miring); y = z * math.cos(m) + d * math.sin(m); f = d * math.cos(m) - z * math.sin(m); return np.stack([np.cross(y, f), y, f], 1), d * TG * GA + pn * TG * GC - y * geser
 tulang("rahang", "kepala", (0, 1.272, -.004))                             # rahang topeng / mulut
 nrm = lambda v: v / max(np.linalg.norm(v), 1e-12)
 def tulang_rambut():

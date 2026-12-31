@@ -1,5 +1,5 @@
 # jurus.py - gerakan Selene: busur dijinjing di tangan kiri; Tembak Panah, Panah Bulan (sabit bulan raksasa melesat), Hujan Bintang (panah cahaya ditembakkan ke langit lalu jatuh berhamburan)
-from gerak_busur import *; import efek_jurus as EJ, gerak_alat as GA, gerak_busur as GB
+from gerak_busur import *; import efek_jurus as EJ, gerak_alat as GT, gerak_busur as GB
 from efek_jurus import lin, PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan, tahan, garis3
 from burung import padatkan, campur_w
 EFEK_SENDIRI = {}; BR_, UN_, KN_ = lin("#7f9dff"), lin("#b79cf7"), lin("#f0f3ff"); NJ = 10

@@ -124,9 +124,15 @@ def cat_tangan(kulit_, batas, warna_, ibu=.40, garis_="#241811", jahit=True):
     return f
 
 # ================================================================= pedang bersarung (pasangan gerak_pedang.py / pedang.py)
-def rangka_tangan(miring=55):
-    """rangka dan titik genggam pedang di tangan kanan"""
-    d, pn = ARAH["kanan"], JARI["kanan"]["pn"]; m = rad(miring); y = Z_ * cos(m) + d * sin(m); f = d * cos(m) - Z_ * sin(m); return np.stack([np.cross(y, f), y, f], 1), SENDI["kanan"][2] + d * TG * .41 + pn * TG * .165
+def rangka_tangan(TU_=None, miring=None):
+    """rangka dan letak titik nol pedang di tangan kanan; telapak tepat di bawah pelindung (TU_.GESER)"""
+    g = 0 if TU_ is None else getattr(TU_, "GESER", TU_.TSU - .042); R, c = rangka_genggam("kanan", miring if miring is not None else GM if TU_ is None else TU_.MIRING, g); return R, SENDI["kanan"][2] + c
+def ramping(J, tsu=.088, k=.80):
+    """gagang diperamping di bagian yang digenggam supaya jari bisa melingkar penuh; pelindung dan hiasan lebar tidak berubah"""
+    V = np.array(J[0], float); r = np.hypot(V[:, 0], V[:, 2]); q = np.where(V[:, 1] < tsu + .002, k + (1 - k) * sst(r, .0175, .027), 1.0); V[:, 0] *= q; V[:, 2] *= q; return (V, *J[1:])
+def pendek_gagang(J, k=.52):
+    """gagang senjata satu tangan: bagian di bawah titik nol dipendekkan supaya tidak menonjol jauh di bawah kelingking"""
+    V = np.array(J[0], float); V[:, 1] = np.where(V[:, 1] < 0, V[:, 1] * k, V[:, 1]); return (V, *J[1:])
 def bilah_(prof, tsu, zc=lambda y: 0 * y, mata=1, k=24):
     """bilah lokal: prof = [(y dari pelindung, z punggung, z mata, setengah tebal)]; mata=1 satu sisi tajam, 2 = dua sisi"""
     Y = np.array([p[0] for p in prof], float); y = np.linspace(Y[0], Y[-1], k); a, b, h = (np.interp(y, Y, [p[i] for p in prof]) for i in (1, 2, 3)); y = y + tsu; c = np.asarray(zc(y), float) * np.ones(k); V = []
@@ -136,7 +142,7 @@ def bilah_(prof, tsu, zc=lambda y: 0 * y, mata=1, k=24):
 def pasang_pedang(TU_, bagian_, sarung_=None):
     """dua kembar pedang: di sarung dan di tangan kanan (bergantian tampil). TU_ = modul tokoh_ukuran (MULUT, T_SARUNG, MIRING, TSU, rangka_pedang); bagian_ = [(nama, jaring lokal, warna, sudut tajam, tampil di sarung)]; sarung_ = [(nama, jaring lokal, warna)] menempel tulang 'sarung'.
     Mengembalikan (R, g0, f) - f(p) mengubah titik lokal pedang di sarung ke tubuh"""
-    R, o = TU_.rangka_pedang(), TU_.MULUT; tulang("sarung", "pinggul", o); TK.KAKU.add("sarung"); g0 = o - TU_.T_SARUNG * TU_.TSU; tulang("pedang_sarung", "sarung", g0); TK.KAKU.add("pedang_sarung"); Rt, ct = rangka_tangan(TU_.MIRING); tulang("pedang_tangan", "tangan_kanan", ct); TK.KAKU.add("pedang_tangan"); TK.SKALA.update(pedang_sarung=lambda h: h < .5, pedang_tangan=lambda h: h >= .5); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
+    R, o = TU_.rangka_pedang(), TU_.MULUT; tulang("sarung", "pinggul", o); TK.KAKU.add("sarung"); g0 = o - TU_.T_SARUNG * TU_.TSU; tulang("pedang_sarung", "sarung", g0); TK.KAKU.add("pedang_sarung"); Rt, ct = rangka_tangan(TU_); pd_ = getattr(TU_, "SATU_TANGAN", False); bagian_ = [(nm, J if nm == "bilah" else ramping(pendek_gagang(J) if pd_ else J, TU_.TSU), *q) for nm, J, *q in bagian_]; tulang("pedang_tangan", "tangan_kanan", ct); TK.KAKU.add("pedang_tangan"); TK.SKALA.update(pedang_sarung=lambda h: h < .5, pedang_tangan=lambda h: h >= .5); ps = lambda J, R, c: (J[0] @ R.T + c, J[1], J[2])
     for Rr, c, t in ((R, g0, "pedang_sarung"), (Rt, ct, "pedang_tangan")):
         for nm, J, w, sdt, tampil in bagian_:
             if tampil or t == "pedang_tangan": jaring(nm, ps(J, Rr, c), t, w, sdt, garis=.0011, lokal=(Rr, c), rapat=2.0)

@@ -1,5 +1,5 @@
 # jurus.py - gerakan Ryuuto: Tinju Petir (petir berkumpul di tangan kanan, maju meninju, kilat menyambar lurus ke depan), Raungan Naga (naga petir keluar dari belakang, melilit naik, mengaum, lalu menerjang ke depan)
-from gerak_alat import *; import gerak_alat as GA, efek_jurus as EJ
+from gerak_alat import *; import gerak_alat as GT, efek_jurus as EJ
 from efek_kartun import *; from efek_jurus import PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan
 from klip import KEPAL, jaga, pukul_kanan
 EFEK_SENDIRI = {}; KU, KT, JG, PT_ = lin("#ffc62e"), lin("#fff3b8"), lin("#ff8a3c"), lin("#ffffff"); NR, NK, NB = 22, 4, 4; sin, cos, rad = math.sin, math.cos, math.radians

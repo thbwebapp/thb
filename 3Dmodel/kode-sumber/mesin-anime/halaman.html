@@ -13,11 +13,15 @@ h1{margin:0;font:700 clamp(24px,6.4vw,40px)/1.05 "Kaisei Decol",serif}
 header p{margin:6px 0 0;font-size:14px;color:{{PUDAR}}}
 footer{position:fixed;left:0;right:0;bottom:0;padding:10px 0 14px;display:grid;gap:10px;background:linear-gradient(transparent,{{BAWAH}}cc 45%)}
 .baris{display:flex;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.baris[hidden]{display:none}
 .baris::-webkit-scrollbar{display:none}
 button{flex:none;min-height:44px;border:0;border-radius:12px;padding:0 16px;font:inherit;font-weight:700;color:var(--ink);background:{{TOMBOL}};cursor:pointer}
 button:focus-visible{outline:3px solid var(--kunang);outline-offset:2px}
 #gerak button.aksi{background:{{AKSI}}}
 #gerak button[aria-pressed=true]{background:var(--kunang);color:{{GELAP}}}
+#kostum button{min-height:40px;border-radius:20px;font-size:14px;font-weight:500;background:#00000040;box-shadow:inset 0 0 0 1.5px {{TEPI}}}
+#kostum button[aria-pressed=true]{background:{{TERANG}};color:{{GELAP}};box-shadow:none}
+#kostum[data-sibuk] button{opacity:.55}
 #atur button{background:transparent;box-shadow:inset 0 0 0 1.5px {{TEPI}};font-size:14px;font-weight:500}
 #atur button[aria-pressed=true]{background:{{TERANG}};color:{{GELAP}};box-shadow:none}
 #muat{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;pointer-events:none}
@@ -29,13 +33,14 @@ button:focus-visible{outline:3px solid var(--kunang);outline-offset:2px}
 </style></head><body>
 <header><h1>{{JUDUL}}</h1><p>v{{VERSI}} · geser untuk memutar, cubit untuk zoom</p></header>
 <div id="muat"><span id="ket">Memuat model…</span><i><b id="bar"></b></i></div>
-<footer><nav class="baris" id="gerak" aria-label="Gerakan"></nav><div class="baris" id="atur" aria-label="Tampilan">
+<footer><nav class="baris" id="kostum" aria-label="Kostum" hidden></nav><nav class="baris" id="gerak" aria-label="Gerakan"></nav><div class="baris" id="atur" aria-label="Tampilan">
 <button id="ulang" aria-pressed="false">Ulang terus</button><button id="lambat" aria-pressed="false">Gerak lambat</button><button id="garis" aria-pressed="true">Garis tepi</button><button id="rangka" aria-pressed="false">Lihat rangka</button></div></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
 window.createImageBitmap = undefined;                       // tekstur dimuat lewat <img> supaya aman di semua peramban
 const T = await import('three');
 const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
 const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
 const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
 const el = (i) => document.getElementById(i);
@@ -96,17 +101,40 @@ function selesai() {
   if (nyala('ulang') && !LOOP.includes(pilih)) return mainkan(pilih);
   mainkan(cari('Cabut_') && cari('Siaga_') && hunusDi(kini.getClip().name, true) ? cari('Siaga_') : awalnya());
 }
-try {
-  const g = await new GLTFLoader().parseAsync(await ambil('model.glb'), '');
+// kostum: berkas kostum.glb memuat semua kostum dengan rangka dan gerakan yang sama (KHR_materials_variants)
+const KOSTUM = {{KOSTUM}}; let modelAsli, lemari, K, aktif; const muatGlb = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+async function siapkanKostum(g) {
+  const v = g.userData?.gltfExtensions?.KHR_materials_variants?.variants; if (!v) return null; const M = [], J = [], garis_ = new Set(); g.scene.traverse((o) => { const q = o.userData?.gltfExtensions?.KHR_materials_variants; if (o.isMesh && q) M.push([o, q.mappings]); });
+  const no = [...new Set(M.flatMap(([, m]) => m.map((x) => x.material)))], bahan = new Map((await Promise.all(no.map((i) => g.parser.getDependency('material', i)))).map((b, i) => [no[i], b]));
+  for (const [o, m] of M) { const h0 = o.material, p = []; for (const { material, variants } of m) { o.material = bahan.get(material); g.parser.assignFinalMaterial(o); for (const k of variants) p[k] = o.material; } o.material = h0; J.push([o, p]); if (p.some((h) => h?.name === 'garis_tepi')) garis_.add(o); }
+  return { garis: garis_, pilih(k) { for (const [o, p] of J) { const h = p[k]; if (!h) continue; o.visible = h.name !== 'tak_tampak'; if (o.visible) o.material = h; } } };
+}
+const tepian = () => { for (const x of garis) x.visible = nyala('garis') && !x.userData.sembunyi; };
+function pasang(g) {
+  const lama = kini?.getClip().name, w0 = kini?.time || 0, ada = !!aktif; if (aktif) { mx.stopAllAction(); s.remove(aktif.scene, tulang); } aktif = g; kini = null; klip = {}; garis = [];
   (g.parser.json.animations || []).forEach((a) => { if (a.extras) PD[a.name] = a.extras; });
-  g.scene.traverse((x) => { if (!x.isMesh) return; x.frustumCulled = false; const efek = x.name.startsWith('efek'); x.castShadow = !efek && x.name !== 'garis_tepi'; x.receiveShadow = !efek; if (efek && x.material.transparent) { x.material.depthWrite = false; x.renderOrder = 3; } });
-  s.add(g.scene); garis = g.scene.getObjectByName('garis_tepi'); tulang = new T.SkeletonHelper(g.scene); tulang.visible = false; tulang.material.depthTest = false; s.add(tulang);
-  mx = new T.AnimationMixer(g.scene); for (const a of g.animations) klip[a.name] = mx.clipAction(a);
-  tangan = g.scene.getObjectByName('pedang_tangan') || g.scene.getObjectByName('tongkat_tangan'); mx.addEventListener('finished', (e) => { if (e.action === kini) selesai(); });
+  g.scene.traverse((x) => { if (!x.isMesh) return; x.frustumCulled = false; const efek = x.name.startsWith('efek') || x.parent?.name.startsWith('efek_'), gr = x.material.name === 'garis_tepi' || g.K?.garis.has(x); if (gr) garis.push(x); x.castShadow = !efek && !gr; x.receiveShadow = !efek; if (efek && x.material.transparent) { x.material.depthWrite = false; x.renderOrder = 3; } });
+  s.add(g.scene); tulang = new T.SkeletonHelper(g.scene); tulang.visible = nyala('rangka'); tulang.material.depthTest = false; s.add(tulang);
+  mx = new T.AnimationMixer(g.scene); mx.timeScale = nyala('lambat') ? .3 : 1; for (const a of g.animations) klip[a.name] = mx.clipAction(a);
+  tangan = g.scene.getObjectByName('pedang_tangan') || g.scene.getObjectByName('tongkat_tangan'); mx.addEventListener('finished', (e) => { if (e.action === kini) selesai(); }); pusat = g.scene.getObjectByName('pinggul'); g.scene.updateMatrixWorld(true);
+  if (!ada) { pusat.getWorldPosition(v1); py = v1.y; } else if (lama && klip[lama]) { jalankan(lama); kini.time = w0; mx.update(0); }
+}
+async function pakaiKostum(k) {
+  const el_ = el('kostum'); if ('sibuk' in el_.dataset) return; const t = [...el_.children]; el_.dataset.sibuk = '';
+  try {
+    if (k && !lemari) { t[k].textContent = 'Memuat…'; const g = await muatGlb.loadAsync('kostum.glb'); g.K = await siapkanKostum(g); lemari = g; }
+    const g = k ? lemari : modelAsli; if (g !== aktif) { K = g.K; pasang(g); }
+    if (K) { K.pilih(k); garis.forEach((x) => { x.userData.sembunyi = !x.visible; }); } tepian(); t.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  } catch (e) { console.error(e); }
+  t.forEach((b, i) => { b.textContent = KOSTUM[i]; }); delete el_.dataset.sibuk;
+}
+try {
+  modelAsli = await muatGlb.parseAsync(await ambil('model.glb'), ''); pasang(modelAsli);
+  if (KOSTUM.length) { el('kostum').hidden = false; el('kostum').replaceChildren(...KOSTUM.map((n, i) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', !i); b.onclick = () => pakaiKostum(i); return b; })); }
   el('gerak').replaceChildren(...Object.keys(klip).sort((a, b) => LOOP.includes(a) - LOOP.includes(b) || (LOOP.includes(a) ? LOOP.indexOf(a) - LOOP.indexOf(b) : urut(a) - urut(b))).map((k) => { const b = document.createElement('button'); b.textContent = k.replaceAll('_', ' '); b.dataset.n = k; if (!LOOP.includes(k)) b.className = 'aksi'; b.onclick = () => mainkan(k); return b; }));
-  el('muat').remove(); ukur(); el('gerak').style.setProperty('--kolom', Object.keys(klip).some((k) => k.length > 9) ? 3 : 4); pusat = g.scene.getObjectByName('pinggul'); g.scene.updateMatrixWorld(true); pusat.getWorldPosition(v1); py = v1.y; mainkan(awalnya());
+  el('muat').remove(); ukur(); el('gerak').style.setProperty('--kolom', Object.keys(klip).some((k) => k.length > 9) ? 3 : 4); mainkan(awalnya());
 } catch (e) { el('ket').textContent = 'Model gagal dimuat. Coba buka ulang halaman ini.'; console.error(e); }
-for (const i of ['ulang', 'lambat', 'garis', 'rangka']) el(i).onclick = () => { el(i).setAttribute('aria-pressed', !nyala(i)); if (mx) mx.timeScale = nyala('lambat') ? .3 : 1; if (garis) garis.visible = nyala('garis'); if (tulang) tulang.visible = nyala('rangka'); };
+for (const i of ['ulang', 'lambat', 'garis', 'rangka']) el(i).onclick = () => { el(i).setAttribute('aria-pressed', !nyala(i)); if (mx) mx.timeScale = nyala('lambat') ? .3 : 1; if (garis) tepian(); if (tulang) tulang.visible = nyala('rangka'); };
 
 let t0 = performance.now(), jam = 0;
 r.setAnimationLoop((t) => {
@@ -117,5 +145,5 @@ r.setAnimationLoop((t) => {
   if (kini && pusat) { pusat.getWorldPosition(v1); const px = PD[kini.getClip().name] || {}, zz = px.jauh || jauh(kini.getClip().name); v2.set(v1.x * .6, Math.max(0, v1.y - py) * .75, v1.z * .6 + (px.maju || 0)); v3.copy(v2).sub(ikut).multiplyScalar(1 - Math.exp(-d * 7)); ikut.add(v3); o.target.add(v3); cam.position.add(v3); const z1 = zum + (zz - zum) * (1 - Math.exp(-d * 3)); v3.copy(cam.position).sub(o.target).multiplyScalar(z1 / zum); cam.position.copy(o.target).add(v3); zum = z1; }   // kamera mengikuti tokoh
   o.update(); r.render(s, cam);
 });
-window.uji = { mainkan, klip: () => klip, mx: () => mx, dihunus, kini: () => kini?.getClip().name };
+window.uji = { mainkan, pakaiKostum, klip: () => klip, mx: () => mx, dihunus, kini: () => kini?.getClip().name };
 </script></body></html>

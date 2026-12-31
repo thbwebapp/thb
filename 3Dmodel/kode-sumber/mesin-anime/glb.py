@@ -6,6 +6,15 @@ def bahan_semua(g, TX):
     M["tipis"] = g.bahan("kain_tipis", warna=(1, 1, 1, .46), tex=tk, kasar=.70, blend=True); M["licin"] = g.bahan("licin", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.36); M["kilap"] = g.bahan("permata_logam", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.30, logam=.15); M["cahaya"] = g.bahan("cahaya", warna=(*linear(TK_CAHAYA[0]), 1), pijar=tuple(linear(TK_CAHAYA[0])), kasar=.6, kuat_pijar=1.6)
     M["wajah"] = g.bahan("kulit_wajah", warna=(PIPIH[0],) * 3 + (1,), tex=tw, pijar=(PIPIH[1],) * 3, tex_pijar=tw, kasar=.82); M["rambut"] = g.bahan("rambut", tex=tr, kasar=.62); M["bulu"] = g.bahan("bulu_mata", warna=(*linear(BULU[0]), 1), kasar=.8); M["mulut"] = g.bahan("mulut", kasar=.7); M["garis"] = g.bahan("garis_tepi", warna=(.008, .010, .026, 1), unlit=True, kasar=1); return M
 TK_CAHAYA, BULU = ["#ffd27a"], ["#18162a"]
+def selubung(b):
+    """garis tepi satu bagian: titik digeser keluar searah normal"""
+    i, bl = las(b["V"]); V, T, W = b["V"][i], bl[b["T"]], b["W"][i]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; _, _, N, _ = normal_halus(V, T); e = np.stack([np.linalg.norm(V[T[:, k]] - V[T[:, (k + 1) % 3]], axis=1) for k in range(3)], 1).max(1); ls = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); T = T[ls / np.maximum(e * e, 1e-12) > (.10 if b["nama"] != "kulit_blk" else .004)]; T = T if b.get("tanpa_garis") is None else T[~np.asarray(b["tanpa_garis"])[i][T].any(1)]          # segitiga setipis jarum dibuang dari garis tepi: bila terbalik saat badan menekuk, tampak sebagai coretan hitam
+    return V + N * b["garis"] * (1 if b.get("skala_garis") is None else np.asarray(b["skala_garis"])[i][:, None]), T, W
+def prim_wajah(g, D, M):
+    P = []; MF = list(dict.fromkeys(l["morf"] for l in D["LID"]))          # wajah: kelopak, bulu mata, mulut (morph)
+    for l in D["LID"]:
+        n = len(l["V"]); nol = np.zeros_like(l["D"]); mo = [l["D"] if q == l["morf"] else nol for q in MF]; N = np.tile(A(0, .15, .98), (n, 1)); j = l["jenis"]; uv = np.tile([.03, .50], (n, 1)) if j == "kelopak" else None; cv = np.tile([.99, .93, .93, 1], (n, 1)) if j == "kelopak" else np.column_stack([l["warna"], np.ones(n)]) if j == "mulut" else None; P.append(g.prim(l["V"], N, l["T"], M[dict(kelopak="wajah", bulu="bulu", mulut="mulut")[j]], uv, satu(n, "kepala"), mo, cv))
+    return MF, P
 def tubuh(D, garis=True, nama="tokoh"):
     BULU[0] = D["WAJAH"].get("garis_mata", BULU[0]); g = GLB(nama, D["skala"]); sk = simpul_tulang(g); [g.node[IX[n]].update(scale=[1e-4] * 3) for n, f in TK.SKALA.items() if not f(0)]; M = bahan_semua(g, D["TX"]); G = {}
     for b in D["B"]:
@@ -24,13 +33,9 @@ def tubuh(D, garis=True, nama="tokoh"):
     if garis:                                                             # garis tepi: selubung terbalik
         VV, TT, WW, o = [], [], [], 0
         for b in D["B"]:
-            if not b["garis"]: continue
-            i, bl = las(b["V"]); V, T, W = b["V"][i], bl[b["T"]], b["W"][i]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; _, _, N, _ = normal_halus(V, T); e = np.stack([np.linalg.norm(V[T[:, k]] - V[T[:, (k + 1) % 3]], axis=1) for k in range(3)], 1).max(1); ls = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); T = T[ls / np.maximum(e * e, 1e-12) > (.10 if b["nama"] != "kulit_blk" else .004)]; T = T if b.get("tanpa_garis") is None else T[~np.asarray(b["tanpa_garis"])[i][T].any(1)]          # segitiga setipis jarum dibuang dari garis tepi: bila terbalik saat badan menekuk, tampak sebagai coretan hitam
-            VV.append(V + N * b["garis"] * (1 if b.get("skala_garis") is None else np.asarray(b["skala_garis"])[i][:, None])); TT.append(T[:, ::-1] + o); WW.append(W); o += len(V)
+            if b["garis"]: V, T, W = selubung(b); VV.append(V); TT.append(T[:, ::-1] + o); WW.append(W); o += len(V)
         g.mesh.append(dict(name="garis_tepi", primitives=[g.prim(np.concatenate(VV), None, np.concatenate(TT), M["garis"], W=np.concatenate(WW))])); g.node.append(dict(name="garis_tepi", mesh=len(g.mesh) - 1, skin=0)); akar.append(len(g.node) - 1)
-    P = []; MF = list(dict.fromkeys(l["morf"] for l in D["LID"]))          # wajah: kelopak, bulu mata, mulut (morph)
-    for l in D["LID"]:
-        n = len(l["V"]); nol = np.zeros_like(l["D"]); mo = [l["D"] if q == l["morf"] else nol for q in MF]; N = np.tile(A(0, .15, .98), (n, 1)); j = l["jenis"]; uv = np.tile([.03, .50], (n, 1)) if j == "kelopak" else None; cv = np.tile([.99, .93, .93, 1], (n, 1)) if j == "kelopak" else np.column_stack([l["warna"], np.ones(n)]) if j == "mulut" else None; P.append(g.prim(l["V"], N, l["T"], M[dict(kelopak="wajah", bulu="bulu", mulut="mulut")[j]], uv, satu(n, "kepala"), mo, cv))
+    MF, P = prim_wajah(g, D, M)                                           # wajah: kelopak, bulu mata, mulut (morph)
     g.mesh.append(dict(name="wajah", primitives=P, weights=[0] * len(MF), extras=dict(targetNames=MF))); g.node.append(dict(name="wajah", mesh=len(g.mesh) - 1, skin=0)); akar.append(len(g.node) - 1); g.iwajah = len(g.node) - 1; g.morf = MF; return g, sk, akar, M
 
 def pasang_efek(g, akar):

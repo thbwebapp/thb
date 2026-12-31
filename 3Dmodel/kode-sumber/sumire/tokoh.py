@@ -1,6 +1,6 @@
 # Sumire - pahlawan tumbuhan: baju tempur hijau dan lavender bermotif daun, jubah pendek hijau muda, pelindung lengan dari sulur, sabuk berkantong, rambut hijau berujung ungu. Dibuat dari gambar turnaround (depan, samping, belakang).
 from baju_tempur import *; import lukisan as LK
-NAMA = "Sumire"; VERSI = "1.0"
+NAMA = "Sumire"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.68, kepala=.870, kaki=1.15, badan=1.04, lengan=1.09, bahu=1.03, pinggul=1.06)
 EFEK = dict(utama="#7fd05a", terang="#f0ffd8", kedua="#a56fd0", percik="#d8f58a", inti="#ffffff")
 KULIT = "#fbdcc6"

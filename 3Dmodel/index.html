@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.7.0">
+<meta name="app-version" content="1.8.0">
 <title>Model 3D — Pratinjau</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#10151c;color:#e8edf3;display:flex;height:100vh;height:100dvh;overflow:hidden}
@@ -31,6 +31,8 @@
 #anim .row{display:flex;gap:6px;margin:8px 0 2px}
 #anim .row button{margin:0;text-align:center;flex:1}
 #anim label{display:flex;align-items:center;gap:6px;margin-top:6px}
+#anim select{background:#1b2535;color:#fff;border:1px solid #33445e;border-radius:8px;padding:7px 8px;font-size:13px;min-width:0}
+#anim .kostum{display:block;margin:0 0 10px;font-weight:700}#anim .kostum select{display:block;width:100%;min-height:40px;margin-top:5px;font-weight:400}
 #anim .kosong{color:#8ea0b8}
 @media(max-width:640px){#anim{width:150px;max-height:40%;top:auto;bottom:56px}}
 #pesan{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8ea0b8;pointer-events:none;text-align:center;padding:20px}
@@ -39,7 +41,7 @@
 </head>
 <body>
 <div id="side">
-  <h1>Koleksi Model 3D <small style="font-weight:400;opacity:.6;font-size:11px">v1.7.0</small></h1>
+  <h1>Koleksi Model 3D <small style="font-weight:400;opacity:.6;font-size:11px">v1.8.0</small></h1>
   <input id="cari" placeholder="Cari model…">
   <div id="kat"></div>
   <div id="daftar"></div>
@@ -56,6 +58,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {siapkanKostum} from './kostum.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);
@@ -82,7 +86,8 @@ function aturCahaya(c,r){ // matahari, bayangan, lantai mengikuti ukuran model
 
 let helper=null,jeda=false,kecepatan=1,tampilTulang=false,daftar=[],kategoriAktif='semua',aktif=null,model=null,mixer=null,aksi={},clipAktif=null,putar=true;
 let lalu=performance.now();
-const loader=new GLTFLoader();
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let K=null,kostumKini=0,urutan=0; // kostum (v1.8.0): berkas *_kostum.glb memuat semua kostum dengan rangka dan gerakan yang sama
 
 function ukuran(){const m=$('#main');renderer.setSize(m.clientWidth,m.clientHeight,false);kamera.aspect=m.clientWidth/m.clientHeight;kamera.updateProjectionMatrix()}
 addEventListener('resize',ukuran);ukuran();
@@ -109,9 +114,20 @@ function mainkan(nama){
   if(nama&&aksi[nama]){aksi[nama].reset();aksi[nama].setLoop(THREE.LoopRepeat,Infinity);aksi[nama].timeScale=1;aksi[nama].paused=jeda;aksi[nama].play()}
   document.querySelectorAll('#anim button.clip').forEach(b=>b.classList.toggle('on',b.dataset.c===nama));
 }
+function pilihanKostum(el){
+  const m=aktif;if(!m||!m.glb_kostum||!m.kostum)return;
+  const lb=document.createElement('label');lb.className='kostum';lb.textContent='Kostum ('+m.kostum.length+')';
+  const sl=document.createElement('select');m.kostum.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;sl.appendChild(o)});sl.value=kostumKini;
+  sl.onchange=()=>gantiKostum(m,+sl.value);lb.appendChild(sl);el.appendChild(lb);
+}
+function gantiKostum(m,k){
+  kostumKini=k;
+  if(k&&K){K.pilih(k);return}
+  buka(m,k);
+}
 function panelAnim(clips){
-  const el=$('#anim');el.innerHTML='<h3>Animasi ('+clips.length+')</h3>';
-  if(!clips.length){el.innerHTML+='<div class="kosong">Model ini tidak punya animasi.</div>';return}
+  const el=$('#anim');el.innerHTML='';pilihanKostum(el);el.insertAdjacentHTML('beforeend','<h3>Animasi ('+clips.length+')</h3>');
+  if(!clips.length){el.insertAdjacentHTML('beforeend','<div class="kosong">Model ini tidak punya animasi.</div>');return}
   clips.forEach(c=>{const b=document.createElement('button');b.className='clip';b.dataset.c=c.name;b.innerHTML=c.name.replace(/_/g,' ')+'<small>'+c.duration.toFixed(1)+' dtk</small>';b.onclick=()=>{jeda=false;pb.textContent='⏸ Jeda';mainkan(c.name)};el.appendChild(b)});
   const row=document.createElement('div');row.className='row';
   const pb=document.createElement('button');pb.textContent='⏸ Jeda';
@@ -130,18 +146,20 @@ function bar(m){
   const el=$('#bar');el.innerHTML='';
   const r=document.createElement('button');r.textContent='Putar otomatis';r.className=putar?'on':'';r.onclick=()=>{putar=!putar;ctl.autoRotate=putar;r.classList.toggle('on',putar)};el.appendChild(r);
   if(m.glb){const a=document.createElement('a');a.href=m.glb;a.textContent='Unduh model';a.download='';el.appendChild(a)}
+  if(m.glb_kostum){const a=document.createElement('a');a.href=m.glb_kostum;a.textContent='Unduh kostum';a.download='';el.appendChild(a)}
 }
-function buka(m){
-  aktif=m;gambarDaftar();pesan.textContent='Memuat '+m.nama+'…';pesan.style.display='flex';
+function buka(m,kostum=0){
+  const ganti=aktif===m&&!!model,klipLama=ganti?clipAktif:null,no=++urutan;aktif=m;kostumKini=kostum;gambarDaftar();pesan.textContent='Memuat '+m.nama+'…';pesan.style.display='flex';
   location.hash=m.id;
-  loader.load(m.glb,g=>{
+  loader.load(kostum?m.glb_kostum:m.glb,async g=>{
+    const baru=kostum?await siapkanKostum(g):null;if(no!==urutan)return;K=baru;if(K)K.pilih(kostum);
     if(model){scene.remove(model)}
     if(helper){scene.remove(helper);helper=null}
     model=g.scene;scene.add(model);
     model.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=!(o.material&&o.material.transparent);o.receiveShadow=true}});
     const box=new THREE.Box3().setFromObject(model),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
     const r=Math.max(sz.x,sz.y,sz.z)||1;aturCahaya(c,r);
-    kamera.position.set(c.x+r*1.4,c.y+r*0.8,c.z+r*1.9);ctl.target.copy(c);ctl.autoRotate=putar;ctl.autoRotateSpeed=1.5;ctl.update();
+    if(!ganti){kamera.position.set(c.x+r*1.4,c.y+r*0.8,c.z+r*1.9);ctl.target.copy(c)}ctl.autoRotate=putar;ctl.autoRotateSpeed=1.5;ctl.update();
     mixer=new THREE.AnimationMixer(model);mixer.timeScale=kecepatan;aksi={};jeda=false;
     helper=new THREE.SkeletonHelper(model);helper.visible=tampilTulang;scene.add(helper);
     g.animations.forEach(a=>{aksi[a.name]=mixer.clipAction(a)});
@@ -150,9 +168,9 @@ function buka(m){
     let tulang=0;model.traverse(o=>{if(o.isBone)tulang++});
     $('#meta').textContent=`${m.kategori} · tinggi ± ${sz.y.toFixed(2)} m · ${tulang} tulang · ${names.length} animasi`;
     panelAnim(g.animations);bar(m);
-    mainkan(names.includes('Diam')?'Diam':names[0]||null);
+    mainkan(names.includes(klipLama)?klipLama:names.includes('Diam')?'Diam':names[0]||null);
     pesan.style.display='none';
-  },undefined,()=>{pesan.textContent='Gagal memuat '+m.glb;pesan.style.display='flex'});
+  },undefined,()=>{pesan.textContent='Gagal memuat '+(kostum?m.glb_kostum:m.glb);pesan.style.display='flex'});
 }
 
 (async()=>{

@@ -1,6 +1,6 @@
 # Rei - pahlawan angin: rambut toska berantakan, kacamata pilot di dahi, baju tempur biru tua-putih berlis jingga, tali dada berkantong, turbin di bahu dan betis, sarung lengan bersirip, ransel jet. Dibuat dari gambar turnaround (depan, samping, belakang).
 from baju_tempur import *
-NAMA = "Rei"; VERSI = "1.0"
+NAMA = "Rei"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.68, kepala=.880, kaki=1.15, badan=1.03, lengan=1.08, bahu=1.05, pinggul=1.03)
 EFEK = dict(utama="#7fe3e6", terang="#eaffff", kedua="#ffb25a", percik="#c8fbff", inti="#ffffff")
 KULIT = "#f7d3b8"; rad = math.radians

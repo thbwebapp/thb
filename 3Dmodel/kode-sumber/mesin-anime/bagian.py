@@ -142,16 +142,20 @@ def bingkai(o, atas=(0, 1, 0)):
 
 # ================================================================= tangan berjari
 def tangan(warna_kuku=None, kuku_panjang=False, warna="kulit_tubuh"):
+    """tangan lima jari: tiap kelompok jari tiga ruas, ibu jari dua ruas, jadi bisa benar-benar melingkari gagang"""
     for n, sd in SISI:
         b1, b2, b3 = SENDI[n]; d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); R = np.stack([pn, d, np.cross(pn, d)], 1); Q = lambda a, b, c: b3 + d * a * TG + z * b * TG + pn * c * TG      # a sepanjang tangan, b ke arah ibu jari, c ke telapak
-        f = kapsul(b3 - d * .10, b3 + d * .004, .0250, .0185).atau(elips(Q(.27, .00, .02), (.0125, .037, .0270), R), .018).atau(elips(Q(.20, .13, .05), (.0110, .024, .0130), R), .012)
+        TP = elips(Q(.27, .01, .015), (.0128, .0385, .0290), R); f = kapsul(b3 - d * .10, b3 + d * .004, .0250, .0180).atau(TP, .018).atau(elips(Q(.17, .125, .05), (.0112, .0270, .0125), R), .012).atau(elips(Q(.17, -.12, .035), (.0100, .0260, .0110), R), .010)          # telapak, pangkal ibu jari, sisi kelingking
         KUKU = []; FJ = []
-        for i, (b, pj, r) in enumerate(((.165, .43, .0066), (.055, .49, .0069), (-.055, .45, .0066), (-.160, .36, .0060))):
-            p0 = Q(.44, b, .01); p1 = Q(.44 + pj * .46, b * 1.10, .025); p2 = Q(.44 + pj * .78, b * 1.14, .055); p3 = Q(.44 + pj * 1.0, b * 1.15, .085); g = kapsul(p0, p1, r, r * .94).atau(kapsul(p1, p2, r * .94, r * .84), .003).atau(kapsul(p2, p3, r * .84, r * .62), .003); f = f.atau(g, .0045); FJ.append((g, "telunjuk" if i < 2 else "manis")); KUKU.append((p3, (p3 - p2) / np.linalg.norm(p3 - p2), r * .72, f"{'telunjuk' if i < 2 else 'manis'}2_{n}"))
-        q0, q1, q2 = Q(.17, .17, .05), Q(.38, .33, .11), Q(.58, .39, .16); g = kapsul(q0, q1, .0095, .0078).atau(kapsul(q1, q2, .0078, .0056), .003); f = f.atau(g, .010); KUKU.append((q2, (q2 - q1) / np.linalg.norm(q2 - q1), .0052, f"ibu_jari_{n}")); ibu = g
-        V, T, N = sdf(f, .0026, 4000); s = (V - b3) @ d / TG; W = campur(satu(len(V), f"lengan_bawah_{n}"), satu(len(V), f"tangan_{n}"), sst(s, -.10, .12)); dF = np.stack([g(V) for g, _ in FJ], 1); im = dF.argmin(1); jr = np.array(["telunjuk", "telunjuk", "manis", "manis"])[im]; t1 = sst(s, .40, .56); t2 = sst(s, .62, .75)
-        for g in ("telunjuk", "manis"): q = jr == g; w = campur(campur(W, satu(len(V), f"{g}1_{n}"), t1), satu(len(V), f"{g}2_{n}"), t2); W[q] = w[q]
-        ti = sst(-(ibu(V) - np.minimum(dF.min(1), elips(Q(.27, .0, .02), (.0125, .037, .0270), R)(V))), .0, .006) * sst((V - q0) @ (q2 - q0) / np.linalg.norm(q2 - q0), -.002, .012); W = campur(W, satu(len(V), f"ibu_jari_{n}"), ti); bagian("tangan", V, T, N, rapikan(W, T, 3), warna, garis=.0010, rapat=.9)
+        for i, (a0, b, pj, r) in enumerate(((.440, .165, .455, .0070), (.450, .055, .505, .0073), (.430, -.055, .465, .0070), (.390, -.160, .370, .0062))):
+            p0, p1, p2, p3 = Q(a0, b, .008), Q(a0 + pj * .47, b * 1.06, .024), Q(a0 + pj * .77, b * 1.08, .045), Q(a0 + pj, b * 1.08, .070); g = kapsul(p0, p1, r, r * .95).atau(kapsul(p1, p2, r * .95, r * .88), .0025).atau(kapsul(p2, p3, r * .88, r * .68), .0025); f = f.atau(g, .0036); FJ.append((g, "telunjuk" if i < 2 else "manis")); KUKU.append((p3, (p3 - p2) / np.linalg.norm(p3 - p2), r * .72, f"{'telunjuk' if i < 2 else 'manis'}3_{n}"))
+        q0, q1, q2 = Q(*IBU_[0]), Q(*IBU_[1]), Q(.565, .390, .145); g = kapsul(q0, q1, .0100, .0080).atau(kapsul(q1, q2, .0080, .0060), .003); f = f.atau(g, .010); KUKU.append((q2, (q2 - q1) / np.linalg.norm(q2 - q1), .0054, f"ibu_jari2_{n}")); ibu = g
+        V, T, N = sdf(f, .0025, 5200); s = (V - b3) @ d / TG; W = campur(satu(len(V), f"lengan_bawah_{n}"), satu(len(V), f"tangan_{n}"), sst(s, -.10, .12)); dF = np.stack([g(V) for g, _ in FJ], 1); im = dF.argmin(1); jr = np.array(["telunjuk", "telunjuk", "manis", "manis"])[im]
+        for g in ("telunjuk", "manis"):
+            q = jr == g; w = W
+            for k, (lo, hi) in enumerate(((-.075, .070), (-.045, .045), (-.036, .036))): a = BUKU[g][k][0]; w = campur(w, satu(len(V), f"{g}{k + 1}_{n}"), sst(s, a + lo, a + hi))
+            W[q] = w[q]
+        e = (q2 - q0) / np.linalg.norm(q2 - q0); ti = sst(-(ibu(V) - np.minimum(dF.min(1), TP(V))), .0, .006) * sst((V - q0) @ e, .000, .018); e2 = (q2 - q1) / np.linalg.norm(q2 - q1); wi = campur(satu(len(V), f"ibu_jari_{n}"), satu(len(V), f"ibu_jari2_{n}"), sst((V - q1) @ e2, -.007, .007)); W = campur(W, wi, ti); bagian("tangan", V, T, N, rapikan(W, T, 2), warna, garis=.0010, rapat=.9)
         if not warna_kuku: continue
         pk = 1.0 if kuku_panjang else .55
         J = []; WK = []

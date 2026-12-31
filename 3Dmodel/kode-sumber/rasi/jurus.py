@@ -31,7 +31,7 @@ bangun_efek()
 # ---------------------------------------------------------------- membenahi kacamata
 KP0 = A(0, 1.175, -.008); _pose = GR.pose; KEPALA = .86
 def pose_rasi(k): W = _pose(k); W["kacamata"] = W["kepala"] @ M4(None, POS["kacamata"] - POS["kepala"] + A(0, .0070, .0010) * k.get("kaca", 0)); return W
-def ujung_jari(W, n="kanan"): M = W[f"telunjuk2_{n}"]; return M[:3, 3] + M[:3, :3] @ (ARAH[n] * TG * .32 + JARI[n]["pn"] * .003)
+def ujung_jari(W, n="kanan"): M = W[f"telunjuk3_{n}"]; return M[:3, 3] + M[:3, :3] @ (ARAH[n] * TG * .11 + JARI[n]["pn"] * .004)
 TUNJUK = (.10, 1.0, .8)
 def ke_wajah(k, titik, arah_, telapak, x0):
     """sudut lengan kanan supaya ujung telunjuk menyentuh titik di kepala (koordinat tubuh baku), jari searah arah_, telapak menghadap telapak"""

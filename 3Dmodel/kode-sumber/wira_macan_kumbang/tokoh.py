@@ -2,7 +2,7 @@
 # rompi batik kawung emas, kain parang, kelat bahu, kalung taring, telinga dan ekor macan yang berayun.
 from alat import *
 import gerak as GR
-NAMA = "Wira Macan Kumbang"; VERSI = "1.1"
+NAMA = "Wira Macan Kumbang"; VERSI = "1.2"
 UKURAN = dict(tinggi=1.64, kepala=1.02, kaki=1.08, badan=1.02, lengan=1.04, bahu=1.05, pinggul=.98)
 EFEK = dict(utama="#ffb02e", terang="#ffe9a8", kedua="#8a5cf0", percik="#ffd75e", inti="#fff8e0")      # jurus: emas dan ungu malam
 Y_ROMPI = .885

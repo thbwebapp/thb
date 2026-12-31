@@ -1,6 +1,6 @@
 # Lin - pendekar tongkat bambu giok: baju silang hijau bermotif bambu, celana kulot, balutan betis berpita, liontin giok, tongkat di punggung. Dibuat dari gambar turnaround (depan, samping, belakang).
 from bagian_siap import *; import lukisan as LK; from gerak_tongkat import tongkat_kembar
-NAMA = "Lin"; VERSI = "1.0"
+NAMA = "Lin"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.64, kepala=.885, kaki=1.13, badan=1.05, lengan=1.10, bahu=1.0, pinggul=1.0)
 EFEK = dict(utama="#4fd89a", terang="#e2fff0", kedua="#8fd34a", percik="#ffe59a", inti="#ffffff")
 KULIT = "#fbdfcb"; WB = lambda V: w_batang(V, .84, .905); PT_ARAH = (-.545, .835, .060); PT_PUSAT = (.030, .915, -.178); PT_ = .640          # tongkat di punggung: arah, pusat, setengah panjang

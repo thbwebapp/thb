@@ -1,6 +1,6 @@
 # Rasi - tokoh berambut perak berkacamata bulat dan berjubah rasi bintang, dibuat dari gambar turnaround (depan, samping, belakang).
 from alat import *; from muka import kulit_rata
-NAMA = "Rasi"; VERSI = "1.0"
+NAMA = "Rasi"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.74, kepala=.86, kaki=1.17, badan=1.07, lengan=1.13, bahu=1.03, pinggul=.97)
 EFEK = dict(utama="#7a5cf0", terang="#d6ccff", kedua="#38b8e8", percik="#a8f4ff", inti="#ffffff")
 sin, cos, rad = math.sin, math.cos, math.radians

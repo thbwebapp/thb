@@ -1,5 +1,5 @@
 # jurus.py - gerakan Chika: Gelombang Suara (dua meriam lengan menembakkan cincin suara, tiga hentakan), Konser Gema (menari dikelilingi batang ekualiser, cincin nada, dan not musik)
-from gerak_alat import *; import gerak_alat as GA, efek_jurus as EJ, klip as KL
+from gerak_alat import *; import gerak_alat as GT, efek_jurus as EJ, klip as KL
 from efek_kartun import *; from efek_kartun import _balok, _bola
 from efek_jurus import PUTIH, bintang, percikan, percik_sekali, kejut, taburan, cincin, hujan
 EFEK_SENDIRI = {}; Z_ = A(0, 0, 1); MJ, MT, BR, PT_ = lin("#ff4fa8"), lin("#ffd3ee"), lin("#4cc9ff"), lin("#ffffff"); NC, NQ, NN = 9, 13, 8; sin, cos, rad = math.sin, math.cos, math.radians

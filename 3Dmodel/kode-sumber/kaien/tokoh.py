@@ -1,6 +1,6 @@
 # Kaien - pendekar katana lahar: kimono hitam hangus, pelindung bahu baja, selempang jingga, jubah berujung bara, labu, pelindung kaki kulit. Dibuat dari gambar turnaround (depan, samping, belakang).
 from bagian_siap import *; import tokoh_ukuran as TU
-NAMA = "Kaien"; VERSI = "1.0"
+NAMA = "Kaien"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.80, kepala=.835, kaki=1.16, badan=1.10, lengan=1.13, bahu=1.10, pinggul=1.0)
 EFEK = dict(utama="#ff7a2a", terang="#ffe9b8", kedua="#d8321e", percik="#ffc14a", inti="#fffbe6")
 KULIT = "#f8d2b2"

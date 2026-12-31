@@ -1,6 +1,6 @@
 # Taka - pengelana pemanggil elang: rompi kulit, mantel bulu di bahu kiri, sarung tangan elang, pisau rimba, terompet tanduk. Dibuat dari gambar turnaround (depan, samping, belakang).
 from bagian_siap import *; import tokoh_ukuran as TU
-NAMA = "Taka"; VERSI = "1.0"
+NAMA = "Taka"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.75, kepala=.855, kaki=1.15, badan=1.09, lengan=1.12, bahu=1.07, pinggul=1.0)
 EFEK = dict(utama="#e0a04a", terang="#fff0cf", kedua="#6f9a5a", percik="#ffd98a", inti="#ffffff")
 KULIT = "#fbdcc4"

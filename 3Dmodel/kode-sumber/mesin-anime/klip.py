@@ -92,7 +92,7 @@ def Bicara(lama=3.0):
 def Kena():
     """terkena serangan"""
     a = jaga(geser=(0, -.060, -.060), pinggul=(-6, 10, 0), badan=(-16, 16, 6), kepala=(-14, 18, 8), rahang=16, kedip=1, lengan_kanan=(20, 40, 0), siku_kanan=50, lengan_kiri=(24, 38, 0), siku_kiri=46, jari_kanan=(.4, .5, .3), jari_kiri=(.4, .5, .3), tapak_kanan=(-.040, 0, -.170, -28, 0, 0, 0)); klip("Kena", .9, Kurva([(0, D0), (.10, a), (.24, {**a, "geser": (0, -.075, -.075)}), (.55, jaga(tapak_kanan=(-.040, 0, -.150, -28, 0, 6, 0))), (.9, D0)], .9))
-def Tebas(ujung=.62, pangkal=.30, miring=55):
+def Tebas(ujung=.62, pangkal=.30, miring=GM):
     """tebasan pedang menyilang dari kanan atas ke kiri bawah; pinggul memimpin, lengan menyusul, pergelangan tetap lurus"""
     a = P(geser=(-.014, -.062, -.030), pinggul=(2, -26, 0), badan=(2, -28, -3), pandang=(.9, 0, 3), lengan_kanan=(142, 34, 0), siku_kanan=72, lengan_kiri=(58, 10, 14), siku_kiri=58, jari_kiri=(.30, .36, .2), tapak_kanan=(-.040, 0, -.130, -30, 0, 0, 0), tapak_kiri=(.030, .004, .060, 6, 4, 0, 0))
     b = P(geser=(.004, -.088, .060), pinggul=(6, 8, 0), badan=(12, 4, 0), pandang=(.9, 0, 4), lengan_kanan=(98, 6, 0), siku_kanan=26, lengan_kiri=(24, 30, 6), siku_kiri=50, jari_kiri=(.30, .36, .2), tapak_kanan=(-.040, 0, -.130, -16, 0, 14, 0), tapak_kiri=(.034, 0, .180, 8, 0, 0, 0))

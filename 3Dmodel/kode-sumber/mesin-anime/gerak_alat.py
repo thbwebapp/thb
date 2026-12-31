@@ -5,7 +5,7 @@ from alat import *; import gerak as GR, efek as EK; from scipy.optimize import l
 ALAT = {}; GEN = (.88, .92, .90); BUKA = (.10, .16, .05); LEMAS = (.32, .42, .28); NOL = (A(0, 0, 0), np.eye(3), 0)
 def rangka_lokal(n, miring):
     """rangka genggaman terhadap tulang tangan: kolom y = ujung alat, z = muka/mata alat; dan titik genggam"""
-    d, pn, z = ARAH[n], JARI[n]["pn"], A(0, 0, 1); m = math.radians(miring); y = z * math.cos(m) + d * math.sin(m); f = d * math.cos(m) - z * math.sin(m); return np.stack([np.cross(y, f), y, f], 1), d * TG * .41 + pn * TG * .165
+    return rangka_genggam(n, miring)
 def rangka_jari(n, pjg=.92): d, pn = ARAH[n], JARI[n]["pn"]; return np.stack([np.cross(d, pn), d, pn], 1), d * TG * pjg          # y = arah jari, z = arah telapak; titik = ujung jari
 _pose0 = GR.pose
 def pose_alat(k):
@@ -16,11 +16,11 @@ def fk_lengan(Wb, n, x):
     """matriks tangan dari 8 sudut (angkat, buka, putar, siku, puntir, tekuk, puntir tangan, miring); rumus sama dengan pose()"""
     sd = -1 if n == "kanan" else 1; a, b, c, s, pu, h0, h1, h2 = x[:8]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); P_ = POS
     M = Wb @ M4(rb, P_[f"bahu_{n}"] - P_["badan"]); M = M @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, P_[f"lengan_atas_{n}"] - P_[f"bahu_{n}"]); M = M @ M4(R0 @ rx(-s) @ ry(-sd * pu) @ R0.T, P_[f"lengan_bawah_{n}"] - P_[f"lengan_atas_{n}"]); return M @ M4(R0 @ rx(-h0) @ ry(-sd * h1) @ rz(sd * h2) @ R0.T, P_[f"tangan_{n}"] - P_[f"lengan_bawah_{n}"])
-LO = np.array([-65, -48, -75, 4, -75, -16, -26, -16., -24]); HI = np.array([172, 115, 95, 140, 80, 16, 26, 16., 80]); NOM = np.array([50, 14, 12, 62, 0, 0, 0, 0.])
+LO = np.array([-65, -48, -75, 4, -75, -21, -24, -12., -24]); HI = np.array([172, 115, 95, 140, 80, 13, 24, 12., 80]); NOM = np.array([50, 14, 12, 62, 0, 0, 0, 0.])
 def titik_siku(Wb, n, x):
     """letak siku dunia untuk sudut lengan x"""
     sd = -1 if n == "kanan" else 1; a, b, c = x[:3]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); M = Wb @ M4(rb, POS[f"bahu_{n}"] - POS["badan"]) @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, POS[f"lengan_atas_{n}"] - POS[f"bahu_{n}"]); return (M @ np.append(POS[f"lengan_bawah_{n}"] - POS[f"lengan_atas_{n}"], 1))[:3]
-def cari_tangan(Wb, n, p, R, x0, m0=55, jari=False, bebas=20, wy=12.0, wz=4.0, awal=False, siku=None):
+def cari_tangan(Wb, n, p, R, x0, m0=GM, jari=False, bebas=20, wy=12.0, wz=4.0, awal=False, siku=None):
     """sudut lengan (9 unsur; ke-9 = kemiringan alat) supaya titik genggam atau ujung jari di p dan searah R"""
     lo, hi = LO.copy(), HI.copy(); lo[8], hi[8] = (m0 - bebas, m0 + bebas) if not jari else (m0 - .01, m0 + .01); nom = np.r_[NOM, m0]; rl = (lambda x: rangka_jari(n)) if jari else (lambda x: rangka_lokal(n, x[8]))
     def f(x): M = fk_lengan(Wb, n, x); Rl, c = rl(x); Q = M[:3, :3] @ Rl; return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (.02 if not awal else .001), (x - nom)[:8] * .006, [(x[8] - m0) * .022], x[5:8] * .03] + ([] if siku is None or siku[0] < 1e-3 else [(titik_siku(Wb, n, x) - siku[1]) * siku[0]]))          # siku = (berat, titik dunia): siku ditarik ke arah titik itu, misalnya ke samping atas saat meraih ke balik bahu
@@ -31,7 +31,7 @@ def bing(y, tepi): y = nrm(A(*y)); z = A(*tepi); z = nrm(z - y * (z @ y)); retur
 def pch(K):
     t = [k[0] for k in K]; v = np.array([np.atleast_1d(k[1]) for k in K], float); f = PchipInterpolator(t, v, axis=0) if len(t) > 1 else (lambda x: v[0]); return lambda x: f(min(max(x, t[0]), t[-1]))
 halus = lambda K: (lambda x: float(pch(K)(x)[0]))
-def ambil_x(k, n, m=55): return np.r_[k[f"lengan_{n}"], k[f"siku_{n}"], k[f"puntir_{n}"], k[f"tangan_{n}"], k.get(f"miring_{n}", m)].astype(float)
+def ambil_x(k, n, m=GM): return np.r_[k[f"lengan_{n}"], k[f"siku_{n}"], k[f"puntir_{n}"], k[f"tangan_{n}"], k.get(f"miring_{n}", m)].astype(float)
 def isi_x(k, n, x): k[f"lengan_{n}"] = x[:3]; k[f"siku_{n}"] = float(x[3]); k[f"puntir_{n}"] = float(x[4]); k[f"tangan_{n}"] = x[5:8]; k[f"miring_{n}"] = float(x[8])
 tengah = lambda W: (W["badan"] @ np.append((POS["lengan_atas_kanan"] + POS["lengan_atas_kiri"]) / 2 - POS["badan"], 1))[:3]
 KEPALA = [1.0]                                                            # isi dengan UKURAN["kepala"] supaya di_kepala tepat
@@ -52,7 +52,7 @@ def susun_alat(nama, lama, badan, tangan, arah=None, ulang=False, fps=60, tambah
         return k
     KD = [dasar_(t) for t in T]; WD = [GR.pose(k) for k in KD]; X, JR, cat = {}, {}, []
     for n, kunci in tangan.items():
-        m0 = ALAT[n][1] if n in ALAT else 55; F = []
+        m0 = ALAT[n][1] if n in ALAT else GM; F = []
         for q in kunci: W = WD[ke(q[0])]; Ra = ry(fa(q[0])); C = tengah(W); p = Ra.T @ (q[1](W) - C) if callable(q[1]) else A(*q[1]); F.append((q[0], p, kuat(bing(q[2], q[3])), q[4]))
         Q = [F[0][2]]; [Q.append(f[2] if f[2] @ Q[-1] >= 0 else -f[2]) for f in F[1:]]; fp, fq, fw = pch([(f[0], f[1]) for f in F]), pch([(f[0], q) for f, q in zip(F, Q)]), halus([(f[0], f[3]) for f in F]); fj = pch(jari_kunci[n]) if n in jari_kunci else None; x0 = None; X[n], JR[n] = [], []; gal = 0
         for t, k, W in zip(T, KD, WD):

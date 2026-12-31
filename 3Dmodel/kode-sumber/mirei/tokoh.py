@@ -1,6 +1,6 @@
 # Mirei - penari kipas berhaori daun musim gugur, dibuat dari gambar turnaround (depan, samping, belakang).
 from perlengkapan import *; from muka import kulit_rata
-NAMA = "Mirei"; VERSI = "1.0"
+NAMA = "Mirei"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.58, kepala=.90, kaki=1.06, badan=1.06, lengan=1.10, bahu=1.0, pinggul=1.0)
 EFEK = dict(utama="#ff8a3c", terang="#ffe3b0", kedua="#e0482a", percik="#ffd45a", inti="#ffffff")
 KULIT = "#fde6d6"

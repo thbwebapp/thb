@@ -1,6 +1,6 @@
 # Chika - pahlawan suara: rambut bob merah muda, headphone, jaket pendek dengan pengeras suara, meriam lengan berlayar ekualiser, ransel alat, celana pendek, ketat bergelombang suara, bot tebal. Dibuat dari gambar turnaround (depan, samping, belakang).
 from baju_tempur import *
-NAMA = "Chika"; VERSI = "1.0"
+NAMA = "Chika"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.58, kepala=.955, kaki=1.10, badan=.98, lengan=1.04, bahu=1.0, pinggul=1.04)
 EFEK = dict(utama="#ff6fb4", terang="#ffe0f2", kedua="#62d6ff", percik="#ffd0ec", inti="#ffffff")
 KULIT = "#fbdcca"; rad = math.radians
