@@ -1,5 +1,5 @@
 {
- "versi": "1.32.0",
+ "versi": "1.33.0",
  "model": [
   {
    "id": "prahara",
@@ -3196,9 +3196,10 @@
    "glb": "models/karakter/wira_macan_kumbang.glb",
    "glb_ringan": "models/karakter/wira_macan_kumbang_ringan.glb",
    "pratinjau": "models/karakter/wira_macan_kumbang.jpg",
-   "versi": "1.0",
+   "versi": "1.1",
    "tanggal": "2026-12-31",
-   "catatan": "v1.0 pendekar muda berjiwa macan kumbang, rancangan orisinal Nusantara (rompi batik kawung, kain parang, kelat bahu), gaya anime bergaris tepi, 45 tulang (jari, rambut, telinga, ekor, kain, liontin), kedip dan mulut, efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang, Lompat, Gigit, Jurus; dibuat dengan skill model-3d-anime"
+   "catatan": "v1.1 kepala lebih proporsional, hidung berbatang, wajah anime baru (mata lebar berpupil celah, taring); pendekar muda berjiwa macan kumbang, rancangan orisinal Nusantara (rompi batik kawung, kain parang, kelat bahu), gaya anime bergaris tepi, 45 tulang, kedip dan mulut, efek jurus; 8 klip: Diam, Jalan, Lari, Pukul, Tendang, Lompat, Gigit, Jurus; dibuat dengan skill model-3d-anime v1.3",
+   "wajah": "mata lebar, muka khusus, alis tegas, hidung tegas, mulut taring, pola cincin, sorot jendela, rona hidung"
   },
   {
    "id": "forklift",
@@ -3267,6 +3268,45 @@
    "tanggal": "2026-12-31",
    "catatan": "v1.2 (kepala lebih proporsional, hidung berbatang, poni terbelah) samurai berkatana dari gambar turnaround milik sendiri, gaya anime bergaris tepi dengan wajah anime baru, 60 tulang (jari, rambut kepang, lengan panjang, selendang, zirah, sarung), kedip dan mulut, efek petir dan naga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kilat, Naga_Kilat, Sarungkan. Putar Cabut_Pedang sebelum Tebas dan Sarungkan sebelum Diam; Tebasan_Kilat dan Naga_Kilat mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.2",
    "wajah": "mata anggun, muka oval, alis lurus, hidung mancung, mulut datar, pola kilat, sorot lonjong, rona lembut"
+  },
+  {
+   "id": "rasi",
+   "nama": "Rasi",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/rasi.glb",
+   "glb_ringan": "models/karakter/rasi_ringan.glb",
+   "pratinjau": "models/karakter/rasi.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 tokoh berambut perak dari gambar turnaround milik sendiri: kacamata hitam bulat, ikat kepala, jubah panjang bermotif rasi bintang, syal ungu, celana kargo, bot; gaya anime bergaris tepi, 46 tulang (jari, rambut, syal, kalung, liontin, jubah, kacamata), kedip dan mulut; 9 klip: Diam, Siaga, Jalan, Lari, Pukul, Tendang, Lompat, Benahi_Kacamata, Hujan_Bintang; dibuat dengan skill model-3d-anime v1.3",
+   "wajah": "mata tajam, muka khusus, alis lurus, hidung mancung, mulut senyum, pola bintang, sorot bulat, rona lembut"
+  },
+  {
+   "id": "puspa",
+   "nama": "Puspa",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/puspa.glb",
+   "glb_ringan": "models/karakter/puspa_ringan.glb",
+   "pratinjau": "models/karakter/puspa.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 pendekar berkepang empat dari gambar turnaround milik sendiri: haori peoni, obi catur, rok lipit, kaus kaki bunga, katana dengan liontin; gaya anime bergaris tepi, 53 tulang (jari, kepang, lengan haori, liontin, sarung), kedip dan mulut, efek kelopak bunga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kelopak, Tarian_Peoni, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Tarian_Peoni dan Sarungkan sebelum Diam; Tebasan_Kelopak mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.3",
+   "wajah": "mata bulat, muka hati, alis lembut, hidung kecil, mulut senyum, pola kelopak, sorot lonjong, rona lembut"
+  },
+  {
+   "id": "aurelia",
+   "nama": "Aurelia",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/aurelia.glb",
+   "glb_ringan": "models/karakter/aurelia_ringan.glb",
+   "pratinjau": "models/karakter/aurelia.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 ksatria berzirah perak dari gambar turnaround milik sendiri: sayap di bahu dan kepala, mahkota, rok biru emas, jubah putih dari bahu kiri, pedang panjang bersarung; gaya anime bergaris tepi, 52 tulang (jari, rambut, jubah, pelindung bahu, sarung), kedip dan mulut, efek sayap cahaya; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Sayap_Cahaya, Cahaya_Fajar dan Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.3",
+   "wajah": "mata tegas, muka khusus, alis tegas, hidung mancung, mulut datar, pola cincin, sorot ganda, rona lembut"
   }
  ]
 }

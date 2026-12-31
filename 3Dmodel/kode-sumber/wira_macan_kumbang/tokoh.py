@@ -2,7 +2,7 @@
 # rompi batik kawung emas, kain parang, kelat bahu, kalung taring, telinga dan ekor macan yang berayun.
 from alat import *
 import gerak as GR
-NAMA = "Wira Macan Kumbang"; VERSI = "1.0"
+NAMA = "Wira Macan Kumbang"; VERSI = "1.1"
 UKURAN = dict(tinggi=1.64, kepala=1.02, kaki=1.08, badan=1.02, lengan=1.04, bahu=1.05, pinggul=.98)
 EFEK = dict(utama="#ffb02e", terang="#ffe9a8", kedua="#8a5cf0", percik="#ffd75e", inti="#fff8e0")      # jurus: emas dan ungu malam
 Y_ROMPI = .885
@@ -33,7 +33,7 @@ def parang():
     for x in (-.40, -.25, -.10, .08, .22, .38): lipatan_gelap(K, [([(x, .80), (x + .010, .66), (x + .004, .48)], .012)], "#24100a", .40, "#180a06")
     return K.beku()
 def warna():
-    lukis.acak(5); wajah(kulit="#dca27c", iris="#f2b21e", pupil="celah", alis="#1b1730", tinggi_mata=.96, miring=5, iris_besar=1.04, bulu_mata=.62, alis_tebal=1.6, alis_miring=.12, mulut="taring", rona_pipi=.12, garis_mata="#171228", tanda=tanda)
+    lukis.acak(5); wajah(kulit="#e2ab84", iris="#f2b21e", iris_bawah="#ffe58a", mata="lebar", bentuk=(.0868, 2.65, .74, 1.2035), pupil="celah", pola="cincin", sorot="jendela", alis="#1b1730", alis_gaya="tegas", alis_tebal=1.25, alis_miring=.10, miring=5, hidung="tegas", mulut="taring", rona_pipi=.12, rona_gaya="hidung", garis_mata="#171228", tanda=tanda)
     warna_rambut("#2a2346", ujung="#8f63f2", y_ujung=1.285, lembut=.024, kilau="#9a8fdc", sorot="#372c60")
     cat_polos(baju="#17161f", dalam="#7a2b3f", celana="#242231", obi="#d8562a", obi_ujung="#e0a83a", emas="#e0a83a", kulit_alat="#4a2f26", sandal="#33231d", tali_sandal="#d8562a", bulu="#221c3a", bulu_dalam="#8f63f2", ekor="#221c3a", taring_putih="#f6ecd2", tali="#3a261e", permata="#8f63f2", cakar="#f0dcae")
     bahan("kilap", "emas", "permata", "cakar", "taring_putih"); pijar(permata=("#8f63f2", .55)); rona_tegak("celana", .24, .95, .70, 1.12)

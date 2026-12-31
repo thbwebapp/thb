@@ -5,7 +5,10 @@ def bagian(nama, V, T, N, W, warna, uv=None, tex="kain", garis=.0016, rapat=1.0,
     TK.B.append(dict(nama=nama, V=V, T=np.asarray(T), N=N, W=W / W.sum(1, keepdims=True), warna=warna, uv=uv, tex=tex, garis=garis, rapat=rapat, **x)); return TK.B[-1]
 def jaring(nama, J, W, warna, sudut=180, **x):
     """J = hasil helai/pipa/elip_jaring/putar_jaring/gabung; W = nama tulang, fungsi(V) -> bobot, atau larik"""
-    V, T, N, u = halusi(J, sudut); W = satu(len(V), W) if isinstance(W, str) else W(V) if callable(W) else W; return bagian(nama, V, T, N, W, warna, **x)
+    if x.get("uv2") is not None: J = (J[0], J[1], np.asarray(x.pop("uv2"), float)); x["uv2"] = True          # uv2 = koordinat (u, v) per titik untuk cat_fungsi (b["uvp"])
+    V, T, N, u = halusi(J, sudut); W = satu(len(V), W) if isinstance(W, str) else W(V) if callable(W) else W
+    if x.get("uv2") is True: x["uv2"] = u
+    return bagian(nama, V, T, N, W, warna, **x)
 def padat(nama, b, h, nt, W, warna, maks=None, **x):
     """b = bentuk SDF -> permukaan halus. h = kisi (m), nt = jumlah segitiga, maks = panjang sisi terbesar (isi .022 untuk bagian yang menekuk)"""
     V, T, N = sdf(b, h, nt, maks); W = satu(len(V), W) if isinstance(W, str) else W(V) if callable(W) else W; return bagian(nama, V, T, N, W, warna, **x)
@@ -64,9 +67,9 @@ rng = np.random.default_rng(7); CR = A(0, 1.366, -.010); RR = A(.1145, .1235, .1
 def bl(az, el, off=0.0):                                               # titik di atas kepala; az 0 = depan, + = kiri tokoh (+X)
     a, e = math.radians(az), math.radians(el); return CR + (RR + off) * A(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
 def luar(p): q = (p - (CR + A(0, min(0, p[1] - CR[1]), 0))) / RR ** 2; return q / np.linalg.norm(q)
-def rambut(nama, titik, w, d, n=12, m=7, garis=.0014, bobot_=None, acuan=luar, lipat=.4):
+def rambut(nama, titik, w, d, n=12, m=7, garis=.0014, bobot_=None, acuan=luar, lipat=.4, **x):
     """Satu helai besar. titik = jalur (pakai bl(az, el, off) untuk titik di kepala, lalu titik bebas (x, y, z)); w = daftar setengah lebar; d = daftar tebal; ujung lancip = nilai kecil di akhir."""
-    V, T, uv = helai(titik, w, d, acuan, n, m, lipat); V, T, N, _ = normal_halus(V, T); bagian(nama, V, T, N, (bobot_ or w_rambut)(V), "rambut", uv=uv, tex="rambut", garis=garis)
+    V, T, uv = helai(titik, w, d, acuan, n, m, lipat); V, T, N, _ = normal_halus(V, T); bagian(nama, V, T, N, (bobot_ or w_rambut)(V), "rambut", uv=uv, tex="rambut", garis=garis, **x)
 kep = lambda V: satu(len(V), "kepala")
 def w_rambut_panjang(V): tulang_rambut_panjang(); W = w_rambut(V); k = sst(V[:, 0], -.05, .05); return campur(W, bobot(len(V), rambut_ujung_kiri=k, rambut_ujung_kanan=1 - k), sst(-V[:, 1], -1.19, -1.03) * .92)
 def rambut_dasar(garis_rambut=(24, 16, -8, -30, -46, -50)):
@@ -217,3 +220,18 @@ def papan(nama, f, nu, nv, tebal, W, warna, sudut=40, garis=.0013, **x):
     if np.einsum("ij,ij->i", np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), M[T[:, 0]]).sum() < 0: T = T[:, ::-1]
     E1 = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); q = np.sort(E1, 1); _, iv, ct = np.unique(q, axis=0, return_inverse=True, return_counts=True); e = E1[ct[iv.ravel()] == 1]; T = np.concatenate([T, T[:, ::-1] + n0, np.stack([e[:, 1], e[:, 0], e[:, 0] + n0], 1), np.stack([e[:, 1], e[:, 0] + n0, e[:, 1] + n0], 1)])
     ar = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); T = T[ar > 1e-10]; uv = np.array(U + U, float); V2, T2, N, as_ = normal_halus(V, T, sudut); W = satu(len(V2), W) if isinstance(W, str) else W(V2) if callable(W) else W; return bagian(nama, V2, T2, N, W, warna, uv2=uv[as_], garis=garis, **x)
+
+def lembar(nama, G, tebal, W, warna, sudut=70, garis=.0015, **x):
+    """selembar kain tertutup (jubah, selendang, tudung) dari kisi titik G[baris, kolom, 3]; baris = atas ke bawah. b["uvp"] = (kolom 0-1, baris 0-1) + 2 pada baris untuk sisi balik. Sisi depan = arah normal kisi (dibalik dengan membalik urutan kolom)."""
+    G = np.asarray(G, float)
+    if RINGAN: G = G[::2] if len(G) % 2 and len(G) > 12 else G; G = G[:, ::2] if G.shape[1] % 2 and G.shape[1] > 16 else G
+    n, m = G.shape[:2]; P = G.reshape(-1, 3); T = kisi(n, m); _, _, N, _ = normal_halus(P, T); V = np.concatenate([P + N * tebal / 2, P - N * tebal / 2]); k = n * m; E1 = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); q = np.sort(E1, 1); _, iv, ct = np.unique(q, axis=0, return_inverse=True, return_counts=True); e = E1[ct[iv.ravel()] == 1]
+    T = np.concatenate([T, T[:, ::-1] + k, np.stack([e[:, 1], e[:, 0], e[:, 0] + k], 1), np.stack([e[:, 1], e[:, 0] + k, e[:, 1] + k], 1)]); u, v = np.meshgrid(np.linspace(0, 1, m), np.linspace(0, 1, n)); uv = np.stack([u.ravel(), v.ravel()], 1); return jaring(nama, (V, T, np.zeros((2 * k, 2))), W, warna, sudut, garis=garis, uv2=np.concatenate([uv, uv + [0, 2]]), **x)
+def keluarkan(p, f, g, n=40):
+    """geser titik p keluar dari bentuk f sampai berjarak g dari permukaannya (kain atau syal yang bersandar pada badan)"""
+    p = A(*p); E_ = np.eye(3) * 1e-3
+    for _ in range(n):
+        d = g - float(f(p[None])[0])
+        if d <= 1e-4: break
+        p = p + nrm(np.array([float(f((p + e)[None])[0] - f((p - e)[None])[0]) for e in E_])) * min(d, .006)
+    return p
