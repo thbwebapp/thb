@@ -1,5 +1,5 @@
 {
- "versi": "1.37.5",
+ "versi": "1.38.0",
  "model": [
   {
    "id": "prahara",
@@ -3743,6 +3743,69 @@
    "versi": "3.2",
    "tanggal": "2027-01-01",
    "catatan": "v3.2 nyata"
+  },
+  {
+   "id": "narumi_penabuh_badai",
+   "nama": "Narumi, Penabuh Badai",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/narumi_penabuh_badai.glb",
+   "glb_kostum": "models/karakter/narumi_penabuh_badai_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Ombak Biru",
+    "Malam Festival",
+    "Silat Guntur",
+    "Hoodie Studio",
+    "Batik Parade"
+   ],
+   "pratinjau": "models/karakter/narumi_penabuh_badai.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh orisinal untuk Simpul Semesta: penabuh gendang badai berambut hijau tua berujung krem, rompi festival, sepasang pemukul; 11 klip",
+   "wajah": "mata bulat, muka tegas, alis tegas, hidung bulat, mulut taring, pola bintang, sorot jendela, rona hidung"
+  },
+  {
+   "id": "rasi_penjelajah_bintang",
+   "nama": "Rasi, Penjelajah Bintang",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/rasi_penjelajah_bintang.glb",
+   "glb_kostum": "models/karakter/rasi_penjelajah_bintang_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Padang Pasir",
+    "Kutub Utara",
+    "Varsity Klub Peta",
+    "Batik Bintang Laut",
+    "Mantel Ekspedisi"
+   ],
+   "pratinjau": "models/karakter/rasi_penjelajah_bintang.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh orisinal untuk Simpul Semesta: juru peta berambut cokelat ikal, rompi kuning kunyit, syal toska, tas gulungan peta; 11 klip",
+   "wajah": "mata lebar, muka bulat, alis lembut, hidung bulat, mulut senyum, pola cincin, sorot ganda, rona lembut"
+  },
+  {
+   "id": "puspa_penari_selendang",
+   "nama": "Puspa, Penari Selendang",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/puspa_penari_selendang.glb",
+   "glb_kostum": "models/karakter/puspa_penari_selendang_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Merah Saga",
+    "Hijau Lontar",
+    "Seragam Sanggar",
+    "Baju Pesta Laut",
+    "Silat Melati"
+   ],
+   "pratinjau": "models/karakter/puspa_penari_selendang.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) tokoh orisinal untuk Simpul Semesta: penari bersanggul kamboja, baju biru laut, rok songket, dua selendang berayun; 11 klip",
+   "wajah": "mata anggun, muka hati, alis tegas, hidung kecil, mulut kecil, pola kelopak, sorot jendela, rona garis"
   }
  ]
 }
