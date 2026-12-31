@@ -15,9 +15,9 @@ def raster(U, T, IDX, BR, t0, n):
 def _jpg(im, q=88): f = io.BytesIO(); Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(f, "JPEG", quality=q, subsampling=0 if q > 86 else 2); return f.getvalue()
 def _ao(B, ns=56):
     from trimesh.ray.ray_pyembree import RayMeshIntersector
-    MV = np.concatenate([b["V"] for b in B]); o = np.cumsum([0] + [len(b["V"]) for b in B]); MT = np.concatenate([b["T"] + i for b, i in zip(B, o)]); MN = np.concatenate([b["N"] for b in B]); mesh = trimesh.Trimesh(MV, MT, process=False); R = RayMeshIntersector(mesh); hit = np.zeros(len(MV))
+    MV = np.concatenate([b["V"] for b in B]); o = np.cumsum([0] + [len(b["V"]) for b in B]); MT = np.concatenate([b["T"] + i for b, i in zip(B, o)]); MN = np.concatenate([b["N"] for b in B]); mesh = trimesh.Trimesh(MV, MT, process=False); R = RayMeshIntersector(mesh); hit = np.zeros(len(MV)); GT = np.concatenate([np.full(len(b["T"]), bool(b.get("gantung"))) for b in B]); GV = np.concatenate([np.full(len(b["V"]), bool(b.get("gantung"))) for b in B])          # gantung=True: benda berayun (kepang, liontin) tidak meninggalkan bayangan tetap di baju
     for i in range(ns):
-        u1, u2 = (i + .5) / ns, (i * .618034) % 1; r = math.sqrt(u1); loc = A(r * math.cos(TAU * u2), r * math.sin(TAU * u2), math.sqrt(1 - u1)); s = np.where(np.abs(MN[:, :1]) < .9, [[1, 0, 0]], [[0, 1, 0]]); s = np.cross(MN, s); s /= np.maximum(np.linalg.norm(s, axis=1, keepdims=True), 1e-9); bt = np.cross(MN, s); d = s * loc[0] + bt * loc[1] + MN * loc[2]; og = MV + MN * .0022; tr = R.intersects_first(og, d); ok = tr >= 0; D = np.full(len(MV), 9.0); c = mesh.triangles_center[tr[ok]]; D[ok] = np.linalg.norm(c - og[ok], axis=1); hit += np.clip(1 - D / .22, 0, 1) ** .6
+        u1, u2 = (i + .5) / ns, (i * .618034) % 1; r = math.sqrt(u1); loc = A(r * math.cos(TAU * u2), r * math.sin(TAU * u2), math.sqrt(1 - u1)); s = np.where(np.abs(MN[:, :1]) < .9, [[1, 0, 0]], [[0, 1, 0]]); s = np.cross(MN, s); s /= np.maximum(np.linalg.norm(s, axis=1, keepdims=True), 1e-9); bt = np.cross(MN, s); d = s * loc[0] + bt * loc[1] + MN * loc[2]; og = MV + MN * .0022; tr = R.intersects_first(og, d); ok = tr >= 0; D = np.full(len(MV), 9.0); c = mesh.triangles_center[tr[ok]]; D[ok] = np.linalg.norm(c - og[ok], axis=1); D[ok] = np.where(GT[tr[ok]] & ~GV[ok], 9.0, D[ok]); hit += np.clip(1 - D / .22, 0, 1) ** .6
     a = np.nan_to_num(1 - hit / ns, nan=.9)
     for b, i in zip(B, o): q = a[i:i + len(b["V"])]; b["ao"] = rapikan(q[:, None], b["T"], 2)[:, 0] if len(q) > 60 else q
 def _kelopak():
@@ -89,7 +89,7 @@ def rakit(lihat=None):
         V = b["V"]
         if b["nama"] in ("rambut_dasar", "kepang"): u = np.abs(((np.degrees(np.arctan2(V[:, 0], V[:, 2])) / 45) % 2) - 1) * .8 + .1; kol = 3
         else: u = np.clip(b["uv"][:, 0], .02, .98); kol = k % 8; k += 1
-        b["uv"] = np.stack([(kol + u) / 8, np.clip((y1 - V[:, 1]) / (y1 - y0), .003, .997)], 1)
+        b["uv"] = np.stack([(kol + u) / 8, np.clip((y1 - V[:, 1] - (b["naik_warna"](V) if b.get("naik_warna") else 0)) / (y1 - y0), .003, .997)], 1)
     _ao(B)
     AT = [b for b in B if b["tex"] == "kain" and b["warna"] in TK.LUKIS]; IDX = np.full((UK, UK), -1, np.int32); BR = np.zeros((UK, UK, 2), np.float32); base = np.full((UK, UK, 3), .5, np.float32); pij = np.zeros((UK, UK, 3), np.float32); isi = 0
     if AT:
