@@ -16,9 +16,17 @@ def lilit(nama, f, yf, lebar, g, tebal, warna, W, nt=64, c=(0, 0), garis=.0013, 
     if dari is not None: q = V[T]; f_ = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); T = T if (f_[nt * 4:nt * 6] * (q.mean(1) - A(c[0], q[..., 1].mean(), c[1]))[nt * 4:nt * 6]).sum() > 0 else T[:, ::-1]
     else: T = pal(V - V.mean(0), T)
     return jaring(nama, (V, T, np.zeros((len(V), 2))), W, warna, 60, garis=garis, uv2=np.stack([np.tile(th / TAU, 6), np.repeat([1, 1, .8, -.8, -1, -1], nt)], 1), **x)
-def tali_jalur(nama, f, Q, lebar, tebal, warna, W, g=.0010, n=40, garis=.0012, tutup=False, **x):
-    """tali kulit pipih yang menempel pada bentuk f menurut jalur titik Q (tali silang dada, tali bahu)"""
-    P = kurva(Q, n) if not tutup else np.asarray(Q, float); P = np.array([keluarkan(p, f, g) for p in P]); e = 1e-3; N = np.array([nrm(np.array([float(f((p + d)[None])[0] - f((p - d)[None])[0]) for d in np.eye(3) * e])) for p in P])
+def tempelkan(p, f, g, n=60):
+    """seperti keluarkan(), tetapi titik yang terlalu jauh juga ditarik masuk: hasilnya tepat berjarak g dari permukaan f"""
+    p = A(*p); E_ = np.eye(3) * 1e-3
+    for _ in range(n):
+        d = g - float(f(p[None])[0])
+        if abs(d) <= 1e-4: break
+        q = nrm(np.array([float(f((p + e)[None])[0] - f((p - e)[None])[0]) for e in E_])); p = p + q * max(-.012, min(.006, d * .9))
+    return p
+def tali_jalur(nama, f, Q, lebar, tebal, warna, W, g=.0010, n=40, garis=.0012, tutup=False, tempel=False, **x):
+    """tali kulit pipih yang menempel pada bentuk f menurut jalur titik Q (tali silang dada, tali bahu). tempel=True: titik yang melayang di luar ditarik ke permukaan (titik punggung cukup kira-kira)"""
+    P = kurva(Q, n) if not tutup else np.asarray(Q, float); P = np.array([(tempelkan if tempel else keluarkan)(p, f, g) for p in P]); e = 1e-3; N = np.array([nrm(np.array([float(f((p + d)[None])[0] - f((p - d)[None])[0]) for d in np.eye(3) * e])) for p in P])
     for _ in range(3): P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
     t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; s = np.cross(t, N); s /= np.linalg.norm(s, axis=1)[:, None]; pr = ((1, -.006), (1, tebal * .75), (.82, tebal), (-.82, tebal), (-1, tebal * .75), (-1, -.006)); V = np.concatenate([P + s * lebar / 2 * a + N * b for a, b in pr]); T = kisi(6, n); q = V[T]; f_ = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); k = slice(2 * (n - 1) * 2, 3 * (n - 1) * 2); T = T if (f_[k] * N[T[k][:, 0] % n]).sum() > 0 else T[:, ::-1]
     return jaring(nama, (V, T, np.zeros((len(V), 2))), W, warna, 60, garis=garis, uv2=np.stack([np.tile(np.linspace(0, 1, n), 6), np.repeat([p[0] for p in pr], n)], 1), **x)

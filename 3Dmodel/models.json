@@ -1,5 +1,5 @@
 {
- "versi": "1.34.0",
+ "versi": "1.35.0",
  "model": [
   {
    "id": "prahara",
@@ -3372,6 +3372,71 @@
    "tanggal": "2026-12-31",
    "catatan": "v1.0 pengembara dari gambar turnaround milik sendiri: rambut kuncir berujung perak, jubah hijau bertudung, kain krem di bahu kiri, bros sayap, selempang mustar, celana gembung, pedang bersarung berbalut; gaya anime bergaris tepi, 57 tulang, kedip dan mulut, efek elang angin; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Angin, Elang_Badai, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Elang_Badai dan Sarungkan sebelum Diam; Tebasan_Angin mulai dari sarung; dibuat dengan skill model-3d-anime v1.4",
    "wajah": "mata tajam, muka lancip, alis tegas, hidung tegas, mulut datar, pola polos, sorot jendela, rona lembut"
+  },
+  {
+   "id": "taka",
+   "nama": "Taka",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/taka.glb",
+   "glb_ringan": "models/karakter/taka_ringan.glb",
+   "pratinjau": "models/karakter/taka.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 pengelana pemanggil elang dari gambar turnaround milik sendiri: rambut pirang berbulu elang dan kepang kecil, rompi kulit, mantel bulu di bahu kiri, sarung tangan elang, pisau rimba bersarung, terompet tanduk; gaya anime bergaris tepi, 44 tulang, kedip dan mulut, efek elang padat yang terbang, hinggap di lengan, dan menyambar; 10 klip: Diam, Jalan, Lompat, Lari, Cabut_Pisau, Siaga_Pisau, Tebas, Panggil_Elang, Sambaran_Elang, Sarungkan. Putar Cabut_Pisau sebelum Siaga_Pisau, Tebas dan Sarungkan sebelum Diam; Panggil_Elang dan Sambaran_Elang tanpa pisau; dibuat dengan skill model-3d-anime v1.5",
+   "wajah": "mata lebar, muka khusus, alis tegas, hidung mancung, mulut miring, pola cincin, sorot lonjong, rona lembut"
+  },
+  {
+   "id": "yuna",
+   "nama": "Yuna",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/yuna.glb",
+   "glb_ringan": "models/karakter/yuna_ringan.glb",
+   "pratinjau": "models/karakter/yuna.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 penjaga lentera dari gambar turnaround milik sendiri: rambut hitam keunguan berponi rata, kimono merah putih, lengan lebar yang terlepas dari bahu, lonceng, lentera kertas, jimat, celana kembung; gaya anime bergaris tepi, 56 tulang, kedip dan mulut, efek jimat, kubah lentera, dan bangau kertas; 8 klip: Diam, Jalan, Lari, Lompat, Salam_Hormat, Lempar_Jimat, Lentera_Penjaga, Seribu_Bangau. Semua klip tanpa senjata; dibuat dengan skill model-3d-anime v1.5",
+   "wajah": "mata sayu, muka oval, alis lurus, hidung kecil, mulut datar, pola kelopak, sorot lonjong, rona lembut"
+  },
+  {
+   "id": "lin",
+   "nama": "Lin",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/lin.glb",
+   "glb_ringan": "models/karakter/lin_ringan.glb",
+   "pratinjau": "models/karakter/lin.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 petarung tongkat dari gambar turnaround milik sendiri: kuncir tinggi bergelang giok dan dua kepang, baju silang hijau bermotif bambu, celana kulot, balutan betis berpita, liontin giok, tongkat bambu di punggung; gaya anime bergaris tepi, 54 tulang, kedip dan mulut, efek angin daun dan bambu yang tumbuh; 11 klip: Diam, Jalan, Lompat, Lari, Cabut_Tongkat, Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu, Sarungkan_Tongkat. Putar Cabut_Tongkat sebelum Siaga_Tongkat, Pukulan_Tongkat, Putaran_Tongkat, Pusaran_Daun, Hutan_Bambu dan Sarungkan_Tongkat sebelum Diam; dibuat dengan skill model-3d-anime v1.5",
+   "wajah": "mata kucing, muka hati, alis tegas, hidung mancung, mulut senyum, pola polos, sorot jendela, rona lembut"
+  },
+  {
+   "id": "kaien",
+   "nama": "Kaien",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/kaien.glb",
+   "glb_ringan": "models/karakter/kaien_ringan.glb",
+   "pratinjau": "models/karakter/kaien.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 pendekar katana dari gambar turnaround milik sendiri: rambut merah marun terikat tali jerami, kimono hitam hangus satu lengan, pelindung bahu baja, perban, selempang jingga, jubah berujung bara, labu, sandal jerami, katana bersarung retakan lahar; gaya anime bergaris tepi, 53 tulang, kedip dan mulut, efek sabit lahar dan gunung api kecil; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Sabit_Lahar, Gunung_Meletus, Sarungkan. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, Gunung_Meletus dan Sarungkan sebelum Diam; Sabit_Lahar mulai dari sarung; lengan kanan mengikuti gambar tampak depan; dibuat dengan skill model-3d-anime v1.5",
+   "wajah": "mata tajam, muka khusus, alis tegas, hidung tegas, mulut miring, pola polos, sorot bulat, rona lembut"
+  },
+  {
+   "id": "selene",
+   "nama": "Selene",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/selene.glb",
+   "glb_ringan": "models/karakter/selene_ringan.glb",
+   "pratinjau": "models/karakter/selene.jpg",
+   "versi": "1.0",
+   "tanggal": "2026-12-31",
+   "catatan": "v1.0 pemanah bulan dari gambar turnaround milik sendiri: rambut perak panjang bergelombang dengan kepang mahkota, tanda sabit di dahi, gaun biru malam bersulam perak, selendang putih, jubah tembus pandang, tempat panah, bot zirah, busur perak yang talinya bergerak; gaya anime bergaris tepi, 61 tulang, kedip dan mulut, efek sabit bulan raksasa dan hujan panah cahaya; 7 klip: Diam, Jalan, Lari, Lompat, Tembak_Panah, Panah_Bulan, Hujan_Bintang. Semua klip memegang busur di tangan kiri; dibuat dengan skill model-3d-anime v1.5",
+   "wajah": "mata anggun, muka hati, alis lembut, hidung mancung, mulut senyum, pola polos, sorot ganda, rona lembut"
   }
  ]
 }

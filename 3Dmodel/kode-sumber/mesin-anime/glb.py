@@ -3,7 +3,7 @@ from dasar import *; from tulis import *; import efek; from muka import PIPIH
 def bahan_semua(g, TX):
     tk, tp, tw, tr = g.gambar(TX["kain"]), g.gambar(TX["pijar"]), g.gambar(TX["wajah"]), g.gambar(TX["rambut"]); M = {}
     M["kain"] = g.bahan("kain", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.86)
-    M["licin"] = g.bahan("licin", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.36); M["kilap"] = g.bahan("permata_logam", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.30, logam=.15); M["cahaya"] = g.bahan("cahaya", warna=(*linear(TK_CAHAYA[0]), 1), pijar=tuple(linear(TK_CAHAYA[0])), kasar=.6, kuat_pijar=1.6)
+    M["tipis"] = g.bahan("kain_tipis", warna=(1, 1, 1, .46), tex=tk, kasar=.70, blend=True); M["licin"] = g.bahan("licin", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.36); M["kilap"] = g.bahan("permata_logam", tex=tk, pijar=(1, 1, 1), tex_pijar=tp, kasar=.30, logam=.15); M["cahaya"] = g.bahan("cahaya", warna=(*linear(TK_CAHAYA[0]), 1), pijar=tuple(linear(TK_CAHAYA[0])), kasar=.6, kuat_pijar=1.6)
     M["wajah"] = g.bahan("kulit_wajah", warna=(PIPIH[0],) * 3 + (1,), tex=tw, pijar=(PIPIH[1],) * 3, tex_pijar=tw, kasar=.82); M["rambut"] = g.bahan("rambut", tex=tr, kasar=.62); M["bulu"] = g.bahan("bulu_mata", warna=(*linear(BULU[0]), 1), kasar=.8); M["mulut"] = g.bahan("mulut", kasar=.7); M["garis"] = g.bahan("garis_tepi", warna=(.008, .010, .026, 1), unlit=True, kasar=1); return M
 TK_CAHAYA, BULU = ["#ffd27a"], ["#18162a"]
 def tubuh(D, garis=True, nama="tokoh"):
@@ -65,4 +65,4 @@ def tulis_klip(g, H_, ixe):
         for e, i in ixe.items():
             if e in O: a, b, c = O[e]; a, c = a * g.skala, c * g.skala; jalur(i, "translation", a, 6e-4, "VEC3"); jalur(i, "rotation", b, 2e-3, "VEC4"); jalur(i, "scale", c, 2e-3, "VEC3")
             else: jalur(i, "scale", np.full((N, 3), efek.KECIL), 1, "VEC3")
-        g.anim.append(dict(name=nama, channels=ch, samplers=sm, **(dict(extras=dict(peralihan=True)) if nama in TK.PINDAH else {})))
+        g.anim.append(dict(name=nama, channels=ch, samplers=sm, **(lambda x: dict(extras=x) if x else {})({**({"peralihan": True} if nama in TK.PINDAH else {}), **(dict(zip(("maju", "jauh"), map(float, TK.PANDANG[nama]))) if nama in TK.PANDANG else {})})))

@@ -17,11 +17,14 @@ def fk_lengan(Wb, n, x):
     sd = -1 if n == "kanan" else 1; a, b, c, s, pu, h0, h1, h2 = x[:8]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); P_ = POS
     M = Wb @ M4(rb, P_[f"bahu_{n}"] - P_["badan"]); M = M @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, P_[f"lengan_atas_{n}"] - P_[f"bahu_{n}"]); M = M @ M4(R0 @ rx(-s) @ ry(-sd * pu) @ R0.T, P_[f"lengan_bawah_{n}"] - P_[f"lengan_atas_{n}"]); return M @ M4(R0 @ rx(-h0) @ ry(-sd * h1) @ rz(sd * h2) @ R0.T, P_[f"tangan_{n}"] - P_[f"lengan_bawah_{n}"])
 LO = np.array([-65, -48, -75, 4, -75, -16, -26, -16., -24]); HI = np.array([172, 115, 95, 140, 80, 16, 26, 16., 80]); NOM = np.array([50, 14, 12, 62, 0, 0, 0, 0.])
-def cari_tangan(Wb, n, p, R, x0, m0=55, jari=False, bebas=20, wy=12.0, wz=4.0, awal=False):
+def titik_siku(Wb, n, x):
+    """letak siku dunia untuk sudut lengan x"""
+    sd = -1 if n == "kanan" else 1; a, b, c = x[:3]; R0 = GR.R0[n]; rb = rz(sd * max(0, max(a - 90, b - 80)) * .22) @ ry(sd * -np.clip(a, -40, 100) * .10); M = Wb @ M4(rb, POS[f"bahu_{n}"] - POS["badan"]) @ M4(rb.T @ rx(-a) @ rz(sd * b) @ ry(-sd * c) @ R0.T, POS[f"lengan_atas_{n}"] - POS[f"bahu_{n}"]); return (M @ np.append(POS[f"lengan_bawah_{n}"] - POS[f"lengan_atas_{n}"], 1))[:3]
+def cari_tangan(Wb, n, p, R, x0, m0=55, jari=False, bebas=20, wy=12.0, wz=4.0, awal=False, siku=None):
     """sudut lengan (9 unsur; ke-9 = kemiringan alat) supaya titik genggam atau ujung jari di p dan searah R"""
     lo, hi = LO.copy(), HI.copy(); lo[8], hi[8] = (m0 - bebas, m0 + bebas) if not jari else (m0 - .01, m0 + .01); nom = np.r_[NOM, m0]; rl = (lambda x: rangka_jari(n)) if jari else (lambda x: rangka_lokal(n, x[8]))
-    def f(x): M = fk_lengan(Wb, n, x); Rl, c = rl(x); Q = M[:3, :3] @ Rl; return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (.02 if not awal else .001), (x - nom)[:8] * .006, [(x[8] - m0) * .022], x[5:8] * .03])
-    S = [x0] if not awal else [x0, nom, np.r_[95, 10, 10, 40, 0, 0, 0, 0, m0], np.r_[40, -10, 40, 90, 0, 0, 0, 0, m0], np.r_[120, 20, 0, 60, 0, 0, 0, 0, m0], np.r_[-30, 20, 40, 60, 0, 0, 0, 0, m0], np.r_[70, 60, 0, 100, 0, 0, 0, 0, m0]]
+    def f(x): M = fk_lengan(Wb, n, x); Rl, c = rl(x); Q = M[:3, :3] @ Rl; return np.concatenate([(M[:3, :3] @ c + M[:3, 3] - p) * 100, (Q[:, 1] - R[:, 1]) * wy, (Q[:, 2] - R[:, 2]) * wz, (x - x0) * (.02 if not awal else .001), (x - nom)[:8] * .006, [(x[8] - m0) * .022], x[5:8] * .03] + ([] if siku is None or siku[0] < 1e-3 else [(titik_siku(Wb, n, x) - siku[1]) * siku[0]]))          # siku = (berat, titik dunia): siku ditarik ke arah titik itu, misalnya ke samping atas saat meraih ke balik bahu
+    S = [x0] if not awal else [x0, nom, np.r_[95, 10, 10, 40, 0, 0, 0, 0, m0], np.r_[40, -10, 40, 90, 0, 0, 0, 0, m0], np.r_[120, 20, 0, 60, 0, 0, 0, 0, m0], np.r_[-30, 20, 40, 60, 0, 0, 0, 0, m0], np.r_[70, 60, 0, 100, 0, 0, 0, 0, m0], np.r_[150, 60, 0, 125, 0, 0, 0, 0, m0], np.r_[140, 40, 40, 125, 0, 0, 0, 0, m0]]
     r = min((least_squares(f, np.clip(s, lo + .005, hi - .005), bounds=(lo, hi), max_nfev=45, x_scale=30.0) for s in S), key=lambda r: r.cost); return r.x, float(np.linalg.norm(r.fun[:3]))
 def G(t, p, y, z, w=1.0): return (t, p, y, z, w)                          # kunci tangan: waktu, letak, arah ujung, arah muka, bobot 0-1
 def bing(y, tepi): y = nrm(A(*y)); z = A(*tepi); z = nrm(z - y * (z @ y)); return np.stack([np.cross(y, z), y, z], 1)
