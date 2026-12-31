@@ -1,5 +1,5 @@
 {
- "versi": "1.31.0",
+ "versi": "1.32.0",
  "model": [
   {
    "id": "prahara",
@@ -3263,10 +3263,10 @@
    "glb": "models/karakter/narumi.glb",
    "glb_ringan": "models/karakter/narumi_ringan.glb",
    "pratinjau": "models/karakter/narumi.jpg",
-   "versi": "1.1",
+   "versi": "1.2",
    "tanggal": "2026-12-31",
-   "catatan": "v1.1 samurai berkatana dari gambar turnaround milik sendiri, gaya anime bergaris tepi dengan wajah anime baru, 60 tulang (jari, rambut kepang, lengan panjang, selendang, zirah, sarung), kedip dan mulut, efek petir dan naga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kilat, Naga_Kilat, Sarungkan. Putar Cabut_Pedang sebelum Tebas dan Sarungkan sebelum Diam; Tebasan_Kilat dan Naga_Kilat mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.1",
-   "wajah": "mata anggun, muka khusus, alis lurus, mulut datar, pola kilat, sorot lonjong, rona lembut"
+   "catatan": "v1.2 (kepala lebih proporsional, hidung berbatang, poni terbelah) samurai berkatana dari gambar turnaround milik sendiri, gaya anime bergaris tepi dengan wajah anime baru, 60 tulang (jari, rambut kepang, lengan panjang, selendang, zirah, sarung), kedip dan mulut, efek petir dan naga; 9 klip: Diam, Jalan, Lari, Cabut_Pedang, Siaga_Pedang, Tebas, Tebasan_Kilat, Naga_Kilat, Sarungkan. Putar Cabut_Pedang sebelum Tebas dan Sarungkan sebelum Diam; Tebasan_Kilat dan Naga_Kilat mencabut dan menyarungkan sendiri; dibuat dengan skill model-3d-anime v1.2",
+   "wajah": "mata anggun, muka oval, alis lurus, hidung mancung, mulut datar, pola kilat, sorot lonjong, rona lembut"
   }
  ]
 }

@@ -1,7 +1,7 @@
 # muka.py - wajah anime: bentuk muka, mata, alis, hidung, mulut. Tiap tokoh memakai susunan yang berbeda.
 from dasar import *; import skia, hashlib
 import lukis as _L; from lukis import Kanvas, gelap, rgb, lerp, sst
-EX, EY = .0418, 1.3135                                                    # pusat mata (tubuh baku); mata kanan tokoh di x = -EX
+EX, EY = .0430, 1.3130                                                    # pusat mata (tubuh baku); mata kanan tokoh di x = -EX
 Y_MULUT = 1.2445
 # garis kelopak: u = -1 (dekat hidung) .. 1 (luar), v = -1 (bawah) .. 1 (atas); (atas, bawah, tinggi, lebar, iris, bulu)
 MATA = {
@@ -13,8 +13,11 @@ MATA = {
     "lebar":  ([(-.96, -.04), (-.82, .56), (-.42, .82), (.10, .88), (.60, .82), (.94, .48), (1.03, .10)], [(.94, -.26), (.68, -.80), (.26, -.94), (-.20, -.94), (-.62, -.80), (-.88, -.42), (-.96, -.04)], .96, .98, .92, .60),
     "tegas":  ([(-1.02, -.30), (-.72, .30), (-.26, .62), (.24, .72), (.70, .64), (1.02, .40), (1.10, .26)], [(1.00, .08), (.74, -.52), (.28, -.80), (-.24, -.82), (-.70, -.62), (-.92, -.42), (-1.02, -.30)], .76, 1.02, .84, .62),
 }
-# bentuk muka: setengah lebar pipi (m), pangkat atas dan bawah garis rahang (kecil = V, besar = kotak), naik dagu (m)
-MUKA = {"hati": (.0885, 1.45, .74, .014), "oval": (.0845, 1.70, .68, .010), "bulat": (.0910, 2.05, .58, .017), "lancip": (.0835, 1.30, .80, .006), "tegas": (.0870, 2.50, .62, .004)}
+# bentuk muka: setengah lebar pipi (m), pangkat atas dan bawah garis rahang, dagu (y terbawah). Pipi turun hampir tegak dari mata, baru melengkung ke dagu di sekitar mulut
+MUKA = {"hati": (.0890, 2.30, .78, 1.2100), "oval": (.0868, 2.60, .72, 1.2065), "bulat": (.0905, 2.50, .62, 1.2120), "lancip": (.0858, 2.12, .84, 1.2045), "tegas": (.0885, 3.30, .68, 1.2020)}
+# bentuk hidung: tonjolan ujung dari muka (m), setengah lebar cuping, mulai batang (y), setengah lebar batang, letak ujung (y), kelurusan batang (0 cekung - 1 lurus)
+HIDUNG = {"kecil": (.0098, .0058, 1.3000, .0040, 1.2800, .1), "mancung": (.0142, .0064, 1.3090, .0044, 1.2790, .8), "bulat": (.0088, .0078, 1.2970, .0054, 1.2795, .0), "tegas": (.0148, .0080, 1.3130, .0060, 1.2780, 1.0)}
+_HD = {"titik": "kecil", "garis": "mancung", "bayang": "bulat"}
 ALIS = {"lembut": ([0, .0030, .0046, .0030, -.0012], [.0008, .0020, .0022, .0015, .0002], 1.0), "lurus": ([0, .0010, .0018, .0014, -.0004], [.0020, .0027, .0026, .0018, .0003], .95), "tegas": ([-.0034, .0004, .0040, .0052, .0022], [.0026, .0034, .0032, .0020, .0002], 1.05), "pendek": ([0, .0010, .0014, .0010, 0], [.0014, .0046, .0050, .0044, .0012], .42), "cemas": ([.0036, .0034, .0018, -.0014, -.0050], [.0018, .0024, .0022, .0014, .0002], .95)}
 PIPIH = (.80, .235)                                                       # kulit: bagian yang diterangi lampu, bagian yang menyala sendiri (wajah anime rata, tidak kelabu)
 _li = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); _sr = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
@@ -24,7 +27,7 @@ def kulit_rata(c):
 def acak_wajah(nama):
     """susunan wajah dari nama tokoh: nama berbeda = wajah berbeda; pakai sebagai titik awal, lalu sesuaikan dengan sifat tokoh"""
     b = hashlib.sha256(nama.encode()).digest(); p = lambda i, L: L[b[i] % len(L)]
-    return dict(mata=p(0, ["bulat", "sayu", "tajam", "anggun", "kucing"]), bentuk=p(1, ["hati", "oval", "bulat", "lancip"]), alis_gaya=p(2, ["lembut", "lurus", "tegas", "cemas", "pendek"]), pola=p(3, [None, "cincin", "bintang", "kelopak", None]), sorot=p(4, ["bulat", "lonjong", "jendela", "ganda"]), mulut=p(5, ["senyum", "datar", "kecil", "kucing", "miring"]), rona_gaya=p(6, ["lembut", "garis", "hidung", "lembut"]), hidung=p(7, ["titik", "garis", "bayang"]), jarak_mata=1 + (b[8] / 255 - .5) * .08, tinggi_mata=1 + (b[9] / 255 - .5) * .14)
+    return dict(mata=p(0, ["bulat", "sayu", "tajam", "anggun", "kucing"]), bentuk=p(1, ["hati", "oval", "bulat", "lancip"]), alis_gaya=p(2, ["lembut", "lurus", "tegas", "cemas", "pendek"]), pola=p(3, [None, "cincin", "bintang", "kelopak", None]), sorot=p(4, ["bulat", "lonjong", "jendela", "ganda"]), mulut=p(5, ["senyum", "datar", "kecil", "kucing", "miring"]), rona_gaya=p(6, ["lembut", "garis", "hidung", "lembut"]), hidung=p(7, ["kecil", "mancung", "bulat"]), jarak_mata=1 + (b[8] / 255 - .5) * .08, tinggi_mata=1 + (b[9] / 255 - .5) * .14)
 def _kur(m, L):
     g = TK.WAJAH; a, h = .0256 * g["lebar"], .0202 * g["tinggi"]; r = math.radians(g["miring"]); O = []
     for u, v in L: x, y = u * a, v * h; x, y = x * math.cos(r) - y * math.sin(r) * .5, y + x * math.sin(r); O.append(((-1 if m == 0 else 1) * (EX * g["jarak_mata"] + x), EY + g["naik_mata"] + y))
@@ -32,19 +35,20 @@ def _kur(m, L):
 def garis_mata_(m, n=26):
     """(kelopak atas, kelopak bawah) dalam meter dari hidung ke luar"""
     s = MATA[TK.WAJAH["mata"]]; q = lambda L: lengkung(np.array([[*p, 0] for p in _kur(m, L)]), n)[:, :2]; return q(s[0]), q(s[1])[::-1]
-def wajah(kulit="#fdebe0", iris="#2b9fa0", mata=None, bentuk="hati", pupil="bulat", pola=None, sorot="bulat", alis="#2a2a4a", alis_gaya=None, alis_tebal=1.0, alis_miring=0.0, tinggi_mata=1.0, lebar_mata=1.0, jarak_mata=1.0, naik_mata=0.0, miring=0, iris_besar=1.0, iris_bawah=None, bulu_mata=1.0, mulut="senyum", bibir=None, hidung="titik", rona_pipi=.38, rona_gaya="lembut", bayang_poni=.45, tanda=None, garis_mata="#18162a", nama=None):
+def wajah(kulit="#fdebe0", iris="#2b9fa0", mata=None, bentuk="hati", pupil="bulat", pola=None, sorot="bulat", alis="#2a2a4a", alis_gaya=None, alis_tebal=1.0, alis_miring=0.0, tinggi_mata=1.0, lebar_mata=1.0, jarak_mata=1.0, naik_mata=0.0, miring=0, iris_besar=1.0, iris_bawah=None, bulu_mata=1.0, mulut="senyum", bibir=None, hidung="kecil", rona_pipi=.38, rona_gaya="lembut", bayang_poni=.45, tanda=None, garis_mata="#18162a", nama=None):
     """Wajah anime; ubah susunannya untuk tiap tokoh (lihat references/wajah.md).
     mata: bulat | sayu | tajam | anggun | kucing | lebar | tegas; bentuk (muka): hati | oval | bulat | lancip | tegas; pupil: bulat | celah | tanpa; pola iris: None | bintang | kelopak | cincin | kilat | hati; sorot: bulat | lonjong | jendela | ganda
-    alis_gaya: lembut | lurus | tegas | pendek | cemas; mulut: senyum | datar | kecil | kucing | miring | taring | cemberut | None (tertutup topeng); hidung: titik | garis | bayang | None; rona_gaya: lembut | garis | hidung; iris_bawah = warna pantulan bawah iris
+    alis_gaya: lembut | lurus | tegas | pendek | cemas; mulut: senyum | datar | kecil | kucing | miring | taring | cemberut | None (tertutup topeng); hidung: kecil | mancung | bulat | tegas | None; rona_gaya: lembut | garis | hidung; iris_bawah = warna pantulan bawah iris
     tanda = fungsi(K) untuk tahi lalat, sisik, bekas luka, cat wajah (meter: mata x=+-.042 y=1.3135, mulut y=1.2445)."""
-    mata = mata or ("tegas" if bulu_mata <= .6 else "bulat"); alis_gaya = alis_gaya or ("tegas" if alis_tebal > 1.3 else "lembut"); hidung = {True: "titik", False: None}.get(hidung, hidung) if isinstance(hidung, bool) else hidung; st = MATA[mata]
-    g = TK.WAJAH = dict(mata=mata, bentuk=bentuk, tinggi=tinggi_mata * st[2], lebar=lebar_mata * st[3], jarak_mata=jarak_mata, naik_mata=naik_mata, miring=miring, mulut=mulut, kulit=kulit, garis_mata=garis_mata, hidung=hidung, ringkas=f"mata {mata}, muka {bentuk if isinstance(bentuk, str) else 'khusus'}, alis {alis_gaya}, mulut {mulut or 'topeng'}, pola {pola or 'polos'}, sorot {sorot}, rona {rona_gaya}")
+    mata = mata or ("tegas" if bulu_mata <= .6 else "bulat"); alis_gaya = alis_gaya or ("tegas" if alis_tebal > 1.3 else "lembut"); hidung = {True: "kecil", False: None}.get(hidung, hidung) if isinstance(hidung, bool) else _HD.get(hidung, hidung); st = MATA[mata]
+    g = TK.WAJAH = dict(mata=mata, bentuk=bentuk, tinggi=tinggi_mata * st[2], lebar=lebar_mata * st[3], jarak_mata=jarak_mata, naik_mata=naik_mata, miring=miring, mulut=mulut, kulit=kulit, garis_mata=garis_mata, hidung=hidung, ringkas=f"mata {mata}, muka {bentuk if isinstance(bentuk, str) else 'khusus'}, alis {alis_gaya}, hidung {hidung or 'topeng'}, mulut {mulut or 'topeng'}, pola {pola or 'polos'}, sorot {sorot}, rona {rona_gaya}")
     K = Kanvas(-.13, .13, 1.155, 1.435, 3900); K.dasar([(1.44, kulit), (1.30, kulit), (1.20, gelap(kulit, .995, ("#f2a48c", .05)))]); c = K.c[0]; gk = gelap(kulit, .80, ("#c8604c", .28)); hangat = gelap(kulit, .90, ("#e07a6c", .22)); bl_ = st[5] * bulu_mata
     G = lambda q0, q1, st_, a=1.0, blur=0: (lambda p: (p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur)) if blur else None, p)[1])(skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([skia.Point(*map(float, q0)), skia.Point(*map(float, q1))], [skia.Color4f(*rgb(w), a_ * a).toColor() for _, w, a_ in st_], [t for t, _, _ in st_])))
     if bayang_poni: K.bidang([(-.105, 1.44), (.105, 1.44), (.098, 1.358), (.060, 1.352), (.046, 1.340), (.020, 1.349), (0, 1.338), (-.020, 1.349), (-.046, 1.340), (-.060, 1.352), (-.098, 1.358)], gelap(kulit, .93, ("#d9788a", .20)), bayang_poni, blur=.0030)
-    dg = 1.196 + (MUKA[bentuk] if isinstance(bentuk, str) else bentuk)[3]
+    M_ = MUKA[bentuk] if isinstance(bentuk, str) else bentuk; dg = M_[3]; yj = lambda x: Y_PIPI - (Y_PIPI - dg) * (1 - np.clip(np.abs(x) / M_[0], 0, 1) ** (1 / M_[2])) ** (1 / M_[1])          # garis rahang: y pada jarak x dari tengah
     if mulut:                                                             # bayangan dagu di leher: tegas di atas, habis ke bawah
-        q = [(-.14, dg + .012), (-.056, dg + .012), (-.024, dg - .001), (0, dg - .004), (.024, dg - .001), (.056, dg + .012), (.14, dg + .012)]; c.save(); c.clipPath(K.jalur(np.concatenate([lengkung(np.array([[*p, 0] for p in q]), 60)[:, :2], [(.14, 1.14), (-.14, 1.14)]]), True), doAntiAlias=True); w_ = gelap(kulit, .84, ("#c8586c", .20)); c.drawPaint(G((0, dg + .010), (0, dg - .046), [(0, w_, .80), (.45, w_, .62), (1, w_, 0)])); c.restore()
+        q = [(x, 1.2372 if abs(x) > .1 else float(yj(min(abs(x), .047))) - .0012) for x in (-.14, -.105, -.085, -.047, -.036, -.024, -.012, 0, .012, .024, .036, .047, .085, .105, .14)]; c.save(); c.clipPath(K.jalur(np.concatenate([lengkung(np.array([[*p, 0] for p in q]), 90)[:, :2], [(.14, 1.14), (-.14, 1.14)]]), True), doAntiAlias=True); w_ = gelap(kulit, .84, ("#c8586c", .20)); c.drawPaint(G((0, dg + .010), (0, dg - .046), [(0, w_, .80), (.45, w_, .62), (1, w_, 0)])); c.restore()
+        xs = np.concatenate([np.linspace(-M_[0] * .97, -.010, 30), np.linspace(.010, M_[0] * .97, 30)]); [K.garis([(x, float(yj(x)) + .0004) for x in xs[k:k + 30]], [.0078] * 30, w_, .62, blur=.0026) for k in (0, 30)]                      # tepi rahang ikut meredup, menyatu dengan bayangan di bawahnya
     for sd in (-1, 1):                                                    # rona pipi
         x, y = sd * (.0600 * (.5 + .5 * jarak_mata)), 1.2800 + (.012 if not mulut else 0); rona_pipi and c.drawOval(skia.Rect.MakeXYWH(x - .0190, y - .0062, .0380, .0135), K.cat("#ff8f8a", rona_pipi, None, .0058))
         if rona_pipi and rona_gaya == "garis":
@@ -88,10 +92,11 @@ def wajah(kulit="#fdebe0", iris="#2b9fa0", mata=None, bentuk="hati", pupil="bula
             for q in (.80, .90): i = int(q * (len(Q) - 1)); K.garis([Q[i], Q[i] + A(s * .0016, -.0030 * bl_)], [.0009, .0001], garis_mata, .85, False)
         v_, tl, pj = ALIS[alis_gaya]; hx = np.linspace(-.86, 1.14, 5) * pj * .0225 + (.004 if alis_gaya == "pendek" else 0); yy = EY + naik_mata + h_ * .55 + .0225; K.garis([(s * (EX * jarak_mata + a), yy + b * 1.0 + alis_miring * a * .55) for a, b in zip(hx, v_)], [q * alis_tebal for q in tl], alis, 1)
     if hidung and mulut:
-        if hidung == "titik": K.bidang([(.0004, 1.2800), (.0030, 1.2778), (.0006, 1.2768)], gk, .78, False)
-        elif hidung == "garis": K.garis([(.0016, 1.2866), (.0030, 1.2806), (.0006, 1.2782)], [.0001, .0010, .0002], gk, .85)
-        elif hidung == "bayang": c.drawOval(skia.Rect.MakeXYWH(-.0036, 1.2752, .0072, .0030), K.cat(gk, .50, None, .0007))
-        c.drawOval(skia.Rect.MakeXYWH(-.0014, 1.2826, .0022, .0028), K.cat("#ffffff", .75, None, .0005))
+        # hidung: sisi teduh yang lembut, bayangan kecil di bawah ujung, dua lubang samar, dan kilau di batang serta ujung
+        tn, cp, yh, bt, yu, _ = HIDUNG[hidung]; hl = gelap(kulit, .93, ("#d8705c", .16)); K.bidang([(bt * .9, yh - .004), (bt * 1.3, yu + .008), (cp * .95, yu - .0005), (cp * .55, yu - .0050), (0, yu - .0052), (bt * .5, yu + .004)], hl, .60 if hidung in ("mancung", "tegas") else .42, blur=.0016)
+        K.bidang([(-cp * .62, yu - .0044), (-cp * .20, yu - .0058), (0, yu - .0052), (cp * .20, yu - .0058), (cp * .62, yu - .0044), (cp * .30, yu - .0078), (0, yu - .0086), (-cp * .30, yu - .0078)], gelap(kulit, .82, ("#b84a4a", .26)), .72, blur=.0006)
+        for sd in (-1, 1): K.garis([(sd * cp * .30, yu - .0056), (sd * cp * .62, yu - .0048), (sd * cp * .86, yu - .0030)], [.0002, .0010, .0002], gelap(kulit, .55, ("#8a2a30", .38)), .62)
+        c.drawOval(skia.Rect.MakeXYWH(-bt * .62, yu + .0050, bt * .95, max(.004, yh - yu - .012)), K.cat("#ffffff", .30, None, .0011)); c.drawOval(skia.Rect.MakeXYWH(-.0018, yu - .0006, .0026, .0028), K.cat("#ffffff", .85, None, .0005))
     if mulut:
         y0 = Y_MULUT; ml = gelap(kulit, .42, ("#8a2436", .50)); lb = dict(kecil=.0056, kucing=.0088, miring=.0095, datar=.0082).get(mulut, .0108); q = np.linspace(-1, 1, 15)
         if bibir: K.bidang([(-lb * .9, y0), (-lb * .3, y0 + .0024), (0, y0 + .0014), (lb * .3, y0 + .0024), (lb * .9, y0), (lb * .4, y0 - .0034), (-lb * .4, y0 - .0034)], bibir, .42, blur=.0007)
@@ -102,15 +107,35 @@ def wajah(kulit="#fdebe0", iris="#2b9fa0", mata=None, bentuk="hati", pupil="bula
     else: K.bidang([(-.075, 1.245), (.075, 1.245), (.05, 1.17), (-.05, 1.17)], gelap(kulit, .86, ("#c8705c", .18)), .55, blur=.006)
     tanda and tanda(K); g["K"] = K; d_, e_ = kulit_rata(kulit); TK.POLOS.setdefault("kulit_tubuh", "#%02x%02x%02x" % tuple(int(round(x * 255)) for x in d_)); TK.PIJAR.setdefault("kulit_tubuh", tuple(e_)); return K
 # ---------------------------------------------------------------- bentuk kepala
+Y_PIPI = 1.3020
+def _irisan():
+    """kepala sebagai tumpukan irisan mendatar: lebar, depan, belakang, letak terlebar, kepersegian. Garis samping mengikuti wajah anime: dahi - lekuk pangkal hidung - bibir - dagu; rahang naik ke telinga"""
+    from scipy.interpolate import PchipInterpolator as PI; bt = TK.WAJAH.get("bentuk", "hati"); W, p, q, yd = MUKA[bt] if isinstance(bt, str) else bt; g = yd - 1.2065; el = lambda y: np.sqrt(np.maximum(1 - ((y - 1.365) / .110) ** 2, 0)); ya = np.linspace(1.365, 1.4749, 24)
+    yw = np.concatenate([yd + (Y_PIPI - yd) * np.array([.004, .02, .05, .09, .14, .20, .28, .38, .50, .62, .75, .88, 1.0]), [1.318, 1.335, 1.350], ya]); s = np.clip((Y_PIPI - yw[:13]) / (Y_PIPI - yd), 0, 1); w = np.concatenate([W * (1 - s ** p) ** q, [W + (.1005 - W) * .16, W + (.1005 - W) * .52, W + (.1005 - W) * .86], .101 * el(ya) + 1e-4])
+    dp = [(yd, .0660), (yd + .0025, .0765), (yd + .0065, .0828), (yd + .0125, .0850), (1.2255 + g * .7, .0838), (1.2320 + g * .4, .0832), (1.2385, .0868), (1.2445, .0880), (1.2500, .0884), (1.2570, .0868), (1.2680, .0872), (1.2800, .0882), (1.2950, .0886), (1.3090, .0884), (1.3230, .0915), (1.3380, .0962), (1.3520, .0990)]
+    bl = [(yd, .0480), (yd + .006, .0330), (yd + .013, .0100), (1.2290 + g * .5, -.0160), (1.2420, -.0380), (1.2600, -.0640), (1.2850, -.0910), (1.3150, -.1110), (1.3420, -.1220)]
+    zm = [(yd, .0560), (yd + .010, .0460), (yd + .022, .0260), (1.2445, .0080), (1.2650, -.0020), (1.3020, -.0080), (1.3400, -.0115), (1.4750, -.0120)]; nn = [(yd, 2.0), (1.2300, 2.10), (1.2600, 2.30), (1.2950, 2.45), (1.3250, 2.35), (1.3600, 2.05), (1.4750, 2.0)]
+    S = lambda L, atas=None: PI(*zip(*(L + ([] if atas is None else [(y, -.012 + atas * .114 * float(el(y)) + atas * 1e-4) for y in ya])))); return yd, PI(yw, w), S(dp, 1), S(bl, -1), S(zm), S(nn)
 def bentuk_kepala():
-    """tengkorak bergaya anime menurut TK.WAJAH['bentuk']: pipi penuh, dagu kecil dan naik, hidung hanya titik"""
-    import bagian as B; bt = TK.WAJAH.get("bentuk", "hati"); W, p, q, nk = MUKA.get(bt, bt) if isinstance(bt, str) else bt; f0 = elips(B.C0, (.101, .110, .114)).atau(elips((0, 1.283, .016), (.079, .080, .078)), .05).atau(elips((0, 1.216, .052), (.030, .022, .030)), .045).atau(elips((0, 1.345, .058), (.072, .050, .036)), .04)
-    lift = lambda y: nk * sst(-y, -1.262, -1.200 - nk); Y = np.linspace(1.18, 1.36, 91); X, Z = np.meshgrid(np.linspace(0, .12, 121), np.linspace(-.05, .10, 31), indexing="ij"); w0 = np.array([(lambda m: X[m].max() if m.any() else 0)(f0(np.stack([X, np.full_like(X, y - lift(y)), Z], -1)) < 0) for y in Y])
-    yb = Y[np.argmax(w0 > .006)]; Y0 = 1.302; t = np.clip((Y0 - Y) / (Y0 - yb), 0, .97); tuju = W * (1 - t ** p) ** q; ki = sst(Y, 1.302, 1.350); s_ = np.where(w0 > .006, tuju / np.maximum(w0, .006), 1) * (1 - ki) + ki; s_[Y < yb + .004] = s_[np.argmax(Y >= yb + .004)]; s_ = np.clip(s_, .35, 1.2); from scipy.ndimage import gaussian_filter1d; s_ = gaussian_filter1d(s_, 1.6, mode="nearest")
-    def f(P): y = P[..., 1]; s = np.interp(y, Y, s_); return f0(np.stack([P[..., 0] / s, y - lift(y), P[..., 2]], -1)) * np.minimum(s, 1)
-    k = Bentuk(f, f0.lo - A(.01, .01, .01), f0.hi + A(.01, .01, .01)).atau(elips((0, 1.2800, .0985), (.0026, .0034, .0060)), .011)
-    for sd in (-1, 1): k = k.atau(elips((sd * .098, 1.308, -.026), (.010, .024, .017), (0, sd * 18, sd * -8)), .008).kurang(elips((sd * .110, 1.309, -.019), (.008, .015, .010)))
+    """kepala anime yang proporsional menurut TK.WAJAH: tengkorak bulat, pipi penuh, rahang melengkung ke dagu kecil, hidung berbatang, bibir tipis, telinga berlekuk"""
+    yd, fw, fd, fb, fz, fn = _irisan(); Y = np.linspace(yd, 1.4749, 700); tb = [f(Y) for f in (fw, fd, fb, fz, fn)]
+    def f(P):
+        y = np.clip(P[..., 1], yd, 1.4749); w, d, b, z, n = (np.interp(y, Y, t) for t in tb); X = np.abs(P[..., 0]); dz = P[..., 2] - z; a = np.where(dz > 0, d - z, z - b); rho = np.hypot(X, dz); q = np.maximum(((X / w) ** n + (np.abs(dz) / a) ** n) ** (1 / n), 1e-6)
+        r = np.where(rho < 1e-6, -np.minimum(w, a), rho * (1 - 1 / q)); sudut = np.exp(-((X - .062) / .026) ** 2) * sst(P[..., 2], .02, .06); r = r + sudut * (.0030 * np.exp(-((P[..., 1] - 1.3200) / .0125) ** 2) - .0014 * np.exp(-((P[..., 1] - 1.2800) / .0140) ** 2))                # lekuk di sisi mata, pipi sedikit menonjol: garis tiga-perempat khas anime
+        return np.maximum(r * .85, np.maximum(yd - P[..., 1], P[..., 1] - 1.4749))
+    tn, cp, yh, bt, yu, lr = HIDUNG[TK.WAJAH.get("hidung") or "kecil"]; from scipy.interpolate import PchipInterpolator as PI; lh = yh - yu
+    ty = PI([yu - .0092, yu - .0070, yu - .0046, yu - .0022, yu, yu + lh * .12, yu + lh * .32, yu + lh * .62, yh], tn * A(0, .06, .44, .88, 1.0, .94, .60 + .12 * lr, .20 + .16 * lr, 0)); Yh = np.linspace(yu - .0092, yh, 160); Th = ty(Yh); Lh = np.interp(Yh, [yu - .009, yu - .002, yu + .004, yh], [cp * .95, cp * .80, bt * 1.05, bt * 1.25])
+    def hidung(P):
+        x, y = np.abs(P[..., 0]), P[..., 1]; h = np.interp(y, Yh, Th, left=0, right=0) * np.exp(-(x / np.interp(y, Yh, Lh)) ** 1.7); c = tn * .34 * np.exp(-((x - cp * .80) / (cp * .42)) ** 2 - ((y - yu + .0022) / .0032) ** 2)                            # batang dan ujung, lalu cuping
+        return np.maximum(h, c) + .35 * np.minimum(h, c)
+    g = f; k = Bentuk(lambda P: g(P) - hidung(P) * sst(P[..., 2], .040, .070), A(-.112, yd - .004, -.135), A(.112, 1.480, .116))
+    k = k.atau(elips((0, 1.2470, .0872), (.0125, .0026, .0030)), .0040).atau(elips((0, 1.2412, .0862), (.0100, .0027, .0032)), .0040)
+    for sd in (-1, 1):                                                    # telinga: daun, cekungan, lipatan dalam, cuping
+        ar = (0, sd * 24, sd * -7); k = k.atau(elips((sd * .0955, 1.3030, -.0270), (.0070, .0245, .0165), ar), .006).kurang(elips((sd * .1045, 1.3050, -.0225), (.0060, .0165, .0100), ar)).atau(elips((sd * .0985, 1.3010, -.0265), (.0030, .0110, .0035), ar), .0025).atau(elips((sd * .0930, 1.2820, -.0190), (.0050, .0070, .0070)), .004)
     return k
+def bawah_rahang(c):
+    """segitiga di bawah rahang dan leher (dicat dari kolom tepi tekstur, supaya bayangannya bersih sampai garis rahang)"""
+    yd, _, _, _, fz, _ = _irisan(); y = np.clip(c[:, 1], yd, 1.25); return (c[:, 2] < -.004) | ((c[:, 1] < 1.2380) & (c[:, 2] < fz(y) + .003)) | (c[:, 1] < yd + .0006)
 def normal_wajah(V, N):
-    """normal dibulatkan supaya cahaya jatuh rata di muka (tanpa bayangan kelabu di hidung dan pipi)"""
-    n = (V - A(0, 1.300, -.030)) / A(.10, .16, .13) ** 2; n /= np.linalg.norm(n, axis=1)[:, None]; w = (.82 * sst(V[:, 2], .000, .050) * sst(V[:, 1], 1.205, 1.235))[:, None]; n = N * (1 - w) + n * w; return n / np.linalg.norm(n, axis=1)[:, None]
+    """normal dibulatkan supaya cahaya jatuh rata di muka; hidung dan bibir tetap menyimpan sedikit volumenya"""
+    n = (V - A(0, 1.300, -.030)) / A(.10, .16, .13) ** 2; n /= np.linalg.norm(n, axis=1)[:, None]; hd = np.exp(-(V[:, 0] / .010) ** 2) * sst(V[:, 1], 1.268, 1.276) * sst(-V[:, 1], -1.312, -1.296); w = (.84 * sst(V[:, 2], .000, .050) * sst(V[:, 1], 1.212, 1.232) * (1 - .45 * hd))[:, None]; n = N * (1 - w) + n * w; return n / np.linalg.norm(n, axis=1)[:, None]
