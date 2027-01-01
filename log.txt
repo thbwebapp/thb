@@ -1,0 +1,16 @@
+01-01 12:20:18.073  4102  4102 D Capacitor: Starting BridgeActivity
+01-01 12:20:51.779   226   226 I lowmemorykiller: lmkd data connection established
+01-01 12:20:51.827   226   226 I lowmemorykiller: Wakeup counter is reset from 22 to 0
+01-01 12:20:51.827   226   226 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 12:20:51.827   226   226 I lowmemorykiller: Properties reinitilized
+01-01 12:20:51.827  4614  4614 I lowmemorykiller: lmkd updated properties successfully
+01-01 12:20:51.827   226   226 I lowmemorykiller: lmkd data connection dropped
+01-01 12:20:51.827   226   226 I lowmemorykiller: closing lmkd data connection
+01-01 12:21:26.683   667  2304 I ActivityManager: Process com.google.android.googlequicksearchbox:search (pid 1935) has died: cch+5 CEM 
+01-01 12:23:32.988   226   226 I lowmemorykiller: lmkd data connection established
+01-01 12:23:33.061   226   226 I lowmemorykiller: Wakeup counter is reset from 22 to 0
+01-01 12:23:33.061   226   226 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 12:23:33.061   226   226 I lowmemorykiller: Properties reinitilized
+01-01 12:23:33.064  5284  5284 I lowmemorykiller: lmkd updated properties successfully
+01-01 12:23:33.064   226   226 I lowmemorykiller: lmkd data connection dropped
+01-01 12:23:33.064   226   226 I lowmemorykiller: closing lmkd data connection
