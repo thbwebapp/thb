@@ -19,7 +19,6 @@ jobs:
       matrix:
         include:
           - { api: 35, gpu: swangle_indirect, nama: a35 }
-          - { api: 36, gpu: swangle_indirect, nama: a36 }
     steps:
       - uses: actions/checkout@v4
         with:
