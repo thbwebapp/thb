@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## 1.0.3 (1 Januari 2027)
+- Tingkat musuh di cerita naik lebih landai, dan serangan bos dikurangi lagi.
+- Setiap kali regu kalah, musuh di bab itu melemah lebih banyak (serangan 20%, nyawa 10%, sampai 8 kali). Di versi 1.0.2, sebagian karakter bisa kalah berkali-kali di bab 7 dan 8 tanpa kemajuan.
+- Memori grafis dilepas saat pindah dunia dan saat melihat banyak karakter. Sebelumnya terus bertambah, sehingga HP bisa menutup game sendiri.
+
 ## 1.0.2 (1 Januari 2027)
 - Bos lebih ringan: nyawa dan serangannya dikurangi. Setiap kali regu kalah, musuh di bab itu sedikit melemah.
 
