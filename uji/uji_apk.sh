@@ -6,5 +6,5 @@ curl -fsSL -o SimpulSemesta.apk "https://github.com/thbwebapp/thb/releases/downl
 buka() { a=$(rx); $A shell am start -n id.thb.simpulsemesta/.MainActivity; sleep 75; b=$(rx); echo "buka $1: terunduh $(( (b-a)/1024 )) KB" >> hasil/info.txt; }
 W=2400; H=1080; k() { $A shell input tap $(python3 -c "print(int($W*$1), int($H*$2))"); }
 buka pertama; f 01judul; k .19 .48; sleep 30; k .76 .87; sleep 12; $A shell input keyevent 66; sleep 90; f 05main; $A shell input tap 2225 865; sleep 1; f 06main; sleep 12; f 07jalan
-$A shell input tap 2310 78; sleep 20; for i in 1 2 3; do $A shell input swipe 1200 900 1200 250 300; sleep 2; done; f 08tenun; $A shell input swipe 1200 250 1200 600 300; sleep 2; f 09kembali
-$A shell am force-stop id.thb.simpulsemesta; sleep 4; buka kedua; f 10luring; exit 0
+g() { $A shell input tap 2310 78; sleep 15; for i in 1 2 3; do $A shell input swipe 1200 880 1200 260 400; sleep 1; done; $A shell input swipe 1200 300 1200 300 50; sleep 2; }
+g; f 08tenun; $A shell am force-stop id.thb.simpulsemesta; sleep 4; buka kedua; f 09kembali; k .19 .48; sleep 80; g; f 10luring; exit 0
