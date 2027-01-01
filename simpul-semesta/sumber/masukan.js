@@ -1,5 +1,5 @@
 // masukan.js - papan ketik, tetikus, dan sentuhan
-import { h, jepit, G, kabar, L, titik } from './alat.js';
+import { h, jepit, G, kabar, L, titik, KASAR } from './alat.js';
 import { ikon } from './ikon.js';
 export const I = { x: 0, y: 0, tekan: new Set(), tahan: new Set(), kx: 0, ky: 0, zum: 0, sentuh: false, diam: 9 };
 const PETA = { Space: 'lompat', ShiftLeft: 'kelit', ShiftRight: 'kelit', KeyE: 'jurus', KeyQ: 'pamungkas', KeyF: 'aksi', Enter: 'aksi', KeyJ: 'serang', Digit1: 'ganti0', Digit2: 'ganti1', Digit3: 'ganti2', Digit4: 'ganti3', KeyM: 'peta', KeyL: 'misi', KeyB: 'tas', KeyC: 'tokoh', KeyG: 'gacha', KeyT: 'regu', KeyZ: 'makan', Escape: 'menu' };
@@ -15,6 +15,6 @@ export function pasang(kanvas, lapis) {
   function sentuh(e) { I.sentuh = true; document.body.classList.add('sentuh'); if (G.mode !== 'main') return; const [x, y] = titik(e); if (x < L.w * .42 && J.id === null) { J.id = e.pointerId; J.x = x; J.y = y; tkt.style.left = J.x + 'px'; tkt.style.top = J.y + 'px'; tkt.classList.add('ada'); } else if (K.id === null) { K.id = e.pointerId; K.x = x; K.y = y; } }
   addEventListener('pointermove', (e) => { const [x, y] = titik(e); if (e.pointerId === J.id) { let dx = x - J.x, dy = y - J.y; const l = Math.hypot(dx, dy), m = 52; if (l > m) { dx *= m / l; dy *= m / l; } bola.style.transform = `translate(${dx}px,${dy}px)`; const k = jepit((l - 8) / 40), q = Math.hypot(dx, dy) || 1; I.x = l > 8 ? dx / q * k : 0; I.y = l > 8 ? -dy / q * k : 0; } else if (e.pointerId === K.id) { I.kx += (x - K.x) * .0062; I.ky += (y - K.y) * .005; K.x = x; K.y = y; I.diam = 0; } });
   const selesai = (e) => { if (e.pointerId === J.id) { J.id = null; I.x = I.y = 0; bola.style.transform = ''; tkt.classList.remove('ada'); } if (e.pointerId === K.id) K.id = null; }; addEventListener('pointerup', selesai); addEventListener('pointercancel', selesai);
-  if (matchMedia('(pointer: coarse)').matches) { I.sentuh = true; document.body.classList.add('sentuh'); }
+  if (KASAR) { I.sentuh = true; document.body.classList.add('sentuh'); }
 }
 export const tombolAksi = (n, ik, k, label) => { const b = h('button', { type: 'button', kelas: 'tb ' + k, 'aria-label': label, 'data-n': n }, ikon(ik)); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tekan(n); kabar('tombol', n); if (G.set.getar) navigator.vibrate?.(8); }); for (const v of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(v, () => lepas(n)); return b; };

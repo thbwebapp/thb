@@ -1,5 +1,5 @@
 // main.js - permainan: memuat dunia, menghitung serangan, menjalankan setiap bingkai
-import { THREE, C, V3, TAU, G, $, h, jeda, jepit, campur, sudut, arahKe, jarak2, kabar, saat, simpanSetelan, ukurLayar } from './alat.js';
+import { THREE, C, V3, TAU, G, $, h, jeda, jepit, campur, sudut, arahKe, jarak2, kabar, saat, simpanSetelan, ukurLayar, KASAR } from './alat.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { waktuS } from './bahan.js';
 import { Dunia, MUTU, duniaRuang } from './dunia.js';
@@ -26,7 +26,7 @@ class Permainan {
     kanvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ui.putus('Kartu grafis perangkat ini kehabisan memori. Muat ulang halaman, lalu pilih mutu Ringan di Setelan.'); });
   }
   // ---- mutu gambar
-  aturMutu() { let m = G.set.mutu; if (m === 'auto') { const hp = matchMedia('(pointer: coarse)').matches, mem = navigator.deviceMemory || 4, inti = navigator.hardwareConcurrency || 4; m = hp ? (mem >= 6 && inti >= 8 ? 'sedang' : 'rendah') : mem >= 8 && inti >= 8 ? 'tinggi' : 'sedang'; } this.kunciMutu = m; this.mutu = MUTU[m]; PENGATURAN.bayangan = !!this.mutu.bayangan; PENGATURAN.garis = this.mutu.garis; this.r.shadowMap.enabled = true; this.skala = 1; }
+  aturMutu() { let m = G.set.mutu; if (m === 'auto') { const hp = KASAR, mem = navigator.deviceMemory || 4, inti = navigator.hardwareConcurrency || 4; m = hp ? (mem >= 6 && inti >= 8 ? 'sedang' : 'rendah') : mem >= 8 && inti >= 8 ? 'tinggi' : 'sedang'; } this.kunciMutu = m; this.mutu = MUTU[m]; PENGATURAN.bayangan = !!this.mutu.bayangan; PENGATURAN.garis = this.mutu.garis; this.r.shadowMap.enabled = true; this.skala = 1; }
   ukuran() { const { w, t } = ukurLayar(); this.w = w; this.t = t; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, this.kunciMutu === 'tinggi' ? 2 : 1.5) * this.mutu.skala * this.skala); this.r.setSize(w, t, false); this.kamera.aspect = w / t; this.kamera.updateProjectionMatrix(); this.panggung.ukuran(w, t); document.body.classList.toggle('tegak', t > w); }
   get level() { return this.ruang ? [3, 8, 14, 21, 28][this.ruang.level - 1] : Math.round(1 + 2 * Math.min(8, this.prog?.utama || 0)); }
   // ---- simpan

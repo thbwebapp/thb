@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## 1.3.1 (1 Januari 2027)
+- Tombol sentuh langsung tampil di semua HP dan tablet, termasuk yang punya pena.
+- Warna latar wajah dan nama tokoh tetap tampil di Android yang perambannya belum diperbarui.
+
 ## 1.3.0 (1 Januari 2027)
 - Pemain baru mendapat 50 tarikan gratis di Tenun, tanpa koin. Tarikan gratis dipakai lebih dulu, baru Koin Simpul. Pemain yang sudah mulai sebelum versi ini juga mendapatnya sekali.
 - Di HP permainan selalu mendatar. Di Android layar menjadi penuh dan terkunci mendatar; di iPhone layar diputar otomatis walau HP dipegang tegak.
