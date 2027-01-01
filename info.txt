@@ -1,0 +1,10 @@
+    versionName=124.0.6367.219
+buka pertama: terunduh 14683 KB
+16:18:26 01judul
+16:20:42 05main
+16:20:46 06main
+16:21:01 07jalan
+16:21:29 08tenun
+buka kedua: terunduh 2533 KB
+16:22:51 09kembali
+16:24:35 10luring
