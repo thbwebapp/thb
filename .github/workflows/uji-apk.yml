@@ -17,7 +17,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [33, 36]
+        include:
+          - { api: 33, gpu: swangle_indirect, nama: a33 }
+          - { api: 36, gpu: lavapipe, nama: a36lava }
+          - { api: 34, gpu: swangle_indirect, nama: a34 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,12 +38,12 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           script: bash uji/uji_apk.sh
       - name: Simpan hasil
         if: always()
         run: |
           mkdir -p kirim && cp -r hasil/* kirim/ 2>/dev/null; cp SimpulSemesta.apk kirim/; cd kirim
-          git init -q -b hasil-uji-apk-${{ matrix.api }} && git config user.name uji && git config user.email uji@users.noreply.github.com
+          git init -q -b hasil-uji-apk-${{ matrix.nama }} && git config user.name uji && git config user.email uji@users.noreply.github.com
           git add -A && git commit -qm "Hasil uji APK"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hasil-uji-apk-${{ matrix.api }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hasil-uji-apk-${{ matrix.nama }}
