@@ -1,0 +1,12 @@
+01-01 11:52:33.338  6827  6827 D Capacitor: Starting BridgeActivity
+01-01 11:56:07.317   148   148 I lowmemorykiller: lmkd data connection established
+01-01 11:56:07.353   148   148 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 11:56:07.353   148   148 I lowmemorykiller: Properties reinitilized
+01-01 11:56:07.353  7342  7342 I lowmemorykiller: lmkd updated properties successfully
+01-01 11:56:07.353   148   148 I lowmemorykiller: lmkd data connection dropped
+01-01 11:56:07.353   148   148 I lowmemorykiller: closing lmkd data connection
+01-01 11:56:58.994   515  2387 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process_scheduled (pid 7369) has died: cch+5 CEM 
+01-01 11:57:53.377   515  2690 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7444) has died: fg  RCVR
+01-01 11:57:53.598   515   887 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7483) has died: fg  RCVR
+01-01 11:57:53.822   515  2690 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7504) has died: fg  RCVR
+01-01 11:57:53.997   515  2690 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7523) has died: fg  RCVR
