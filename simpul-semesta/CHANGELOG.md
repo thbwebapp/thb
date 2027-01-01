@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## 1.3.3 (1 Januari 2027)
+- Model karakter dimuat dari repo khusus `nikokusuma/model-3d`, supaya situs portal tetap ringan. Tampilan dan gerakan tidak berubah.
+
 ## 1.3.2 (1 Januari 2027)
 - Peta kecil, tombol, dan bilah nyawa digambar sebagai lapisan kecil terpisah. Lebih ringan, dan tidak tergambar ganda di Android baru.
 

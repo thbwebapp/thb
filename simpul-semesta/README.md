@@ -13,7 +13,7 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 | `sumber/` | Kode asli. `data.js` = karakter, senjata, peluang, musuh. `cerita.js` = seluruh naskah. `jagat.js` = bentuk dunia dan peti. |
 | `permainan.js` | Hasil rakitan `sumber/`. Jangan diubah langsung. |
 | `gambar/` | Potret 51 karakter |
-| `model/` | Model musuh yang diringankan. Karakter dimuat dari `../3Dmodel/models/karakter/` |
+| `model/` | Model musuh yang diringankan. Karakter dimuat dari repo `nikokusuma/model-3d` (https://nikokusuma.github.io/model-3d/models/karakter/) |
 | `sql/pasang.sql` | Aturan server dan simpanan akun sekolah (tabel `ss_simpan`, fungsi `ss_main`). Dibuat oleh `alat/buat_sql.mjs` |
 | `alat/` | Perakit, pemeriksa naskah, pembuat SQL |
 
@@ -21,7 +21,7 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 
 1. Ubah berkas di `sumber/`, naikkan `VERSI` di `sumber/alat.js`, nomor `?v=` di `index.html`, dan isi `CHANGELOG.md`.
 2. `npm install three@0.188 esbuild`, lalu `bash alat/rakit.sh`.
-3. Naskah: `node alat/periksa_cerita.mjs` harus LULUS.
+3. Naskah: `MODEL_3D=<salinan repo model-3d> node alat/periksa_cerita.mjs` harus LULUS (bawaan: folder `model-3d` di sebelah repo ini).
 4. Bila `data.js` berubah: `node alat/buat_sql.mjs`, lalu pasang `sql/pasang.sql` di Supabase THB.
 
 ## Aturan permainan

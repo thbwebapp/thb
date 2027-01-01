@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rantai Makanan dan Jaring-Jaring Makanan</title>
-<meta name="app-version" content="1.1.1">
+<meta name="app-version" content="1.1.2">
 <link rel="icon" href="data:,">
 <style>
 /* VOICE: ramah dan penuh semangat, seperti kakak pemandu di kebun binatang
@@ -136,8 +136,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
-const VERSI='1.1.1';
-const MODEL_DIR='../3Dmodel/models/';
+const VERSI='1.1.2';
+const MODEL_DIR='https://nikokusuma.github.io/model-3d/models/';
 const $=s=>document.querySelector(s);
 
 /* ================= DATA ================= */
@@ -232,7 +232,7 @@ const efek=new THREE.Group();scene.add(efek);
 function ubah(){const p=kanvas.parentElement,w=p.clientWidth,h=p.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',ubah);ubah();
 
-const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // model di 3Dmodel disimpan ringkas (meshopt)
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // model di repo nikokusuma/model-3d disimpan ringkas (meshopt)
 const cache={};
 function muatModel(id){ if(!cache[id])cache[id]=loader.loadAsync(MODEL_DIR+ORG[id].f); return cache[id]; }
 
