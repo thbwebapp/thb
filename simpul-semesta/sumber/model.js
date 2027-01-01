@@ -21,12 +21,18 @@ async function siapkan(kunci) {
   return M;
 }
 const induk = (o, r) => { for (let p = o; p; p = p.parent) if (r.test(p.name)) return true; return false; };
-export function ambilModel(k) { if (!SIMPAN.has(k)) SIMPAN.set(k, siapkan(k).catch((e) => { SIMPAN.delete(k); throw e; })); return SIMPAN.get(k); }
+export function ambilModel(k) { if (!SIMPAN.has(k)) SIMPAN.set(k, siapkan(k).then((M) => { M.n = 0; M.akhir = performance.now(); ADA.set(k, M); return M; }, (e) => { SIMPAN.delete(k); throw e; })); return SIMPAN.get(k); }
+// model yang lama tidak dipakai dilepas dari memori grafis, supaya HP tidak penuh
+const ADA = new Map(), BATAS = 20;
+function rapikan() {
+  if (ADA.size <= BATAS) return; const L = [...ADA].filter(([, M]) => M.n <= 0 && performance.now() - M.akhir > 4000).sort((a, b) => a[1].akhir - b[1].akhir);
+  for (const [k, M] of L.slice(0, ADA.size - BATAS)) { ADA.delete(k); SIMPAN.delete(k); M.jaring.forEach((o, i) => { o.geometry.dispose(); o.skeleton?.dispose(); for (const m of new Set([o.material, ...(M.kostum[i] || [])])) if (m) { for (const x of Object.values(m)) if (x?.isTexture && x !== tangga) x.dispose(); m.dispose(); } }); }
+}
 export const PENGATURAN = { bayangan: true, garis: true };
 export class Aktor {
   constructor(kunci, o = {}) { this.kunci = kunci; this.o = o; this.grup = new THREE.Group(); this.pos = this.grup.position; this.arah = 0; this.kini = null; this.aksi = {}; this.laju = 1; this.kostum = o.kostum || 0; this.kedip = 1 + Math.random() * 3; this.mulut = 0; this.kilatT = 0; this.siap = this.#isi(); if (o.siluet !== false) setTimeout(() => { if (!this.model && !this.dibuang) { this.sl = new THREE.Mesh(new THREE.CapsuleGeometry(.24, 1, 4, 10).translate(0, .78, 0), new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: .4, depthWrite: false })); this.grup.add(this.sl); } }, 400); }
   async #isi() {
-    const M = await ambilModel(this.kunci); if (this.dibuang) return this; this.M = M; const m = this.model = SU.clone(M.scene); this.jaring = []; m.traverse((o) => { if (o.isMesh) this.jaring.push(o); }); this.mixer = new THREE.AnimationMixer(m); this.tulang = {}; m.traverse((o) => { if (o.isBone || o.name) this.tulang[o.name] = o; }); this.efek = []; this.wajah = [];
+    const M = await ambilModel(this.kunci); if (this.dibuang) return this; this.M = M; M.n++; const m = this.model = SU.clone(M.scene); this.jaring = []; m.traverse((o) => { if (o.isMesh) this.jaring.push(o); }); this.mixer = new THREE.AnimationMixer(m); this.tulang = {}; m.traverse((o) => { if (o.isBone || o.name) this.tulang[o.name] = o; }); this.efek = []; this.wajah = [];
     m.traverse((o) => { if (/^efek/.test(o.name) && !(o.isSkinnedMesh)) this.efek.push(o); });
     this.jaring.forEach((o, i) => { const a = M.jaring[i]; o.frustumCulled = false; const ef = a.userData.efek, gr = a.userData.garis; o.castShadow = PENGATURAN.bayangan && !ef && !gr && this.o.bayangan !== false && !o.material.transparent; o.receiveShadow = !ef && !gr; if (o.morphTargetDictionary) this.wajah.push(o); if (gr && (!PENGATURAN.garis || this.o.garis === false)) o.userData.sembunyi = true; });
     if (this.o.warna) { const w = C(this.o.warna), G = new Map(); for (const o of this.jaring) { if (!G.has(o.material)) { const q = o.material.clone(); if (q.color) q.color.lerp(w, /mata|nyala|gigi|iris|pupil/.test(q.name) ? 0 : .38); if (q.emissive && !/nyala/.test(q.name)) { q.emissive.copy(w); q.emissiveIntensity = .22; } G.set(o.material, q); } o.material = G.get(o.material); } }
@@ -45,7 +51,7 @@ export class Aktor {
     this.grup.rotation.y = this.arah; if (!this.mixer) return; this.mixer.update(dt * this.laju); this.#efekTampak(); if (this.kilatT > 0) { this.kilatT -= dt; this.model.scale.setScalar((this.o.skala || 1) * (1 + Math.max(0, this.kilatT) * .5)); } this.kedip -= dt; let kd = 0; if (this.kedip < 0) { kd = Math.sin(Math.min(1, -this.kedip / .16) * Math.PI); if (this.kedip < -.16) this.kedip = 1.6 + Math.random() * 3.4; }
     const bk = this.mulut > 0 ? .25 + .75 * Math.abs(Math.sin(waktuS.value * 11 + Math.sin(waktuS.value * 5) * 2)) : 0; if (this.mulut > 0) this.mulut -= dt; const q = redam(24, dt); for (const w of this.wajah) for (const n in w.morphTargetDictionary) { const i = w.morphTargetDictionary[n], t = /^kedip/.test(n) ? kd : /^(mulut_buka|mulut_D|buka)$/.test(n) ? bk : null; if (t !== null) w.morphTargetInfluences[i] = campur(w.morphTargetInfluences[i], Math.max(t, 0), /^kedip/.test(n) ? 1 : q); }
   }
-  buang() { this.dibuang = true; this.siap?.catch(() => {}); this.grup.removeFromParent(); this.mixer?.stopAllAction(); }
+  buang() { this.dibuang = true; this.siap?.catch(() => {}); this.grup.removeFromParent(); this.mixer?.stopAllAction(); if (!this.model || this.lepas) return; this.lepas = true; this.mixer.uncacheRoot(this.model); for (const o of this.jaring) { o.skeleton?.dispose(); if (this.o.warna) o.material.dispose(); } this.M.n--; this.M.akhir = performance.now(); rapikan(); }
 }
 // ---- senjata roh: melayang di belakang bahu, menebas sendiri mengikuti gerakan tokoh. Semakin tinggi bintangnya semakin megah.
 const bt = (T, tebal, bev = .012) => { const s = new THREE.Shape(T.map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(s, { depth: tebal, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 2, curveSegments: 10 }); g.translate(0, 0, -tebal / 2); return g; };

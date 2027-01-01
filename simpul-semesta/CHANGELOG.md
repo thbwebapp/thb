@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## 1.1.1 (1 Januari 2027)
+- Tingkat musuh di cerita naik lebih landai, dan serangan bos dikurangi lagi.
+- Setiap kali regu kalah, musuh di bab itu melemah lebih banyak (serangan 20%, nyawa 10%, sampai 8 kali). Di versi 1.0.2, sebagian karakter bisa kalah berkali-kali di bab 7 dan 8 tanpa kemajuan.
+- Memori grafis dilepas saat pindah dunia dan saat melihat banyak karakter. Sebelumnya terus bertambah, sehingga HP bisa menutup game sendiri.
+
 ## 1.1.0 (1 Januari 2027)
 - Karakter SSR baru: Chiaki, Agen Sandi dari Kota Voltara (unsur Petir). Jurus Bilah Hologram dan Satelit Biru, 5 kostum, dan 3 bab kisah yang bertemu Chika dan Mbak Kilat.
 - Sekarang 49 karakter (24 SSR, 25 biasa) dan 122 bab kisah karakter.
