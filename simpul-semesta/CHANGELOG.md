@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## 1.5.1 (1 Januari 2027)
+- Layar Menu bisa digulir walau usapan dimulai di atas bilah Musik, Suara, atau Kecepatan dialog, dan nilainya tidak ikut berubah. Bilah juga bisa digeser dengan benar saat HP dipegang tegak.
+
 ## 1.5.0 (1 Januari 2027)
 - Senjata yang tersimpan tidak tampak lagi di dunia: sabit dan tongkat di punggung, pedang beserta sarungnya, busur Selene, dan pedang Puspa. Semuanya baru tampak saat menyerang atau bersiaga. Di layar Karakter dan Tenun rancangan lengkapnya tetap terlihat.
 - Patch data: model karakter dan musuh disimpan di perangkat. Saat ada pembaruan, hanya berkas yang isinya berubah yang diunduh, dengan kemajuan terlihat di layar judul.
