@@ -1,5 +1,5 @@
 {
- "versi": "1.40.0",
+ "versi": "1.41.0",
  "model": [
   {
    "id": "prahara",
@@ -3890,6 +3890,48 @@
    "tanggal": "2027-01-01",
    "catatan": "v1.0 (5 kostum) agen siber dari gambar turnaround milik sendiri: rambut bob biru tua berujung toska, implan perak di pelipis, baju ketat hitam bergaris toska, jaket pendek lepas bahu, zirah putih di bahu, siku, dan lengan dengan layar hologram; gaya anime bergaris tepi, 45 tulang, kedip dan mulut; 12 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Melambai, Bicara, Kena, Lari, Bilah_Hologram, Satelit_Biru. Bilah_Hologram = dua bilah cahaya keluar dari pelindung lengan; Satelit_Biru = layar hologram, cincin satelit di langit, lalu sinar jatuh di depan; dibuat dengan skill model-3d-anime v1.7",
    "wajah": "mata tajam, muka khusus lancip, alis tegas miring, hidung mancung, mulut datar, pola cincin, sorot lonjong"
+  },
+  {
+   "id": "ren",
+   "nama": "Ren",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/ren.glb",
+   "glb_kostum": "models/karakter/ren_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Teratai Senja",
+    "Bengkel Malam",
+    "Baju Kodok Bengkel",
+    "Batik Teratai",
+    "Jas Pameran Penemu"
+   ],
+   "pratinjau": "models/karakter/ren.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) penemu muda, rancangan orisinal: rambut ikal cokelat tua dengan pensil di telinga, kulit sawo matang berbintik, syal kunyit, rompi hijau tua bersulam teratai, celana kembung, kaus kaki bergaris, jam saku, kunci inggris, dan ransel teratai kuningan yang kelopaknya bisa membuka; gaya anime bergaris tepi, 60 tulang, kedip dan mulut; 12 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Melambai, Bicara, Kena, Lari, Kelopak_Terbang, Teratai_Raksasa. Kelopak_Terbang = delapan kelopak ransel lepas, mengitari badan, melesat ke depan, lalu pulang; Teratai_Raksasa = inti ditanam di tanah, teratai mesin raksasa tumbuh dan memancarkan cahaya di depan; dibuat dengan skill model-3d-anime v1.7",
+   "wajah": "mata bulat, muka bulat, alis lurus tebal, hidung bulat, mulut senyum, pola kelopak, sorot jendela, bintik-bintik di pipi"
+  },
+  {
+   "id": "kirara",
+   "nama": "Kirara",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/kirara.glb",
+   "glb_kostum": "models/karakter/kirara_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Fajar Jingga",
+    "Malam Berbintang",
+    "Batik Mega Mendung",
+    "Jaket Klub Layang-layang",
+    "Mantel Salju Branjangan"
+   ],
+   "pratinjau": "models/karakter/kirara.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) pendekar pedang langit, rancangan orisinal: rambut pendek cokelat abu berlapis seperti bulu dengan jambul, mata biru langit, kerah dan pelindung bahu dari bulu, jubah ekor burung, atasan silang putih, hakama panjang bergradasi langit bermotif awan, pedang tipis bergagang sayap; gaya anime bergaris tepi, 63 tulang, kedip dan mulut; 13 klip: Diam, Jalan, Lari, Lompat, Melambai, Bicara, Kena, Cabut_Pedang, Siaga_Pedang, Tebas, Kawanan_Branjangan, Menembus_Awan, Sarungkan. Kawanan_Branjangan = dua tebasan dan satu putaran yang melepas enam burung cahaya; Menembus_Awan = melesat naik menembus cincin awan, sayap cahaya membuka, lalu menukik menebas. Putar Cabut_Pedang sebelum Siaga_Pedang, Tebas, dan kedua jurus, lalu Sarungkan sebelum Diam; dibuat dengan skill model-3d-anime v1.7",
+   "wajah": "mata anggun, muka khusus, alis tegas tipis, hidung kecil, mulut senyum, pola bintang, sorot jendela"
   }
  ]
 }
