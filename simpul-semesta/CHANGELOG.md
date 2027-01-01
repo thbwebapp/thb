@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## 1.4.0 (1 Januari 2027)
+- Tidak ada lagi senjata yang melayang di samping karakter.
+- Senjata yang dipasang hanya tampak di genggaman saat dicabut untuk menyerang, dan hanya pada karakter yang memang mengayunkan jenis senjata itu: Kaien, Kenjiro, Aurelia, Talia, Rakael, Taka, dan Kirara (pedang), serta Lin (tombak).
+- Karakter yang bertarung dengan tinju, sihir, atau alatnya sendiri tidak menampilkan senjata yang dipasang. Senjatanya tetap menambah kekuatan.
+- Jarak serangan kini mengikuti gaya bertarung karakter, bukan jenis senjata yang dipasang.
+
 ## 1.3.3 (1 Januari 2027)
 - Model karakter dimuat dari repo khusus `nikokusuma/model-3d`, supaya situs portal tetap ringan. Tampilan dan gerakan tidak berubah.
 
