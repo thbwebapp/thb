@@ -4,6 +4,8 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 
 **Main:** https://portal.thbschool.com/simpul-semesta/
 
+**Aplikasi Android:** https://github.com/thbwebapp/thb/releases/tag/simpul-semesta-apk (proyeknya di `../simpul-semesta-apk`). APK memuat permainan dari alamat di atas, jadi pembaruan game tidak perlu pasang ulang.
+
 ## Isi folder
 
 | Bagian | Isi |
@@ -25,6 +27,7 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 ## Aturan permainan
 
 - Peluang Tenun: SSR 1%, senjata bintang 5 3%, karakter biasa 16%, senjata bintang 4 20%, senjata bintang 3 60%. Tarikan ke-70 tanpa SSR pasti SSR, dihitung bersama untuk karakter dan senjata.
+- Pemain baru mendapat 50 tarikan gratis (`TIKET_BARU` di `data.js`, kolom `tiket` di simpanan). Tarikan gratis dipakai sebelum koin.
 - Bintang karakter: bintang 2 perlu 1 karakter yang sama, bintang 3 perlu 2, bintang 4 perlu 3, bintang 5 perlu 4.
 - Senjata bintang 3 menjadi bintang 4 dengan 3 senjata yang sama. Bintang 4 tidak bisa menjadi bintang 5.
 - Peti Kecil 5, Peti Sedang 10, Peti Besar 30 Koin Simpul.

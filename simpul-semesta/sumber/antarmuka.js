@@ -1,5 +1,5 @@
 // antarmuka.js - tampilan saat bermain: bar nyawa, tombol, misi, peta kecil, dialog, dan layar film
-import { h, $, G, C, V3, TAU, angka, jeda, jepit, saat, kabar, simpanSetelan, sudut, arahKe, jarak2, VERSI } from './alat.js';
+import { h, $, G, C, V3, TAU, angka, jeda, jepit, saat, kabar, simpanSetelan, sudut, arahKe, jarak2, VERSI, L } from './alat.js';
 import { ikon } from './ikon.js';
 import { I, tombolAksi, ambil, tekan, lepas } from './masukan.js';
 import { TOKOH, UNSUR, BARANG, SSR, BIASA } from './data.js';
@@ -21,7 +21,7 @@ export class Antarmuka {
     this.aksiE = h('button', { type: 'button', kelas: 'aksi', hidden: true }); this.aksiE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tekan('aksi'); setTimeout(() => lepas('aksi'), 60); }); this.sas = h('div', { kelas: 'sasaran', hidden: true }, h('i'), h('b')); this.kataE = h('div', { kelas: 'kata', role: 'status', 'aria-live': 'polite' }); this.dpt = h('div', { kelas: 'dapat', role: 'status' }); this.gel = h('div', { kelas: 'gelembung', hidden: true });
     this.hud = h('div', { kelas: 'hud' }, h('div', { kelas: 'kiri-atas' }, this.kotakPeta, this.misiE), this.menuE, this.reguE, this.nyawa, this.bosE, h('div', { kelas: 'tombol' }, Object.values(T)), this.aksiE, this.sas, this.gel, this.kataE, this.dpt); this.film = h('div', { kelas: 'film' }); this.penutup = h('div', { kelas: 'penutup' }); a.append(this.hud, this.film, this.penutup); this.layar = new Layar(this, M);
     this.film.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) M.sinema.maju(); }); addEventListener('keydown', (e) => { if (G.mode !== 'sinema') return; if (['Space', 'Enter', 'KeyF'].includes(e.code)) { e.preventDefault(); M.sinema.maju(); } if (e.code === 'Escape') M.sinema.lompati(); });
-    saat('regu', () => this.regu()); saat('uang', () => this.layar.segarUang()); saat('luka', () => { this.hud.classList.remove('luka'); void this.hud.offsetWidth; this.hud.classList.add('luka'); }); saat('tombol', (n) => { if (n === 'menu') { if (G.mode === 'panel') return this.layar.tutup(); if (G.mode === 'main') return this.buka('atur'); } if (G.mode === 'panel' && this.layar.kini === n) return this.layar.tutup(); if (G.mode !== 'main') return; if (['peta', 'misi', 'tas', 'tokoh', 'gacha', 'regu'].includes(n)) this.buka(n); if (n === 'makan') this.makan(); });
+    saat('regu', () => this.regu()); saat('uang', () => { this.layar.segarUang(); this.lencana(); }); window.tombolKembali = () => this.kembali(); saat('luka', () => { this.hud.classList.remove('luka'); void this.hud.offsetWidth; this.hud.classList.add('luka'); }); saat('tombol', (n) => { if (n === 'menu') { if (G.mode === 'panel') return this.layar.tutup(); if (G.mode === 'main') return this.buka('atur'); } if (G.mode === 'panel' && this.layar.kini === n) return this.layar.tutup(); if (G.mode !== 'main') return; if (['peta', 'misi', 'tas', 'tokoh', 'gacha', 'regu'].includes(n)) this.buka(n); if (n === 'makan') this.makan(); });
   }
   buka(n, x) { if (G.mode !== 'main' && G.mode !== 'panel') return; if (this.M.pemain.sibuk > 0 && this.M.pemain.jenisSibuk === 'pamungkas') return; this.M.suara.ef_('klik'); this.layar.buka(n, x); }
   judul() { return this.layar.judul(); }
@@ -33,6 +33,12 @@ export class Antarmuka {
   // ---- pesan
   kata(t) { const e = h('p', {}, t); this.kataE.append(e); while (this.kataE.children.length > 3) this.kataE.firstChild.remove(); setTimeout(() => e.classList.add('pergi'), 3600); setTimeout(() => e.remove(), 4200); }
   isiHadiah(H) { return [['koin', 'simpul', 'Koin Simpul'], ['keping', 'keping', 'Keping'], ['buku', 'buku', 'Buku Latihan'], ['batu', 'batu', 'Batu Tempa']].filter(([k]) => H[k] > 0).map(([k, ik, n]) => h('li', {}, ikon(ik), h('span', {}, n), h('b', {}, '+' + angka(H[k])))); }
+  lencana() { const b = this.menuE.querySelector('[data-n=gacha]'), n = E.S.tiket || 0; b.querySelector('b')?.remove(); if (n) b.append(h('b', { kelas: 'lencana', 'aria-label': `${n} tarikan gratis` }, n)); }
+  // tombol kembali di aplikasi Android: true = sudah ditangani permainan, false = aplikasi boleh ditutup
+  kembali() {
+    const Y = this.layar, d = [...this.akar.querySelectorAll('.tanya')].pop(); if (d) { d.remove(); return true; } if (Y.terkunci) return true; if (L.form) { Y.judul(); return true; }
+    if (G.mode === 'panel' && !['judul', 'awal'].includes(Y.kini)) { Y.tutup(); return true; } const t = performance.now(); if (t - (this.kmb || -9e3) < 2500) return false; this.kmb = t; this.kata('Tekan sekali lagi untuk keluar.'); return true;
+  }
   hadiah(j, H) { const L = this.isiHadiah(H); if (!L.length && !j) return; const e = h('div', { kelas: 'kartu-dapat' }, h('strong', {}, j), L.length ? h('ul', {}, L) : null); this.dpt.append(e); this.M.suara.ef_('koin'); setTimeout(() => e.classList.add('pergi'), 4200); setTimeout(() => e.remove(), 4800); }
   tempat(n, H) { this.bab(n, 'Tempat baru ditemukan'); this.hadiah('', H); }
   bab(j, s) { this.hud.querySelector('.bab')?.remove(); const e = h('div', { kelas: 'bab' }, h('small', {}, s), h('b', {}, j)); this.hud.append(e); setTimeout(() => e.remove(), 4200); }

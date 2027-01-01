@@ -42,6 +42,7 @@ create or replace function private.ss_segar(d jsonb) returns jsonb language plpg
 declare t text := to_char(now() at time zone 'Asia/Jakarta', 'YYYY-MM-DD'); kini bigint := floor(extract(epoch from now()) * 1000); e int; et bigint; n int;
 begin
   d := '{"v":1,"awal":null,"koin":0,"keping":0,"energi":120,"pity":0,"tarikan":0,"tokoh":{},"senjata":{},"tas":{},"klaim":{},"harian":{}}'::jsonb || d;
+  if not d ? 'tiket' then d := jsonb_set(d, '{tiket}', to_jsonb(case when d->>'awal' is null then 0 else 50 end)); end if;
   if d->'harian'->>'tgl' is distinct from t then d := jsonb_set(d, '{harian}', jsonb_build_object('tgl', t, 'lawan', 0, 'peti', 0, 'ruang', 0, 'kisah', 0, 'hadir', 1, 'ramuan', 0, 'tukar', 0, 'ambil', '{}'::jsonb)); end if;
   e := (d->>'energi')::int; et := coalesce((d->>'energiT')::numeric::bigint, kini); n := floor((kini - et) / 360000.0);
   if e >= 120 then et := kini; elsif n > 0 then e := least(120, e + n); et := case when e >= 120 then kini else et + n * 360000::bigint end; end if;
@@ -64,9 +65,9 @@ begin
     elsif p_aksi = 'mulai' then
       s := x->>'tokoh'; if d->>'awal' is not null then perform private.ss_gagal('Karakter pertama sudah dipilih.'); end if; if coalesce((k->'tokoh'->s->>'s')::boolean, false) is not true then perform private.ss_gagal('Pilih salah satu karakter SSR.'); end if;
       d := jsonb_set(d, '{awal}', to_jsonb(s)); select z.d into d from private.ss_dapat(d, 'tokoh', s) z; select e.key into u from jsonb_each(k->'senjata') e where (e.value->>'r')::int = 3 and e.value->>'j' = k->'tokoh'->s->>'j' limit 1; select z.d into d from private.ss_dapat(d, 'senjata', u) z;
-      d := private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(d, '{koin}', 100), '{keping}', 300), '{tas,nasi_kepal}', 5), '{tas,buku}', 4), '{tas,batu}', 4); perform private.pj_catat(a, 'ss_mulai', s);
+      d := private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(d, '{koin}', 100), '{keping}', 300), '{tas,nasi_kepal}', 5), '{tas,buku}', 4), '{tas,batu}', 4) || '{"tiket":50}'::jsonb; perform private.pj_catat(a, 'ss_mulai', s);
     elsif p_aksi = 'gacha' then
-      n := case when x->>'n' = '10' then 10 else 1 end; if d->>'awal' is null then perform private.ss_gagal('Pilih karakter pertama dulu.'); end if; if (d->>'koin')::int < n * 10 then perform private.ss_gagal('Koin Simpul belum cukup.'); end if; d := private.ss_tambah(d, '{koin}', -n * 10);
+      n := case when x->>'n' = '10' then 10 else 1 end; if d->>'awal' is null then perform private.ss_gagal('Pilih karakter pertama dulu.'); end if; m := least((d->>'tiket')::int, n); if (d->>'koin')::int < (n - m) * 10 then perform private.ss_gagal('Koin Simpul belum cukup.'); end if; d := private.ss_tambah(private.ss_tambah(d, '{tiket}', -m), '{koin}', -(n - m) * 10);
       for i in 1..n loop
         d := private.ss_tambah(private.ss_tambah(d, '{tarikan}', 1), '{pity}', 1); r := random();
         if (d->>'pity')::int >= 70 or r < 0.01 then d := jsonb_set(d, '{pity}', '0'); s := 'tokoh'; u := private.ss_acak(array(select e.key from jsonb_each(k->'tokoh') e where (e.value->>'s')::boolean));

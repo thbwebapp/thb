@@ -1,0 +1,93 @@
+# Membuat APK Android Simpul Semesta (mendatar, layar penuh). APK memuat game langsung dari
+# https://portal.thbschool.com/simpul-semesta/ sehingga pembaruan game otomatis terbawa tanpa pasang ulang.
+# APK hanya perlu dibangun ulang bila pengaturan aplikasinya berubah (atau manual: Actions > Run workflow).
+# Hasilnya ada di: Releases > "simpul-semesta-apk" (berkas SimpulSemesta.apk).
+name: APK Simpul Semesta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'simpul-semesta-apk/**'
+      - '.github/workflows/simpul-semesta-apk.yml'
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: simpul-semesta-apk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: simpul-semesta-apk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Pasang Capacitor dan buat proyek Android
+        run: |
+          mkdir -p www
+          cp offline.html www/index.html
+          cp offline.html www/offline.html
+          npm install --no-audit --no-fund
+          npx cap add android
+      - name: Terapkan pengaturan (mendatar, layar penuh, ikon, tanda tangan)
+        env:
+          RUN_NO: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          m = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          s = m.read_text()
+          s, n = re.subn(r'(<activity\b)', r'\1 android:screenOrientation="sensorLandscape"', s, count=1)
+          assert n == 1, 'activity tidak ditemukan'
+          m.write_text(s)
+          g = pathlib.Path('android/app/build.gradle')
+          t = g.read_text()
+          kunci = '''    signingConfigs {
+                  thb {
+                      storeFile file("../../simpulsemesta.keystore")
+                      storePassword "simpulsemesta2027"
+                      keyAlias "simpulsemesta"
+                      keyPassword "simpulsemesta2027"
+                  }
+              }
+          '''
+          assert '    buildTypes {' in t and 'release {' in t
+          t = t.replace('    buildTypes {', kunci + '\n    buildTypes {', 1)
+          t = t.replace('release {', 'release {\n            signingConfig signingConfigs.thb', 1)
+          t, n = re.subn(r'versionCode \d+', 'versionCode ' + str(100 + int(os.environ['RUN_NO'])), t)
+          t, k = re.subn(r'versionName "[^"]*"', 'versionName "' + json.load(open('package.json'))['version'] + '"', t)
+          assert n == k == 1, 'versi tidak ditemukan'
+          g.write_text(t)
+          PY
+          rm -f android/app/src/main/res/drawable*/splash.png
+          cp -r res/* android/app/src/main/res/
+          cp android-src/MainActivity.java android/app/src/main/java/id/thb/simpulsemesta/MainActivity.java
+      - name: Sinkron dan bangun APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../SimpulSemesta.apk
+          ls -la ../SimpulSemesta.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpulSemesta-apk
+          path: simpul-semesta-apk/SimpulSemesta.apk
+      - name: Terbitkan di Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: simpul-semesta-apk
+          name: Simpul Semesta untuk Android (APK)
+          body: |
+            Unduh **SimpulSemesta.apk**, lalu buka di HP Android (izinkan "pasang dari sumber tidak dikenal").
+            Game dimuat dari internet, jadi selalu versi terbaru. Dibangun dari commit ${{ github.sha }}.
+          files: simpul-semesta-apk/SimpulSemesta.apk
+          make_latest: false

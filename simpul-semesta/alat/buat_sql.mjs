@@ -1,5 +1,5 @@
 // buat_sql.mjs - menulis sql/pasang.sql dari data permainan supaya aturan server selalu sama dengan sumber/data.js dan sumber/ekonomi.js
-import fs from 'fs'; import { TOKOH, SENJATA, BARANG, PELUANG, PITY, HARGA, MAKS_LEVEL, MAKS_ENERGI, ENERGI_MENIT, BIAYA_RUANG } from '../sumber/data.js';
+import fs from 'fs'; import { TOKOH, SENJATA, BARANG, PELUANG, PITY, HARGA, TIKET_BARU, MAKS_LEVEL, MAKS_ENERGI, ENERGI_MENIT, BIAYA_RUANG } from '../sumber/data.js';
 const J = fs.readFileSync(new URL('../sumber/jagat.js', import.meta.url), 'utf8'), ek = (r) => r.exec(J)[1], obj = (s) => Object.fromEntries([...s.matchAll(/(\w): (\d+)/g)].map((m) => [m[1], +m[2]])), JP = obj(ek(/JUMLAH_PETI = \{([^}]+)\}/)), IP = obj(ek(/ISI_PETI = \{([^}]+)\}/));
 const K = { tokoh: Object.fromEntries(Object.entries(TOKOH).map(([k, T]) => [k, { s: T.ssr, j: T.senjata }])), senjata: Object.fromEntries(Object.entries(SENJATA).map(([k, S]) => [k, { r: S.r, j: S.jenis }])), barang: Object.fromEntries(Object.entries(BARANG).map(([k, B]) => [k, { h: B.harga, p: !!B.pakai }])), dunia: ['nusa', 'kagari', 'voltara', 'argentia', 'nokturna', 'cakarangin', 'lentera'], jp: JP, ip: IP };
 const s = `-- Simpul Semesta: simpanan akun sekolah dan aturan permainan di server.
@@ -46,6 +46,7 @@ create or replace function private.ss_segar(d jsonb) returns jsonb language plpg
 declare t text := to_char(now() at time zone 'Asia/Jakarta', 'YYYY-MM-DD'); kini bigint := floor(extract(epoch from now()) * 1000); e int; et bigint; n int;
 begin
   d := '{"v":1,"awal":null,"koin":0,"keping":0,"energi":${MAKS_ENERGI},"pity":0,"tarikan":0,"tokoh":{},"senjata":{},"tas":{},"klaim":{},"harian":{}}'::jsonb || d;
+  if not d ? 'tiket' then d := jsonb_set(d, '{tiket}', to_jsonb(case when d->>'awal' is null then 0 else ${TIKET_BARU} end)); end if;
   if d->'harian'->>'tgl' is distinct from t then d := jsonb_set(d, '{harian}', jsonb_build_object('tgl', t, 'lawan', 0, 'peti', 0, 'ruang', 0, 'kisah', 0, 'hadir', 1, 'ramuan', 0, 'tukar', 0, 'ambil', '{}'::jsonb)); end if;
   e := (d->>'energi')::int; et := coalesce((d->>'energiT')::numeric::bigint, kini); n := floor((kini - et) / ${ENERGI_MENIT * 6e4}.0);
   if e >= ${MAKS_ENERGI} then et := kini; elsif n > 0 then e := least(${MAKS_ENERGI}, e + n); et := case when e >= ${MAKS_ENERGI} then kini else et + n * ${ENERGI_MENIT * 6e4}::bigint end; end if;
@@ -68,9 +69,9 @@ begin
     elsif p_aksi = 'mulai' then
       s := x->>'tokoh'; if d->>'awal' is not null then perform private.ss_gagal('Karakter pertama sudah dipilih.'); end if; if coalesce((k->'tokoh'->s->>'s')::boolean, false) is not true then perform private.ss_gagal('Pilih salah satu karakter SSR.'); end if;
       d := jsonb_set(d, '{awal}', to_jsonb(s)); select z.d into d from private.ss_dapat(d, 'tokoh', s) z; select e.key into u from jsonb_each(k->'senjata') e where (e.value->>'r')::int = 3 and e.value->>'j' = k->'tokoh'->s->>'j' limit 1; select z.d into d from private.ss_dapat(d, 'senjata', u) z;
-      d := private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(d, '{koin}', 100), '{keping}', 300), '{tas,nasi_kepal}', 5), '{tas,buku}', 4), '{tas,batu}', 4); perform private.pj_catat(a, 'ss_mulai', s);
+      d := private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(private.ss_tambah(d, '{koin}', 100), '{keping}', 300), '{tas,nasi_kepal}', 5), '{tas,buku}', 4), '{tas,batu}', 4) || '{"tiket":${TIKET_BARU}}'::jsonb; perform private.pj_catat(a, 'ss_mulai', s);
     elsif p_aksi = 'gacha' then
-      n := case when x->>'n' = '10' then 10 else 1 end; if d->>'awal' is null then perform private.ss_gagal('Pilih karakter pertama dulu.'); end if; if (d->>'koin')::int < n * ${HARGA} then perform private.ss_gagal('Koin Simpul belum cukup.'); end if; d := private.ss_tambah(d, '{koin}', -n * ${HARGA});
+      n := case when x->>'n' = '10' then 10 else 1 end; if d->>'awal' is null then perform private.ss_gagal('Pilih karakter pertama dulu.'); end if; m := least((d->>'tiket')::int, n); if (d->>'koin')::int < (n - m) * ${HARGA} then perform private.ss_gagal('Koin Simpul belum cukup.'); end if; d := private.ss_tambah(private.ss_tambah(d, '{tiket}', -m), '{koin}', -(n - m) * ${HARGA});
       for i in 1..n loop
         d := private.ss_tambah(private.ss_tambah(d, '{tarikan}', 1), '{pity}', 1); r := random();
         if (d->>'pity')::int >= ${PITY} or r < ${PELUANG.ssr} then d := jsonb_set(d, '{pity}', '0'); s := 'tokoh'; u := private.ss_acak(array(select e.key from jsonb_each(k->'tokoh') e where (e.value->>'s')::boolean));

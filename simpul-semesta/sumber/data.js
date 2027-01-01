@@ -78,7 +78,7 @@ export const SENJATA = {
 };
 for (const k in SENJATA) SENJATA[k].id = k;
 export const JENIS = { pedang: 'Pedang', tombak: 'Tombak', busur: 'Busur', kitab: 'Kitab', kipas: 'Kipas', cakram: 'Cakram', palu: 'Palu' };
-export const PELUANG = { ssr: .01, s5: .03, biasa: .16, s4: .2, s3: .6 }, PITY = 70, HARGA = 10;
+export const PELUANG = { ssr: .01, s5: .03, biasa: .16, s4: .2, s3: .6 }, PITY = 70, HARGA = 10, TIKET_BARU = 50;
 // barang toko (uang normal: Keping)
 export const BARANG = {
   nasi_kepal: { n: 'Nasi Kepal', ikon: 'nasi', harga: 60, ket: 'Memulihkan 35% nyawa satu karakter.', pakai: true }, sup_hangat: { n: 'Sup Hangat', ikon: 'sup', harga: 180, ket: 'Memulihkan 60% nyawa seluruh regu, juga yang tumbang.', pakai: true }, jamu_semangat: { n: 'Jamu Semangat', ikon: 'jamu', harga: 150, ket: 'Serangan regu +25% selama 2 menit.', pakai: true },

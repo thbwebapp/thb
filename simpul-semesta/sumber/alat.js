@@ -23,7 +23,17 @@ export const $ = (s, a = document) => a.querySelector(s);
 // siaran kabar antarmodul
 const P = {}; export const saat = (n, f) => { (P[n] ||= []).push(f); }, kabar = (n, ...a) => { for (const f of P[n] || []) f(...a); };
 // keadaan bersama
-export const VERSI = '1.2.0';
+export const VERSI = '1.3.0';
 export const G = { mode: 'judul', set: { mutu: 'auto', musik: .6, suara: .8, otomatis: true, kecepatan: 1, tenang: false, getar: true }, waktu: 0 };
 try { Object.assign(G.set, JSON.parse(localStorage.getItem('simpul_setelan') || '{}')); } catch {}
+// ukuran layar permainan. Di HP yang dipegang tegak seluruh layar diputar, jadi permainan selalu mendatar. Formulir masuk tetap tegak supaya papan ketik pas.
+const KASAR = matchMedia('(pointer: coarse)').matches; export const APK = /SimpulSemestaAPK/.test(navigator.userAgent), L = { w: innerWidth, t: innerHeight, putar: false, form: false };
+export function ukurLayar() {
+  const w = innerWidth, t = innerHeight, a = document.documentElement, W = $('#wadah'); L.putar = KASAR && t > w && w < 600 && !L.form; L.w = L.putar ? t : w; L.t = L.putar ? w : t;
+  a.classList.toggle('putar', L.putar); a.style.setProperty('--vw', L.w / 100 + 'px'); a.style.setProperty('--vh', L.t / 100 + 'px'); W.style.width = L.w + 'px'; W.style.height = L.t + 'px'; W.style.left = L.putar ? w + 'px' : '0'; return L;
+}
+export const titik = (e) => L.putar ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
+// layar penuh dan kunci mendatar (Android). Di iPhone kunci orientasi tidak ada, jadi putaran di atas yang dipakai.
+export const bisaPenuh = KASAR && !APK && !!document.documentElement.requestFullscreen && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+export async function layarPenuh() { if (!bisaPenuh) return; try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch {} }
 export const simpanSetelan = () => { try { localStorage.setItem('simpul_setelan', JSON.stringify(G.set)); } catch {} };

@@ -8,7 +8,7 @@ import { TOKOH, KOSTUM_BIASA, SENJATA } from './data.js';
 export const KOLEKSI = '../3Dmodel/models/karakter/';
 const muat = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), SIMPAN = new Map(); let macet = 0;
 async function unduh(url) { for (let n = 0; ; n++) { try { const r = await fetch(url); if (!r.ok) throw Object.assign(new Error(url + ' ' + r.status), { mati: r.status === 404 && n > 1 }); const b = await r.arrayBuffer(); if (n) sinyal(-1); return b; } catch (e) { if (e.mati || n > 9) throw e; if (!n) sinyal(1); await jeda(Math.min(6000, 500 * 1.7 ** n)); } } }
-function sinyal(n) { macet = Math.max(0, macet + n); let e = document.getElementById('sinyal'); if (!e) { e = document.createElement('div'); e.id = 'sinyal'; e.setAttribute('role', 'status'); e.textContent = 'Internet tersendat. Sedang mencoba lagi…'; document.body.append(e); } e.classList.toggle('ada', macet > 0); }
+function sinyal(n) { macet = Math.max(0, macet + n); let e = document.getElementById('sinyal'); if (!e) { e = document.createElement('div'); e.id = 'sinyal'; e.setAttribute('role', 'status'); e.textContent = 'Internet tersendat. Sedang mencoba lagi…'; (document.getElementById('wadah') || document.body).append(e); } e.classList.toggle('ada', macet > 0); }
 // ganti baju tokoh biasa: hanya bahan pakaian yang berubah warna; kulit, rambut, dan alat tetap
 const BAJU = /^(baju|bawahan|rompi|celemek|selempang|selendang|jubah|syal|hijab|topi|topi_a|ikat|pita|stagen|batik.*|kain_a|kain_b|utama|kedua|bulu|k_toska|garis_sarung2?|sabuk2?|tali_tas|sampul|guling|kaus_kaki|motif|pita_air|bulu_elang)$/, GESER = [null, [.99, .62, 0], [.58, .60, 0], [.34, .52, 0], [.76, .50, .02], [.12, .72, .06]];
 async function siapkan(kunci) {
