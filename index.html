@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THB · Ruang Aplikasi Belajar</title>
-<meta name="portal-version" content="1.4.0">
+<meta name="portal-version" content="1.4.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ footer i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 
   <p class="empty" id="empty" hidden>Tidak ada aplikasi yang cocok.</p>
 </main>
 <footer><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yellow)"></i>
-  &nbsp;Menu bertambah otomatis setiap ada folder aplikasi baru · Portal v1.4.0</footer>
+  &nbsp;Menu bertambah otomatis setiap ada folder aplikasi baru · Portal v1.4.1</footer>
 
 <script>
 /* ===== Pengaturan =====
@@ -85,7 +85,7 @@ footer i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 
 const OWNER = /\.github\.io$/.test(location.hostname) ? location.hostname.split('.')[0] : 'thbwebapp', REPO = 'thb', BRANCH = 'main';
 const HIDE = ['nusablok-apk', 'sampul'];  // folder yang tidak dijadikan menu (sampul sudah menyatu dengan rapor)
 
-const C = {merah:'#e63946', biru:'#1d4ed8', kuning:'#e0a800'};
+const C = {merah:'#e63946', biru:'#1d4ed8', kuning:'#e0a800', hijau:'#15803d', ungu:'#6d28d9', oranye:'#c2570c', toska:'#0f766e', 'merah muda':'#be185d', cokelat:'#7c4a21', abu:'#475569'};
 const I = { // ikon garis sederhana (24x24)
   soal:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/><path d="M9 18h6"/>',
   rapor:'<path d="M4 5c3-1 5-1 8 1v14c-3-2-5-2-8-1z"/><path d="M20 5c-3-1-5-1-8 1v14c3-2 5-2 8-1z"/>',
@@ -135,7 +135,8 @@ const CACHE = 'thb-portal-apps-v1';
 
 function pretty(s){return s.replace(/[-_]+/g,' ').replace(/\b\w/g,m=>m.toUpperCase())}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
-function colorOf(w,i){return C[w]||w||[C.merah,C.biru,C.kuning][i%3]}
+// nama warna yang tidak dikenal diganti warna bergilir, supaya ikon tidak pernah kosong
+function colorOf(w,i){const k=String(w||'').trim().toLowerCase();return C[k]||(/^(#[0-9a-f]{3,8}|[a-z]+)$/.test(k)&&CSS.supports('color',k)?k:[C.merah,C.biru,C.kuning][i%3])}
 
 async function listFolders(){
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
