@@ -27,7 +27,7 @@ gulit: Tiap dunia punya satu permata yang menahan benangnya. Sekarang tujuh perm
 P: Kalau begitu kita bersihkan ketujuhnya. / Tujuh permata, tujuh petualangan. Ayo! / Murnikan permatanya, maka benangnya tersambung lagi. Aku mengerti. / Bersih-bersih antardunia. Kenapa tidak ada yang bilang ini kerja bakti? / Pasti banyak yang ketakutan di sana. Kita harus menolong mereka.
 gulit: Awas! Retakan memuntahkan sesuatu!
 ! lawan gulita 3
-gulit (Lahap): Kamu kuat sekali. Lihat senjata di bahumu, ia ikut bergerak bersamamu. Itu senjata roh.
+gulit (Lahap): Kamu kuat sekali. Pasang senjata yang lebih bagus di menu Karakter, kekuatanmu akan bertambah lagi.
 gulit: Kumpulkan Koin Simpul, lalu tarik benang di menu Tenun. Orang-orang dari dunia lain bisa datang membantumu.
 P: Aku tidak akan berhenti sebelum semuanya pulih. / Semakin ramai semakin seru! / Setiap orang yang datang pasti membawa kisahnya sendiri. / Asal mereka tidak menghabiskan bekalku. / Aku akan menyambut mereka semua.`;
 const BAB = {
