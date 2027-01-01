@@ -1,0 +1,7 @@
+01-01 11:42:16.034  4190  4190 D Capacitor: Starting BridgeActivity
+01-01 11:46:56.427   164   164 I lowmemorykiller: lmkd data connection established
+01-01 11:46:56.478   164   164 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 11:46:56.478   164   164 I lowmemorykiller: Properties reinitilized
+01-01 11:46:56.478  4598  4598 I lowmemorykiller: lmkd updated properties successfully
+01-01 11:46:56.479   164   164 I lowmemorykiller: lmkd data connection dropped
+01-01 11:46:56.479   164   164 I lowmemorykiller: closing lmkd data connection

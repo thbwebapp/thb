@@ -1,0 +1,11 @@
+11:43:17 01judul            TOTAL PSS:    73400            TOTAL RSS:   242080      TOTAL SWAP (KB):     1084
+11:43:49 02awal            TOTAL PSS:    76126            TOTAL RSS:   247596      TOTAL SWAP (KB):     1068
+11:44:02 03tanya            TOTAL PSS:    76100            TOTAL RSS:   247580      TOTAL SWAP (KB):     1068
+11:44:25 04muat            TOTAL PSS:    82608            TOTAL RSS:   254640      TOTAL SWAP (KB):     1068
+11:45:38 05main            TOTAL PSS:    98153            TOTAL RSS:   274652      TOTAL SWAP (KB):     1068
+11:47:01 06main            TOTAL PSS:    99204            TOTAL RSS:   275768      TOTAL SWAP (KB):     1068
+11:47:10 07jalan            TOTAL PSS:    98907            TOTAL RSS:   275784      TOTAL SWAP (KB):     1068
+11:47:37 08tenun            TOTAL PSS:    99445            TOTAL RSS:   276076      TOTAL SWAP (KB):     1068
+11:47:49 09kembali            TOTAL PSS:    99686            TOTAL RSS:   276448      TOTAL SWAP (KB):     1068
+    topResumedActivity=ActivityRecord{36df191 u0 id.thb.simpulsemesta/.MainActivity t9}
+11:48:21 10luring            TOTAL PSS:    59133            TOTAL RSS:   221928      TOTAL SWAP (KB):     1084
