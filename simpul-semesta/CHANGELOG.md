@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## 1.5.0 (1 Januari 2027)
+- Senjata yang tersimpan tidak tampak lagi di dunia: sabit dan tongkat di punggung, pedang beserta sarungnya, busur Selene, dan pedang Puspa. Semuanya baru tampak saat menyerang atau bersiaga. Di layar Karakter dan Tenun rancangan lengkapnya tetap terlihat.
+- Patch data: model karakter dan musuh disimpan di perangkat. Saat ada pembaruan, hanya berkas yang isinya berubah yang diunduh, dengan kemajuan terlihat di layar judul.
+- Versi baru terpasang sendiri saat permainan dibuka. Bila terbit saat sedang bermain, muncul tombol Perbarui yang menyimpan kemajuan lebih dulu. Aplikasi Android tidak perlu diunduh ulang.
+- Menu, Data permainan: lihat ukuran data, unduh semuanya sekaligus, atau hapus unduhan.
+
 ## 1.4.0 (1 Januari 2027)
 - Tidak ada lagi senjata yang melayang di samping karakter.
 - Senjata yang dipasang hanya tampak di genggaman saat dicabut untuk menyerang, dan hanya pada karakter yang memang mengayunkan jenis senjata itu: Kaien, Kenjiro, Aurelia, Talia, Rakael, Taka, dan Kirara (pedang), serta Lin (tombak).

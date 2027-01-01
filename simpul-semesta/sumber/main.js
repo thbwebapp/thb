@@ -16,19 +16,22 @@ import { Sinema } from './sinema.js';
 import { Misi } from './misi.js';
 import { Antarmuka } from './antarmuka.js';
 import { E } from './ekonomi.js';
+import { versiBaru, pasangVersi } from './gudang.js';
 const kanvas = $('#kanvas'), v = new V3();
 export const progAwal = (awal) => ({ v: 1, regu: [awal], pasang: {}, dunia: TOKOH[awal].dunia, urut: [TOKOH[awal].dunia, ...DUNIA.filter((d) => d !== TOKOH[awal].dunia)], utama: 0, ut: 0, kisah: {}, aktif: 'utama', kawan: {}, waktu: 0 });
 class Permainan {
   constructor() {
     const r = this.r = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.setClearColor('#150f33'); this.lingkungan = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
     this.kamera = new THREE.PerspectiveCamera(52, 1, .1, 900); this.scene = new THREE.Scene(); this.lapis = $('#lapis'); this.suara = new Suara(); this.musuh = []; this.T = []; this.B = []; this.goy = 0; this.henti = 0; this.sorotT = 0; this.skala = 1; this.prog = null; this.kotor = false; this.fps = 60;
-    this.pemain = new Pemain(this); this.panggung = new Panggung(r, this.lingkungan); this.ui = new Antarmuka(this); this.sinema = new Sinema(this); this.misi = new Misi(this); this.aturMutu(); this.ukuran(); addEventListener('resize', () => this.ukuran()); pasang(kanvas, $('#kendali')); addEventListener('pagehide', () => this.simpan(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) this.simpan(true); }); setInterval(() => this.simpan(), 25000);
+    this.pemain = new Pemain(this); this.panggung = new Panggung(r, this.lingkungan); this.ui = new Antarmuka(this); this.sinema = new Sinema(this); this.misi = new Misi(this); this.aturMutu(); this.ukuran(); addEventListener('resize', () => this.ukuran()); pasang(kanvas, $('#kendali')); addEventListener('pagehide', () => this.simpan(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) this.simpan(true); else this.cekVersi(); }); setInterval(() => this.cekVersi(), 6e5); setInterval(() => this.simpan(), 25000);
     kanvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ui.putus('Kartu grafis perangkat ini kehabisan memori. Muat ulang halaman, lalu pilih mutu Ringan di Setelan.'); });
   }
   // ---- mutu gambar
   aturMutu() { let m = G.set.mutu; if (m === 'auto') { const hp = KASAR, mem = navigator.deviceMemory || 4, inti = navigator.hardwareConcurrency || 4; m = hp ? (mem >= 6 && inti >= 8 ? 'sedang' : 'rendah') : mem >= 8 && inti >= 8 ? 'tinggi' : 'sedang'; } this.kunciMutu = m; this.mutu = MUTU[m]; PENGATURAN.bayangan = !!this.mutu.bayangan; PENGATURAN.garis = this.mutu.garis; this.r.shadowMap.enabled = true; this.skala = 1; }
   ukuran() { const { w, t } = ukurLayar(); this.w = w; this.t = t; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, this.kunciMutu === 'tinggi' ? 2 : 1.5) * this.mutu.skala * this.skala); this.r.setSize(w, t, false); this.kamera.aspect = w / t; this.kamera.updateProjectionMatrix(); this.panggung.ukuran(w, t); document.body.classList.toggle('tegak', t > w); }
   get level() { return this.ruang ? [3, 8, 14, 21, 28][this.ruang.level - 1] : Math.round(1 + 2 * Math.min(8, this.prog?.utama || 0)); }
+  // ---- versi baru keluar saat permainan masih terbuka (aplikasi Android bisa terbuka berhari-hari)
+  async cekVersi() { const t = performance.now(); if (document.hidden || !this.prog || t - (this.cekT || 0) < 3e5) return; this.cekT = t; const v = await versiBaru(); if (v && v !== this.vBaru) { this.vBaru = v; this.ui.versi(v, async () => { await this.simpan(true); pasangVersi(v, true); }); } }
   // ---- simpan
   tandai() { this.kotor = true; }
   async simpan(paksa) { if (!this.prog || !E.S.awal || (!this.kotor && !paksa)) return; this.kotor = false; const p = this.pemain; if (this.dunia && !this.ruang && this.dunia.id !== 'simpul') { this.prog.dunia = this.dunia.id; this.prog.pos = [+p.pos.x.toFixed(1), +p.pos.y.toFixed(1), +p.pos.z.toFixed(1)]; } try { await E.panggil('simpan', { prog: this.prog }); } catch { this.kotor = true; } }

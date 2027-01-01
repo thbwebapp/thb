@@ -39,6 +39,7 @@ export class Antarmuka {
     const Y = this.layar, d = [...this.akar.querySelectorAll('.tanya')].pop(); if (d) { d.remove(); return true; } if (Y.terkunci) return true; if (L.form) { Y.judul(); return true; }
     if (G.mode === 'panel' && !['judul', 'awal'].includes(Y.kini)) { Y.tutup(); return true; } const t = performance.now(); if (t - (this.kmb || -9e3) < 2500) return false; this.kmb = t; this.kata('Tekan sekali lagi untuk keluar.'); return true;
   }
+  versi(v, f) { this.akar.querySelector('.versi')?.remove(); const e = h('div', { kelas: 'versi', role: 'status' }, h('span', {}, `Versi ${v} sudah terbit.`), h('button', { type: 'button', kelas: 'utama', saatclick: () => { e.textContent = 'Menyimpan kemajuan…'; f(); } }, 'Perbarui'), h('button', { type: 'button', 'aria-label': 'Nanti saja', saatclick: () => e.remove() }, 'Nanti')); this.akar.append(e); }
   hadiah(j, H) { const L = this.isiHadiah(H); if (!L.length && !j) return; const e = h('div', { kelas: 'kartu-dapat' }, h('strong', {}, j), L.length ? h('ul', {}, L) : null); this.dpt.append(e); this.M.suara.ef_('koin'); setTimeout(() => e.classList.add('pergi'), 4200); setTimeout(() => e.remove(), 4800); }
   tempat(n, H) { this.bab(n, 'Tempat baru ditemukan'); this.hadiah('', H); }
   bab(j, s) { this.hud.querySelector('.bab')?.remove(); const e = h('div', { kelas: 'bab' }, h('small', {}, s), h('b', {}, j)); this.hud.append(e); setTimeout(() => e.remove(), 4200); }

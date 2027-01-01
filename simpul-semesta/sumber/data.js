@@ -81,6 +81,8 @@ for (const k in SENJATA) SENJATA[k].id = k;
 // tulang = tulang senjata di tangan, a = arah bilah, l = arah lebar bilah, s = ukuran, g = jarak pelindung dari genggaman. Tokoh lain memakai tinju, sihir, atau alatnya sendiri.
 const AP = (s, g = .082, a = [-.27, -.346, .898], l = [.559, .704, .44]) => ({ jenis: 'pedang', tulang: 'pedang_tangan', s, g, a, l }), LK = [[-.234, -.3, .925], [.57, .73, .38]];
 export const AYUN = { kaien: AP(.72, .085, ...LK), kenjiro: AP(.6, .08, ...LK), aurelia: AP(.7), talia: AP(.62), rakael: AP(.65), taka: AP(.58, .078, ...LK), kirara: AP(.65), lin: { jenis: 'tombak', tulang: 'tongkat_tangan', s: .82, g: .085, a: [-.308, -.394, .866], l: [.948, -.054, .313] } };
+// senjata yang menyatu dengan tulang tangan di modelnya, dipisah saat dimuat supaya bisa disembunyikan: [tulang asal, tulang baru, awalan nama jaring]
+export const PISAH = { puspa: ['tangan_kanan', 'rapier_tangan', 'kostum_'] };
 export const tampakDiTangan = (k, id) => !!id && AYUN[k]?.jenis === SENJATA[id].jenis;
 export const JENIS = { pedang: 'Pedang', tombak: 'Tombak', busur: 'Busur', kitab: 'Kitab', kipas: 'Kipas', cakram: 'Cakram', palu: 'Palu' };
 export const PELUANG = { ssr: .01, s5: .03, biasa: .16, s4: .2, s3: .6 }, PITY = 70, HARGA = 10, TIKET_BARU = 50;
