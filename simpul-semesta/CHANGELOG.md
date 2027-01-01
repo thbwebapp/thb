@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## 1.0.2 (1 Januari 2027)
+- Bos lebih ringan: nyawa dan serangannya dikurangi. Setiap kali regu kalah, musuh di bab itu sedikit melemah.
+
 ## 1.0.1 (1 Januari 2027)
 - Perangkat atau peramban tanpa dukungan 3D kini mendapat penjelasan, bukan layar kosong.
 
