@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## 1.2.0 (1 Januari 2027)
+- Dua karakter SSR baru, rancangan orisinal: Ren, Penemu Teratai dari Lembah Seribu Lentera (unsur Cahaya), dan Kirara, Pendekar Branjangan dari Rimba Cakarangin (unsur Bayu).
+- Jurus Ren: Kelopak Terbang dan Teratai Raksasa. Jurus Kirara: Kawanan Branjangan dan Menembus Awan. Masing-masing 5 kostum dan 3 bab kisah, bertemu Ki Wungkal, Yuna, Mpu Gendis, dan Taka.
+- Kamera jurus pamungkas ikut naik saat karakter melompat tinggi, jadi wajahnya tidak terpotong.
+- Sekarang 51 karakter (26 SSR, 25 biasa) dan 128 bab kisah karakter.
+
 ## 1.1.1 (1 Januari 2027)
 - Tingkat musuh di cerita naik lebih landai, dan serangan bos dikurangi lagi.
 - Setiap kali regu kalah, musuh di bab itu melemah lebih banyak (serangan 20%, nyawa 10%, sampai 8 kali). Di versi 1.0.2, sebagian karakter bisa kalah berkali-kali di bab 7 dan 8 tanpa kemajuan.

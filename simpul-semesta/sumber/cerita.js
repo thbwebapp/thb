@@ -12,6 +12,8 @@ export const AWAL = {
   kaien: 'Gunung yang kujaga padam dalam satu tarikan napas. Laharnya tersedot ke dalam retakan hitam.|Pendekar tanpa gunung tetap pendekar. Aku akan mengambil apinya kembali.', mirei: 'Daun maple gugur ke atas. Aku berhenti menari dan melihat musim tertarik masuk ke langit.|Kalau musim gugur bisa dicuri, berarti ia juga bisa dijemput pulang.', lin: 'Rumpun bambuku berbisik satu kata yang sama sepanjang malam: robek.|Guruku bilang bambu tidak pernah bohong. Maka aku mengambil tongkat dan berjalan.', kaizen: 'Seratus musim aku memukul batu yang sama. Hari ini batu itu retak sebelum kusentuh.|Ada yang memukul dunia ini dari sisi lain. Aku ingin melihat wajahnya.',
   hiroto: 'Jembatan utama Voltara runtuh. Kutahan dengan dua tangan sampai orang terakhir menyeberang.|Baja yang kutahan bukan patah karena berat. Baja itu lupa cara menjadi baja.', sumire: 'Kebun atap sekolah layu dalam semenit, kecuali satu tunas yang tumbuh dari retakan udara.|Tunas itu menunjuk ke satu arah. Aku mengikutinya.', rei: 'Turbinku berputar mundur di langit Voltara, dan aku jatuh menembus awan yang bukan milik kota ini.|Untung aku pandai jatuh. Sekarang aku harus pandai mencari jalan.', ryuuto: 'Petir di darahku menjawab guntur yang datang dari luar dunia.|Selama ini aku menahan naga itu. Kali ini aku akan bertanya siapa yang memanggilnya.', chika: 'Konserku penuh, lalu semua suara hilang. Bukan sunyi. Suaranya dicabut seperti benang.|Panggung tanpa suara itu menyebalkan. Akan kurebut lagi, satu nada demi satu nada.', kenjiro: 'Bayanganku pergi lebih dulu sebelum aku melangkah. Ia masuk ke celah di dinding gang.|Orang boleh mencuri apa saja dariku, kecuali bayanganku.',
   chiaki: 'Semua kamera Voltara mati selama satu detik. Bagi orang lain itu gangguan kecil. Bagiku, seseorang telah mencuri satu detik.|Jejaknya berakhir di langit yang retak. Tidak ada kata sandi di sana, jadi aku langsung masuk.',
+  ren: 'Ranselku mekar sendiri tengah malam, padahal kuncinya ada di sakuku. Ia menunjuk ke langit, lalu batuk asap.|Mesin yang baik tahu kapan dunia rusak. Aku cuma tukang yang ikut sambil membawa obeng.',
+  kirara: 'Tiap fajar aku naik menembus awan untuk mendengar langit bernapas. Pagi ini langit menahan napasnya.|Ada robekan di tempat matahari seharusnya terbit. Kalau langit tidak berani bernyanyi, biar aku yang mulai.',
   aurelia: 'Lonceng Kastil Argent berdentang tiga belas kali, dan Ratu tidak bangun lagi.|Aku bersumpah menjaga fajar kerajaan ini. Fajar itu kini tersangkut di langit yang retak.', talia: 'Perisaiku menahan sesuatu yang tidak terlihat semalaman. Paginya, ada goresan berbentuk benang.|Gerbang ini kutitipkan pada kawan. Aku harus menjaga gerbang yang lebih besar.', soraia: 'Aku menghitung bintang tiap malam. Semalam jumlahnya berkurang tujuh.|Tujuh bintang, tujuh dunia. Hitunganku tidak pernah kebetulan.', selene: 'Anak panahku terbang ke bulan dan tidak pernah turun.|Yang turun justru sehelai benang perak, dan di ujungnya ada nama yang belum kukenal.',
   rakael: 'Angin selalu memberi tahu jalan pulang. Pagi ini angin diam.|Pengembara tidak takut tersesat. Yang kutakuti adalah rumah yang ikut hilang.', taka: 'Elangku kembali membawa sehelai bulu burung yang tidak ada di dunia mana pun yang kukenal.|Ia terus menoleh ke langit yang robek. Baiklah, Sobat, kita berangkat.', wira: 'Aku sedang tidur siang di dahan paling enak ketika dahannya pindah ke dunia lain.|Mengganggu tidur macan itu ada harganya. Mari kita tagih.', yuna: 'Seribu lentera padam bersamaan, kecuali satu yang kupegang.|Setiap lentera adalah janji. Aku akan mengantarkan apinya ke semua janji yang gelap.', kunang: 'Kunang-kunang di telagaku berbaris membentuk panah. Mereka menunjuk retakan di atas air.|Topengku bergetar. Ia ingat tempat itu, walau aku tidak.', kazumi: 'Hujan turun ke samping. Payungku protes.|Penjaga hujan yang baik harus tahu ke mana hujannya pergi. Jadi kuikuti saja, sambil basah.'
 };
@@ -569,6 +571,25 @@ taka: Kawananannya memanggil. Elangku ingin ikut mereka, tetapi ia menunggu izin
 rakael: Teman yang boleh pergi adalah teman yang akan kembali.
 taka (Panggil_Elang): Terbanglah, Sobat! Kalau bosan, kamu tahu jalan ke bahuku.
 taka: Ia berputar satu kali, lalu menunjuk Simpul. Lihat? Ia tetap menuntunku.`,
+  kirara: `= Lagu yang Jatuh | cakarangin
+> sarang
+kirara: Burung branjangan bernyanyi sambil naik. Pagi ini mereka naik, lalu lagunya jatuh satu per satu.
+! ambil 4 Potongan Lagu
+kirara: Semuanya terkumpul. Lagunya utuh, tetapi tidak ada yang berani bernyanyi duluan.
+= Angin Rasa Klepon | nusa
+> sawah
+mpu_gendis (Jurus_Angin): Naik itu gampang, Cah Ayu. Yang susah itu mendarat tanpa menumpahkan teh.
+kirara: Aku selalu mendarat dengan pedang lebih dulu, Nek.
+! lawan tuyul 4
+mpu_gendis (Kuda_Kuda): Coba sekali lagi sambil membawa klepon ini. Kalau jatuh, kamu yang menyapu.
+kirara: Kleponnya selamat! Jadi mendarat itu soal menjaga sesuatu, bukan soal menghantam tanah.
+= Bernyanyi Duluan | cakarangin
+> curug
+kirara: Guruku naik menembus awan dan tidak kembali. Sejak itu aku terbang sendirian supaya tidak perlu menunggu siapa pun.
+* duel kirara bayang
+taka (Panggil_Elang): Elangku mau ikut naik. Syaratnya satu: kamu yang bernyanyi duluan.
+kirara (Menembus_Awan): Baik. Dengarkan lagunya sampai habis!
+kirara: Dari atas awan kulihat sehelai bulu guruku, melayang ke arah Simpul. Kali ini aku tidak naik sendirian.`,
   wira: `= Tidur yang Terganggu | cakarangin
 > gua
 wira: Dahanku hilang, bantalku hilang, dan ada bayangan yang mendengkur di guaku. Keterlaluan.
@@ -588,6 +609,25 @@ wira: Kawananku habis diburu. Sejak itu aku tidak pernah tidur nyenyak.
 rakael: Malam ini kami bergiliran jaga. Tidurlah.
 wira (Jurus): Raungan ini untuk kawananku yang dulu, dan untuk kawananku yang baru.
 wira: Aku tidur delapan jam. Dalam mimpiku ada alat tenun raksasa. Ayo, sebelum aku mengantuk lagi.`,
+  ren: `= Teratai yang Batuk | lentera
+> telaga
+ren: Teratai di telaga ini berhenti mekar. Kuperiksa akarnya. Ada yang mencuri putarannya!
+! ambil 4 Roda Gigi Kecil
+ren: Terpasang! Satu kelopak terbuka, satu baut tersisa. Baut yang tersisa selalu membuatku curiga.
+= Pukul Sekali Saja | nusa
+> desa
+ki_wungkal (Tempa): Logammu bagus, Nak. Tetapi kamu membuatnya sambil terburu-buru. Dengar, ia gemetar.
+ren: Ideku dua belas sehari, Mpu. Kalau tidak cepat, idenya keburu kabur.
+! lawan api 3
+ki_wungkal: Ide yang memang milikmu akan kembali. Sekarang pukul sekali saja. Pelan.
+ren: Bunyinya lain. Seperti orang yang akhirnya boleh duduk.
+= Untuk Siapa Ia Mekar | lentera
+> kuil
+ren: Ransel ini awalnya kubuat untuk Nenek. Kakinya sakit, dan ia ingin melihat teratai tanpa turun ke telaga.
+* duel ren bayang
+yuna: Lentera nenekmu masih menyala di sini. Janjinya: "Ren, kalau sudah selesai, tunjukkan padaku."
+ren (Teratai_Raksasa): Nek, lihat! Tidak perlu turun. Terataiku yang naik!
+ren: Semua kelopaknya menunjuk ke Simpul. Baiklah, baut cadangan sudah kubawa.`,
   yuna: `= Satu Lentera Tersisa | lentera
 > kuil
 yuna: Seribu lentera padam. Yang kupegang ini milik orang yang sudah lama pergi.

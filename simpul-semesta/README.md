@@ -1,6 +1,6 @@
 # Simpul Semesta
 
-RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan, tujuh permata harus dimurnikan, dan kisah 49 karakter bertemu di satu simpul.
+RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan, tujuh permata harus dimurnikan, dan kisah 51 karakter bertemu di satu simpul.
 
 **Main:** https://portal.thbschool.com/simpul-semesta/
 
@@ -10,7 +10,7 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 |---|---|
 | `sumber/` | Kode asli. `data.js` = karakter, senjata, peluang, musuh. `cerita.js` = seluruh naskah. `jagat.js` = bentuk dunia dan peti. |
 | `permainan.js` | Hasil rakitan `sumber/`. Jangan diubah langsung. |
-| `gambar/` | Potret 49 karakter |
+| `gambar/` | Potret 51 karakter |
 | `model/` | Model musuh yang diringankan. Karakter dimuat dari `../3Dmodel/models/karakter/` |
 | `sql/pasang.sql` | Aturan server dan simpanan akun sekolah (tabel `ss_simpan`, fungsi `ss_main`). Dibuat oleh `alat/buat_sql.mjs` |
 | `alat/` | Perakit, pemeriksa naskah, pembuat SQL |
