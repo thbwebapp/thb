@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## 1.3.2 (1 Januari 2027)
+- Peta kecil, tombol, dan bilah nyawa digambar sebagai lapisan kecil terpisah. Lebih ringan, dan tidak tergambar ganda di Android baru.
+
 ## 1.3.1 (1 Januari 2027)
 - Tombol sentuh langsung tampil di semua HP dan tablet, termasuk yang punya pena.
 - Warna latar wajah dan nama tokoh tetap tampil di Android yang perambannya belum diperbarui.

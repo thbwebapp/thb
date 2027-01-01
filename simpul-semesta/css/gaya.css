@@ -26,7 +26,8 @@ h1, h2 { font-family: var(--judul); font-weight: 700; line-height: 1.1; text-wra
 .unsur { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; rotate: 45deg; background: var(--u); color: #1c1440; flex: none; margin: 4px; } .unsur .ik { rotate: -45deg; width: 19px; height: 19px; stroke-width: 2.2; }
 /* ---- saat bermain */
 .hud { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; } .main .hud { opacity: 1; } .sinema .hud, .panel .hud { opacity: 0; visibility: hidden; } .sinema #kendali, .panel #kendali { visibility: hidden; }
-.hud button { pointer-events: auto; } .kata, .dapat { visibility: visible; }
+/* tiap bagian punya lapisan gambar sendiri: satu lapisan selebar layar yang berubah terus tergambar ganda di WebView Android baru */
+.hud > *, .tombol > * { will-change: transform; } .hud button { pointer-events: auto; } .kata, .dapat { visibility: visible; }
 .hud.luka::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 90px rgba(255, 70, 60, .65); animation: luka .5s forwards; } @keyframes luka { to { opacity: 0; } }
 .kiri-atas { position: absolute; left: var(--ki); top: var(--at); display: flex; gap: 12px; align-items: flex-start; }
 .bingkai-peta { position: relative; width: 124px; height: 124px; border-radius: 50%; padding: 4px; background: conic-gradient(from 20deg, var(--emas2), #b48cff, #7ae8ff, var(--emas2)); box-shadow: 0 3px 14px rgba(21, 15, 51, .5); flex: none; } .peta-kecil { width: 100%; height: 100%; border-radius: 50%; display: block; } .utara { position: absolute; top: -5px; left: 50%; translate: -50%; font: 800 11px/1 var(--badan); background: var(--malam); color: var(--emas2); padding: 3px 6px; border-radius: 9px; }
