@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { bahanAjaib, tangga, waktuS } from './bahan.js';
 import { TOKOH, KOSTUM_BIASA, SENJATA } from './data.js';
-export const KOLEKSI = '../3Dmodel/models/karakter/';
+export const KOLEKSI = 'https://nikokusuma.github.io/model-3d/models/karakter/';
 const muat = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), SIMPAN = new Map(); let macet = 0;
 async function unduh(url) { for (let n = 0; ; n++) { try { const r = await fetch(url); if (!r.ok) throw Object.assign(new Error(url + ' ' + r.status), { mati: r.status === 404 && n > 1 }); const b = await r.arrayBuffer(); if (n) sinyal(-1); return b; } catch (e) { if (e.mati || n > 9) throw e; if (!n) sinyal(1); await jeda(Math.min(6000, 500 * 1.7 ** n)); } } }
 function sinyal(n) { macet = Math.max(0, macet + n); let e = document.getElementById('sinyal'); if (!e) { e = document.createElement('div'); e.id = 'sinyal'; e.setAttribute('role', 'status'); e.textContent = 'Internet tersendat. Sedang mencoba lagi…'; (document.getElementById('wadah') || document.body).append(e); } e.classList.toggle('ada', macet > 0); }
