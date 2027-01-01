@@ -10,10 +10,10 @@ Pindahan dari `nikokusuma/thb` (Desember 2026), lengkap dengan riwayat perubahan
 
 | Kelompok | Folder |
 |---|---|
-| Alat Guru | `data-sekolah` (daftar siswa dan guru untuk semua aplikasi), `request-guru` (permintaan guru yang dikerjakan otomatis), `presensi-jurnal` (presensi, jurnal mengajar, rekap kehadiran untuk Rapor), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (Koleksi Model 3D) |
+| Alat Guru | `data-sekolah` (daftar siswa dan guru untuk semua aplikasi), `request-guru` (permintaan guru yang dikerjakan otomatis), `presensi-jurnal` (presensi, jurnal mengajar, rekap kehadiran untuk Rapor), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (pengalih ke Koleksi Model 3D di repo `nikokusuma/model-3d`) |
 | Pelajaran | `ujian` (simulasi TKA, ulangan, ujian semester), `kelas-juara`, `lab-blok`, `spasial`, `belajar-3d`, `rantai-makanan`, `unsur-rupa`, `grammar-lab`, `a-atau-an` |
 | Mandarin | `urutan-goresan`, `lengkapi-goresan`, `cari-radikal`, `susun-kalimat` |
-| Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `simpul-semesta` (RPG 3D dengan 48 karakter dari `3Dmodel`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
+| Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `simpul-semesta` (RPG 3D dengan karakter dari repo `nikokusuma/model-3d`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
 | Video | `video-cerita`, `video-faceless` |
 | Pendukung | `_inti` (inti keamanan database untuk aplikasi baru), `sampul` (aplikasi Cetak Sampul lama, sudah menyatu dengan `rapor`), `nusablok-apk` dan `simpul-semesta-apk` (pembungkus Android), `index.html` (portal), `pindah.html` (penerima progres dari alamat lama) |
 
@@ -34,7 +34,7 @@ Jangan mengganti nama folder ini tanpa mengubah aplikasi yang memakainya:
 - `kelas-juara` dan `ujian` memakai `bank-soal`; `ujian` juga memakai font aksara Jawa di `kelas-juara/assets`
 - `data-sekolah`, `presensi-jurnal`, dan `ujian` memakai akun dan daftar siswa yang sama (awalan database `pj_`)
 - `data-sekolah` mengirim akun ke `kelas-juara`, `nusablok`, `penjaga-kode`, `lab-blok`, `3D-fashion`, `request-guru`, Satria Nusantara, serta Crush Bot dan Tambang Gua (repo `nikokusuma/games`); `rapor` terhubung lewat tombol di menu Kelas & Siswa
-- `rantai-makanan` dan `simpul-semesta` memakai `3Dmodel` (`simpul-semesta` memuat berkas di `3Dmodel/models/karakter`; jangan mengganti nama atau menghapusnya). Semua GLB di sana disimpan ringkas (meshopt), jadi aplikasi wajib memakai `GLTFLoader().setMeshoptDecoder(MeshoptDecoder)`; petunjuk: `3Dmodel/kode-sumber/ringkas/BACA_RINGKAS.md`
+- `rantai-makanan` dan `simpul-semesta` memuat model dari repo `nikokusuma/model-3d` (https://nikokusuma.github.io/model-3d/, berkas di `models/<kategori>/`; jangan mengganti nama atau menghapusnya). Semua GLB di sana disimpan ringkas (meshopt), jadi aplikasi wajib memakai `GLTFLoader().setMeshoptDecoder(MeshoptDecoder)`; petunjuk: `kode-sumber/ringkas/BACA_RINGKAS.md` di repo itu. Folder `3Dmodel` di sini hanya pengalih dan cadangan lama: model baru tidak ditambahkan ke sini
 - `simpul-semesta` memakai akun `pj_` dan koin `kelas-juara` (awalan database `ss_`)
 - `cari-radikal` dan `lengkapi-goresan` memakai `urutan-goresan`
 
