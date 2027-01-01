@@ -1,8 +1,0 @@
-# gabung.py - periksa jumlah frame, kartu penutup, gabung dengan suara, hasil/<FILE>.mp4 (dijalankan dari folder episode)
-import json,subprocess,os,sys; sys.path.insert(0,os.getcwd()); import cerita; FPS=30 if cerita.NO<5 else 24
-D=os.path.dirname(os.path.abspath(__file__)); T=json.load(open('kerja/tl.json'))['shots']; P=lambda f: int(subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(','))
-o=dict(cerita.LANJUT); fr=o.pop('latar'); end=T[-1]; o['lama']=end['dur']; tot=0
-for s in T[:-1]: n=P(f"kerja/klip/{s['n']}.mp4"); e=round((s['t0']+s['dur'])*FPS)-round(s['t0']*FPS); tot+=n; assert abs(n-e)<=1,(s['n'],n,e)
-subprocess.run(['ffmpeg','-v','error','-y','-ss',str(fr[1]),'-i',f'kerja/klip/{fr[0]}.mp4','-frames:v','1','kerja/latar.png'],check=True); subprocess.run([sys.executable,D+'/penutup_ep.py','kerja/latar.png',json.dumps(o)],check=True)
-open('kerja/daftar.txt','w').write(''.join(f"file 'klip/{s['n']}.mp4'\n" for s in T)); os.makedirs('hasil',exist_ok=True); h=f'hasil/{cerita.FILE}.mp4'
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','kerja/daftar.txt','-i','kerja/campur.wav','-map','0:v','-map','1:a',*(['-c:v','copy'] if cerita.NO>=4 else ['-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-profile:v','high']),'-c:a','aac','-b:a','192k','-movflags','+faststart','-metadata','title='+cerita.JUDUL,'-shortest',h],check=True); print('frame',tot+P('kerja/klip/end.mp4'),subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,size','-of','compact',h],capture_output=True,text=True).stdout)
