@@ -1,0 +1,15 @@
+01-01 12:07:35.759  7025  7025 D Capacitor: Starting BridgeActivity
+01-01 12:11:23.408   146   146 I lowmemorykiller: lmkd data connection established
+01-01 12:11:23.441   146   146 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 12:11:23.441   146   146 I lowmemorykiller: Properties reinitilized
+01-01 12:11:23.442  7547  7547 I lowmemorykiller: lmkd updated properties successfully
+01-01 12:11:23.442   146   146 I lowmemorykiller: lmkd data connection dropped
+01-01 12:11:23.442   146   146 I lowmemorykiller: closing lmkd data connection
+01-01 12:11:23.559   146   146 I lowmemorykiller: Kill 'com.android.carrierconfig' (1641), uid 10147, oom_score_adj 999 to free 76452kB rss, 10848kB swap; reason: device is not responding
+01-01 12:11:23.622   510   954 I ActivityManager: Process com.android.carrierconfig (pid 1641) has died: cch+99 CEM 
+01-01 12:12:15.378   510   529 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process_scheduled (pid 7571) has died: cch+5 CEM 
+01-01 12:12:16.807   510   907 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7608) has died: fg  RCVR
+01-01 12:12:16.960   510   529 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7652) has died: fg  RCVR
+01-01 12:12:17.090   510  2641 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7673) has died: fg  RCVR
+01-01 12:12:17.293   510   529 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7692) has died: fg  RCVR
+01-01 12:12:17.461   510   954 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 7711) has died: fg  RCVR

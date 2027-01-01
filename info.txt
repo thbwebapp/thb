@@ -1,0 +1,12 @@
+    versionName=109.0.5414.123
+12:08:39 01judul            TOTAL PSS:    78351            TOTAL RSS:   229636      TOTAL SWAP (KB):      808
+12:09:11 02awal            TOTAL PSS:    85566            TOTAL RSS:   240720       TOTAL SWAP PSS:        1
+12:09:25 03tanya            TOTAL PSS:    85514            TOTAL RSS:   240668       TOTAL SWAP PSS:        1
+12:09:47 04muat            TOTAL PSS:    91266            TOTAL RSS:   247244       TOTAL SWAP PSS:        1
+12:11:00 05main            TOTAL PSS:   109811            TOTAL RSS:   260628       TOTAL SWAP PSS:       71
+12:12:22 06main            TOTAL PSS:   110022            TOTAL RSS:   260092       TOTAL SWAP PSS:       73
+12:12:31 07jalan            TOTAL PSS:   110172            TOTAL RSS:   260340       TOTAL SWAP PSS:       73
+12:13:00 08tenun            TOTAL PSS:   110552            TOTAL RSS:   260752       TOTAL SWAP PSS:       73
+12:13:11 09kembali            TOTAL PSS:   110672            TOTAL RSS:   260956       TOTAL SWAP PSS:       73
+    topResumedActivity=ActivityRecord{e24b284 u0 id.thb.simpulsemesta/.MainActivity} t10}
+12:13:43 10luring            TOTAL PSS:    65507            TOTAL RSS:   202320       TOTAL SWAP PSS:       83
