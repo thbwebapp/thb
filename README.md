@@ -25,6 +25,8 @@ Buat folder baru berisi `index.html`. Menu di portal muncul otomatis. Untuk meng
 {"nama":"Nama Aplikasi","ikon":"🎨","warna":"merah","kategori":"Game","deskripsi":"Penjelasan singkat."}
 ```
 
+Pilihan `warna`: merah, biru, kuning, hijau, ungu, oranye, toska, merah muda, cokelat, abu, atau kode seperti `#6a4bd0`.
+
 ## Folder yang saling bergantung
 
 Jangan mengganti nama folder ini tanpa mengubah aplikasi yang memakainya:
