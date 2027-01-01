@@ -1,6 +1,6 @@
 #!/bin/bash
 mkdir -p hasil; A="timeout 40 adb"; f() { $A exec-out screencap -p > hasil/$1.png; echo "$(date +%T) $1 $($A shell dumpsys meminfo id.thb.simpulsemesta 2>/dev/null | grep -m1 'TOTAL PSS')" >> hasil/info.txt; }
-$A shell settings put secure immersive_mode_confirmations confirmed; $A shell settings put global hide_error_dialogs 1
+$A shell dumpsys package com.google.android.webview | grep -m1 versionName > hasil/info.txt; $A shell settings put secure immersive_mode_confirmations confirmed; $A shell settings put global hide_error_dialogs 1
 sleep 20; $A shell pm disable-user --user 0 com.google.android.apps.nexuslauncher; $A shell am force-stop com.google.android.apps.nexuslauncher; sleep 5; $A shell input keyevent 66
 curl -fsSL -o SimpulSemesta.apk "https://github.com/thbwebapp/thb/releases/download/simpul-semesta-apk/SimpulSemesta.apk"
 $A install -r SimpulSemesta.apk; sleep 40; $A logcat -c; (timeout 700 adb logcat > /tmp/semua.txt 2>/dev/null &)

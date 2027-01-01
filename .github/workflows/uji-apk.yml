@@ -14,6 +14,10 @@ permissions:
 jobs:
   uji:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 36]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +29,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 15
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -37,6 +41,6 @@ jobs:
         if: always()
         run: |
           mkdir -p kirim && cp -r hasil/* kirim/ 2>/dev/null; cp SimpulSemesta.apk kirim/; cd kirim
-          git init -q -b hasil-uji-apk && git config user.name uji && git config user.email uji@users.noreply.github.com
+          git init -q -b hasil-uji-apk-${{ matrix.api }} && git config user.name uji && git config user.email uji@users.noreply.github.com
           git add -A && git commit -qm "Hasil uji APK"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hasil-uji-apk
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hasil-uji-apk-${{ matrix.api }}
