@@ -1,5 +1,5 @@
 {
- "versi": "1.39.0",
+ "versi": "1.40.0",
  "model": [
   {
    "id": "prahara",
@@ -3869,6 +3869,27 @@
    "tanggal": "2027-01-01",
    "catatan": "v1.0 (5 kostum) tokoh anime orisinal untuk Simpul Semesta: rambut merah ceri berhias mawar, rok berkelopak, pedang ramping; 10 klip tari pedang",
    "wajah": "mata anggun, muka bulat, alis lembut, hidung kecil, mulut kecil, pola hati, sorot ganda, rona lembut"
+  },
+  {
+   "id": "chiaki",
+   "nama": "Chiaki",
+   "kategori": "karakter",
+   "grup": "Karakter",
+   "glb": "models/karakter/chiaki.glb",
+   "glb_kostum": "models/karakter/chiaki_kostum.glb",
+   "kostum": [
+    "Asli",
+    "Sandi Merah",
+    "Hantu Salju",
+    "Hoodie Peretas",
+    "Batik Sirkuit",
+    "Mantel Malam Kota"
+   ],
+   "pratinjau": "models/karakter/chiaki.jpg",
+   "versi": "1.0",
+   "tanggal": "2027-01-01",
+   "catatan": "v1.0 (5 kostum) agen siber dari gambar turnaround milik sendiri: rambut bob biru tua berujung toska, implan perak di pelipis, baju ketat hitam bergaris toska, jaket pendek lepas bahu, zirah putih di bahu, siku, dan lengan dengan layar hologram; gaya anime bergaris tepi, 45 tulang, kedip dan mulut; 12 klip: Diam, Siaga, Jalan, Lompat, Pukul, Tendang, Melambai, Bicara, Kena, Lari, Bilah_Hologram, Satelit_Biru. Bilah_Hologram = dua bilah cahaya keluar dari pelindung lengan; Satelit_Biru = layar hologram, cincin satelit di langit, lalu sinar jatuh di depan; dibuat dengan skill model-3d-anime v1.7",
+   "wajah": "mata tajam, muka khusus lancip, alis tegas miring, hidung mancung, mulut datar, pola cincin, sorot lonjong"
   }
  ]
 }
