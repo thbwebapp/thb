@@ -1,6 +1,6 @@
 # Alat pembuat model 3D "nyata" v3.0
 
-Alat ini membuat model 3D yang menyerupai aslinya: tubuh manusia anatomi dengan jari beruas, hewan dengan rangka lengkap, dan benda keras berbahan nyata. Semua dibuat dari kode, langsung bersama rangka dan animasinya. Hasilnya satu berkas GLB biasa tanpa ekstensi wajib, jadi bisa dibuka di halaman web, PowerPoint, dan penampil 3D lain.
+Alat ini membuat model 3D yang menyerupai aslinya: tubuh manusia anatomi dengan jari beruas, hewan dengan rangka lengkap, dan benda keras berbahan nyata. Semua dibuat dari kode, langsung bersama rangka dan animasinya. Hasilnya satu berkas GLB biasa tanpa ekstensi wajib, jadi bisa dibuka di halaman web, PowerPoint, dan penampil 3D lain. Sebelum disimpan ke `3Dmodel/models/`, berkas itu dikecilkan dengan `../ringkas/ringkas.mjs` (lihat `../ringkas/BACA_RINGKAS.md`); tombol **Unduh model** di halaman koleksi tetap memberi GLB biasa.
 
 Standar ini menggantikan alat `../halus` (v2.0). Berkas `../halus/halus.py` dan `../halus/bentuk_putar.py` masih dipakai sebagai pustaka kecil di dalamnya, jadi jangan dihapus.
 
@@ -11,6 +11,7 @@ pip install numpy scipy numba scikit-image pyfqmr xatlas embreex pillow mapbox_e
 npm install            # three dan gltf-validator, hanya untuk foto cek dan validasi
 python3 model/guru.py  # hasil: keluar/guru.glb
 python3 cek.py keluar/guru.glb
+node ../ringkas/ringkas.mjs keluar/guru.glb   # paling akhir, sesudah semua pemeriksaan
 ```
 
 Saat menjalankan dua model sekaligus, pakai `NUMBA_NUM_THREADS=1` supaya cepat (sekitar 20-30 detik per orang).
