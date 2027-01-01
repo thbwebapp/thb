@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## 1.0.1 (1 Januari 2027)
+- Perangkat atau peramban tanpa dukungan 3D kini mendapat penjelasan, bukan layar kosong.
+
 ## 1.0.0 (1 Januari 2027)
 - Rilis pertama: 7 dunia dan Simpul Semesta, 48 karakter (23 SSR, 25 biasa), 23 senjata, 9 bab cerita utama, 119 bab kisah karakter.
 - Tenun (gacha) bersama untuk karakter dan senjata, bintang, kostum, tempa, Ruang Retakan dengan energi, peti, teka-teki kristal, tugas harian, toko.
