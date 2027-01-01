@@ -7,6 +7,7 @@
 // Penampil cek: pencahayaan sama dengan halaman Koleksi Model 3D (RoomEnvironment + hemisfer + matahari), latar terang, bayangan lantai.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
@@ -14,7 +15,7 @@ renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap
 const TM = {none: THREE.NoToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping, neutral: THREE.NeutralToneMapping};
 document.body.appendChild(renderer.domElement);
 const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const cache = {}, loader = new GLTFLoader();
+const cache = {}, loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const load = u => cache[u] || (cache[u] = new Promise((a, b) => loader.load(u + '?v=' + Date.now(), a, undefined, b)));
 window.render = async (s) => {
   const S = s.size || 640; renderer.setSize(S, S);

@@ -41,7 +41,7 @@
 </head>
 <body>
 <div id="side">
-  <h1>Koleksi Model 3D <small style="font-weight:400;opacity:.6;font-size:11px">v1.8.0</small></h1>
+  <h1>Koleksi Model 3D <small style="font-weight:400;opacity:.6;font-size:11px">v1.9.0</small></h1>
   <input id="cari" placeholder="Cari model…">
   <div id="kat"></div>
   <div id="daftar"></div>
@@ -60,6 +60,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {siapkanKostum} from './kostum.js';
+import {glbBiasa} from './glb_biasa.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const $=s=>document.querySelector(s);
@@ -142,11 +143,19 @@ function panelAnim(clips){
   lt.querySelector('input').checked=tampilTulang;
   el.appendChild(lt);
 }
+// unduhan (v1.9.0): berkas di situs disimpan ringkas; di sini dibuka dulu menjadi GLB biasa supaya bisa dipakai di PowerPoint dan Blender
+function unduh(alamat,teks){
+  const b=document.createElement('button');b.textContent=teks;
+  b.onclick=async()=>{b.disabled=true;b.textContent='Menyiapkan…';const a=document.createElement('a');a.download=alamat.split('/').pop();
+    try{const r=await fetch(alamat);if(!r.ok)throw new Error(r.status);a.href=URL.createObjectURL(await glbBiasa(await r.arrayBuffer(),MeshoptDecoder))}catch(e){console.warn('unduhan biasa gagal',e);a.href=alamat}
+    a.click();if(a.href.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(a.href),60000);b.textContent=teks;b.disabled=false};
+  return b;
+}
 function bar(m){
   const el=$('#bar');el.innerHTML='';
   const r=document.createElement('button');r.textContent='Putar otomatis';r.className=putar?'on':'';r.onclick=()=>{putar=!putar;ctl.autoRotate=putar;r.classList.toggle('on',putar)};el.appendChild(r);
-  if(m.glb){const a=document.createElement('a');a.href=m.glb;a.textContent='Unduh model';a.download='';el.appendChild(a)}
-  if(m.glb_kostum){const a=document.createElement('a');a.href=m.glb_kostum;a.textContent='Unduh kostum';a.download='';el.appendChild(a)}
+  if(m.glb)el.appendChild(unduh(m.glb,'Unduh model'));
+  if(m.glb_kostum)el.appendChild(unduh(m.glb_kostum,'Unduh kostum'));
 }
 function buka(m,kostum=0){
   const ganti=aktif===m&&!!model,klipLama=ganti?clipAktif:null,no=++urutan;aktif=m;kostumKini=kostum;gambarDaftar();pesan.textContent='Memuat '+m.nama+'…';pesan.style.display='flex';
