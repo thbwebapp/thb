@@ -1,8 +1,0 @@
-// padat.mjs - mengecilkan GLB: gambar -> WebP, titik -> bilangan 16 bit, dan (mode "penuh") kompresi meshopt.
-// node padat.mjs masuk.glb keluar.glb [ringkas|penuh] [mutu]   ringkas = tanpa pembaca tambahan; penuh = perlu loader.setMeshoptDecoder(MeshoptDecoder)
-import { createRequire } from 'module'; const rq = createRequire(process.env.MODUL + '/x.js'); const imp = (n) => import(rq.resolve(n));
-const { NodeIO } = await imp('@gltf-transform/core'), { ALL_EXTENSIONS } = await imp('@gltf-transform/extensions'), F = await imp('@gltf-transform/functions'), { MeshoptEncoder, MeshoptDecoder } = await imp('meshoptimizer'), sharp = (await imp('sharp')).default; import fs from 'fs';
-const [, , a, b, mode = 'penuh', mutu = '82'] = process.argv; await MeshoptEncoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder }); io.setLogger?.({ debug() {}, info() {}, warn() {}, error: console.error });
-const d = await io.read(a); await d.transform(F.dedup({ propertyTypes: ['Accessor', 'Texture'] }), F.textureCompress({ encoder: sharp, targetFormat: 'webp', quality: +mutu, effort: 90 }), F.quantize({ quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 13, quantizeWeight: 8, quantizeColor: 8 }));
-if (mode === 'penuh') await d.transform(F.reorder({ encoder: MeshoptEncoder, target: 'size' }), F.meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeTexcoord: 13 }));
-fs.writeFileSync(b, await io.writeBinary(d)); console.log(b, fs.statSync(a).size >> 10, 'KB ->', fs.statSync(b).size >> 10, 'KB');

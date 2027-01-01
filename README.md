@@ -34,7 +34,7 @@ Jangan mengganti nama folder ini tanpa mengubah aplikasi yang memakainya:
 - `kelas-juara` dan `ujian` memakai `bank-soal`; `ujian` juga memakai font aksara Jawa di `kelas-juara/assets`
 - `data-sekolah`, `presensi-jurnal`, dan `ujian` memakai akun dan daftar siswa yang sama (awalan database `pj_`)
 - `data-sekolah` mengirim akun ke `kelas-juara`, `nusablok`, `penjaga-kode`, `lab-blok`, `3D-fashion`, `request-guru`, Satria Nusantara, serta Crush Bot dan Tambang Gua (repo `nikokusuma/games`); `rapor` terhubung lewat tombol di menu Kelas & Siswa
-- `rantai-makanan` dan `simpul-semesta` memuat model dari repo `nikokusuma/model-3d` (https://nikokusuma.github.io/model-3d/, berkas di `models/<kategori>/`; jangan mengganti nama atau menghapusnya). Semua GLB di sana disimpan ringkas (meshopt), jadi aplikasi wajib memakai `GLTFLoader().setMeshoptDecoder(MeshoptDecoder)`; petunjuk: `kode-sumber/ringkas/BACA_RINGKAS.md` di repo itu. Folder `3Dmodel` di sini hanya pengalih dan cadangan lama: model baru tidak ditambahkan ke sini
+- `rantai-makanan` dan `simpul-semesta` memuat model dari repo `nikokusuma/model-3d` (https://nikokusuma.github.io/model-3d/, berkas di `models/<kategori>/`; jangan mengganti nama atau menghapusnya). Semua GLB di sana disimpan ringkas (meshopt), jadi aplikasi wajib memakai `GLTFLoader().setMeshoptDecoder(MeshoptDecoder)`; petunjuk: `kode-sumber/ringkas/BACA_RINGKAS.md` di repo itu. Folder `3Dmodel` di sini hanya halaman pengalih; model lama ada di riwayat git sebelum 3Dmodel v1.10.1
 - `simpul-semesta` memakai akun `pj_` dan koin `kelas-juara` (awalan database `ss_`)
 - `cari-radikal` dan `lengkapi-goresan` memakai `urutan-goresan`
 
