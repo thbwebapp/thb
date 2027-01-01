@@ -15,7 +15,7 @@ Pindahan dari `nikokusuma/thb` (Desember 2026), lengkap dengan riwayat perubahan
 | Mandarin | `urutan-goresan`, `lengkapi-goresan`, `cari-radikal`, `susun-kalimat` |
 | Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `simpul-semesta` (RPG 3D dengan 48 karakter dari `3Dmodel`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
 | Video | `video-cerita`, `video-faceless` |
-| Pendukung | `_inti` (inti keamanan database untuk aplikasi baru), `sampul` (aplikasi Cetak Sampul lama, sudah menyatu dengan `rapor`), `nusablok-apk` (pembungkus Android), `index.html` (portal), `pindah.html` (penerima progres dari alamat lama) |
+| Pendukung | `_inti` (inti keamanan database untuk aplikasi baru), `sampul` (aplikasi Cetak Sampul lama, sudah menyatu dengan `rapor`), `nusablok-apk` dan `simpul-semesta-apk` (pembungkus Android), `index.html` (portal), `pindah.html` (penerima progres dari alamat lama) |
 
 ## Menambah aplikasi
 
@@ -48,3 +48,4 @@ Sebagian besar aplikasi memakai Supabase. `rapor` memakai Firebase (project `rap
 
 - `.github/workflows/jaga-aktif.yml`: menyentuh database Supabase setiap hari.
 - `.github/workflows/nusablok-apk.yml`: membuat `NusaBlok.apk` di halaman Releases.
+- `.github/workflows/simpul-semesta-apk.yml`: membuat `SimpulSemesta.apk` di halaman Releases.

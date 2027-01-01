@@ -1,0 +1,15 @@
+{
+  "appId": "id.thb.simpulsemesta",
+  "appName": "Simpul Semesta",
+  "webDir": "www",
+  "backgroundColor": "#150f33",
+  "server": {
+    "url": "https://portal.thbschool.com/simpul-semesta/",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "appendUserAgent": "SimpulSemestaAPK/1.0.0"
+  }
+}

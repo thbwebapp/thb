@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## 1.3.0 (1 Januari 2027)
+- Pemain baru mendapat 50 tarikan gratis di Tenun, tanpa koin. Tarikan gratis dipakai lebih dulu, baru Koin Simpul. Pemain yang sudah mulai sebelum versi ini juga mendapatnya sekali.
+- Di HP permainan selalu mendatar. Di Android layar menjadi penuh dan terkunci mendatar; di iPhone layar diputar otomatis walau HP dipegang tegak.
+- Formulir masuk naik ke atas saat mengetik, jadi tidak tertutup papan ketik. Tombol "Mulai bersama" selalu terlihat di HP.
+- Aplikasi Android (APK) di folder `simpul-semesta-apk`, dan permainan bisa ditambahkan ke layar utama HP.
+
 ## 1.2.0 (1 Januari 2027)
 - Dua karakter SSR baru, rancangan orisinal: Ren, Penemu Teratai dari Lembah Seribu Lentera (unsur Cahaya), dan Kirara, Pendekar Branjangan dari Rimba Cakarangin (unsur Bayu).
 - Jurus Ren: Kelopak Terbang dan Teratai Raksasa. Jurus Kirara: Kawanan Branjangan dan Menembus Awan. Masing-masing 5 kostum dan 3 bab kisah, bertemu Ki Wungkal, Yuna, Mpu Gendis, dan Taka.
