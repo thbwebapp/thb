@@ -13,7 +13,7 @@ Pindahan dari `nikokusuma/thb` (Desember 2026), lengkap dengan riwayat perubahan
 | Alat Guru | `data-sekolah` (daftar siswa dan guru untuk semua aplikasi), `request-guru` (permintaan guru yang dikerjakan otomatis), `presensi-jurnal` (presensi, jurnal mengajar, rekap kehadiran untuk Rapor), `bank-soal`, `rapor` (Rapor SD, termasuk cetak sampul), `3Dmodel` (Koleksi Model 3D) |
 | Pelajaran | `ujian` (simulasi TKA, ulangan, ujian semester), `kelas-juara`, `lab-blok`, `spasial`, `belajar-3d`, `rantai-makanan`, `unsur-rupa`, `grammar-lab`, `a-atau-an` |
 | Mandarin | `urutan-goresan`, `lengkapi-goresan`, `cari-radikal`, `susun-kalimat` |
-| Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
+| Game | `satrianusantara` (pengalih ke Satria Nusantara di satrianusantara.thbschool.com, repo `thbwebapp/satrianusantara`), `simpul-semesta` (RPG 3D dengan 48 karakter dari `3Dmodel`), `nusablok`, `penjaga-kode`, `3D-fashion`, `tebak-vocab` |
 | Video | `video-cerita`, `video-faceless` |
 | Pendukung | `_inti` (inti keamanan database untuk aplikasi baru), `sampul` (aplikasi Cetak Sampul lama, sudah menyatu dengan `rapor`), `nusablok-apk` (pembungkus Android), `index.html` (portal), `pindah.html` (penerima progres dari alamat lama) |
 
@@ -32,7 +32,8 @@ Jangan mengganti nama folder ini tanpa mengubah aplikasi yang memakainya:
 - `kelas-juara` dan `ujian` memakai `bank-soal`; `ujian` juga memakai font aksara Jawa di `kelas-juara/assets`
 - `data-sekolah`, `presensi-jurnal`, dan `ujian` memakai akun dan daftar siswa yang sama (awalan database `pj_`)
 - `data-sekolah` mengirim akun ke `kelas-juara`, `nusablok`, `penjaga-kode`, `lab-blok`, `3D-fashion`, `request-guru`, Satria Nusantara, serta Crush Bot dan Tambang Gua (repo `nikokusuma/games`); `rapor` terhubung lewat tombol di menu Kelas & Siswa
-- `rantai-makanan` memakai `3Dmodel`
+- `rantai-makanan` dan `simpul-semesta` memakai `3Dmodel` (`simpul-semesta` memuat berkas di `3Dmodel/models/karakter`; jangan mengganti nama atau menghapusnya)
+- `simpul-semesta` memakai akun `pj_` dan koin `kelas-juara` (awalan database `ss_`)
 - `cari-radikal` dan `lengkapi-goresan` memakai `urutan-goresan`
 
 ## Database

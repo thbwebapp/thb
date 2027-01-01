@@ -1,0 +1,34 @@
+# Simpul Semesta
+
+RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan, tujuh permata harus dimurnikan, dan kisah 48 karakter bertemu di satu simpul.
+
+**Main:** https://portal.thbschool.com/simpul-semesta/
+
+## Isi folder
+
+| Bagian | Isi |
+|---|---|
+| `sumber/` | Kode asli. `data.js` = karakter, senjata, peluang, musuh. `cerita.js` = seluruh naskah. `jagat.js` = bentuk dunia dan peti. |
+| `permainan.js` | Hasil rakitan `sumber/`. Jangan diubah langsung. |
+| `gambar/` | Potret 48 karakter |
+| `model/` | Model musuh yang diringankan. Karakter dimuat dari `../3Dmodel/models/karakter/` |
+| `sql/pasang.sql` | Aturan server dan simpanan akun sekolah (tabel `ss_simpan`, fungsi `ss_main`). Dibuat oleh `alat/buat_sql.mjs` |
+| `alat/` | Perakit, pemeriksa naskah, pembuat SQL |
+
+## Mengubah
+
+1. Ubah berkas di `sumber/`, naikkan `VERSI` di `sumber/alat.js`, nomor `?v=` di `index.html`, dan isi `CHANGELOG.md`.
+2. `npm install three@0.188 esbuild`, lalu `bash alat/rakit.sh`.
+3. Naskah: `node alat/periksa_cerita.mjs` harus LULUS.
+4. Bila `data.js` berubah: `node alat/buat_sql.mjs`, lalu pasang `sql/pasang.sql` di Supabase THB.
+
+## Aturan permainan
+
+- Peluang Tenun: SSR 1%, senjata bintang 5 3%, karakter biasa 16%, senjata bintang 4 20%, senjata bintang 3 60%. Tarikan ke-70 tanpa SSR pasti SSR, dihitung bersama untuk karakter dan senjata.
+- Bintang karakter: bintang 2 perlu 1 karakter yang sama, bintang 3 perlu 2, bintang 4 perlu 3, bintang 5 perlu 4.
+- Senjata bintang 3 menjadi bintang 4 dengan 3 senjata yang sama. Bintang 4 tidak bisa menjadi bintang 5.
+- Peti Kecil 5, Peti Sedang 10, Peti Besar 30 Koin Simpul.
+- 2 koin Kelas Juara menjadi 1 Koin Simpul, paling banyak 100 koin Kelas Juara sehari. Akun Kelas Juara tersambung lewat Data Sekolah.
+- Tidak ada pembelian dengan uang sungguhan.
+
+Semua hasil Tenun dan hadiah akun sekolah dihitung di server. Mode tamu menyimpan kemajuan di perangkat.
