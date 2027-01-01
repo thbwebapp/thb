@@ -23,7 +23,7 @@ export const $ = (s, a = document) => a.querySelector(s);
 // siaran kabar antarmodul
 const P = {}; export const saat = (n, f) => { (P[n] ||= []).push(f); }, kabar = (n, ...a) => { for (const f of P[n] || []) f(...a); };
 // keadaan bersama
-export const VERSI = '1.1.0';
+export const VERSI = '1.1.1';
 export const G = { mode: 'judul', set: { mutu: 'auto', musik: .6, suara: .8, otomatis: true, kecepatan: 1, tenang: false, getar: true }, waktu: 0 };
 try { Object.assign(G.set, JSON.parse(localStorage.getItem('simpul_setelan') || '{}')); } catch {}
 export const simpanSetelan = () => { try { localStorage.setItem('simpul_setelan', JSON.stringify(G.set)); } catch {} };
