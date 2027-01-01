@@ -20,9 +20,15 @@ RPG petualangan 3D orisinal Sekolah Tunas Harum Bangsa. Tujuh dunia bertabrakan,
 ## Mengubah
 
 1. Ubah berkas di `sumber/`, naikkan `VERSI` di `sumber/alat.js`, nomor `?v=` di `index.html`, dan isi `CHANGELOG.md`.
-2. `npm install three@0.188 esbuild`, lalu `bash alat/rakit.sh`.
+2. `npm install three@0.188 esbuild`, lalu `bash alat/rakit.sh`. Skrip ini juga membuat `sumber/berkas.js`, daftar sidik isi setiap model. Wajib dijalankan setiap kali model di `nikokusuma/model-3d` atau `model/` berubah, karena daftar inilah yang menentukan berkas mana yang diunduh ulang oleh pemain.
 3. Naskah: `MODEL_3D=<salinan repo model-3d> node alat/periksa_cerita.mjs` harus LULUS (bawaan: folder `model-3d` di sebelah repo ini).
 4. Bila `data.js` berubah: `node alat/buat_sql.mjs`, lalu pasang `sql/pasang.sql` di Supabase THB.
+
+## Patch tanpa unduh ulang APK
+
+- APK hanya pembungkus; permainan selalu dimuat dari portal. Cukup terbitkan versi baru seperti di atas.
+- Model disimpan di perangkat (`sumber/gudang.js`, Cache API). Saat `VERSI` naik, layar judul memasang versi baru lalu mengunduh hanya model yang sidiknya berubah.
+- APK baru hanya perlu bila `../simpul-semesta-apk` berubah (ikon, izin, pengaturan Android). Naikkan versi di `package.json` dan `capacitor.config.json` di sana serta `APK_TERBARU` di `sumber/alat.js`; pemain dengan aplikasi lama akan melihat tautan unduh.
 
 ## Aturan permainan
 

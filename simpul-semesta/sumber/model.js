@@ -4,10 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { bahanAjaib, tangga, waktuS } from './bahan.js';
-import { TOKOH, KOSTUM_BIASA, SENJATA, AYUN, tampakDiTangan } from './data.js';
-export const KOLEKSI = 'https://nikokusuma.github.io/model-3d/models/karakter/';
+import { TOKOH, KOSTUM_BIASA, SENJATA, AYUN, PISAH, tampakDiTangan } from './data.js';
+import { KOLEKSI, ambilBerkas } from './gudang.js';
 const muat = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), SIMPAN = new Map(); let macet = 0;
-async function unduh(url) { for (let n = 0; ; n++) { try { const r = await fetch(url); if (!r.ok) throw Object.assign(new Error(url + ' ' + r.status), { mati: r.status === 404 && n > 1 }); const b = await r.arrayBuffer(); if (n) sinyal(-1); return b; } catch (e) { if (e.mati || n > 9) throw e; if (!n) sinyal(1); await jeda(Math.min(6000, 500 * 1.7 ** n)); } } }
+async function unduh(url) { for (let n = 0; ; n++) { try { const b = await ambilBerkas(url); if (n) sinyal(-1); return b; } catch (e) { if ((e.kode === 404 && n > 1) || n > 9) throw e; if (!n) sinyal(1); await jeda(Math.min(6000, 500 * 1.7 ** n)); } } }
 function sinyal(n) { macet = Math.max(0, macet + n); let e = document.getElementById('sinyal'); if (!e) { e = document.createElement('div'); e.id = 'sinyal'; e.setAttribute('role', 'status'); e.textContent = 'Internet tersendat. Sedang mencoba lagi…'; (document.getElementById('wadah') || document.body).append(e); } e.classList.toggle('ada', macet > 0); }
 // ganti baju tokoh biasa: hanya bahan pakaian yang berubah warna; kulit, rambut, dan alat tetap
 const BAJU = /^(baju|bawahan|rompi|celemek|selempang|selendang|jubah|syal|hijab|topi|topi_a|ikat|pita|stagen|batik.*|kain_a|kain_b|utama|kedua|bulu|k_toska|garis_sarung2?|sabuk2?|tali_tas|sampul|guling|kaus_kaki|motif|pita_air|bulu_elang)$/, GESER = [null, [.99, .62, 0], [.58, .60, 0], [.34, .52, 0], [.76, .50, .02], [.12, .72, .06]];
@@ -18,7 +18,18 @@ async function siapkan(kunci) {
   if (v) { M.nama = v.map((x) => x.name); const no = new Set(); for (const o of L) for (const m of o.userData?.gltfExtensions?.KHR_materials_variants?.mappings || []) no.add(m.material); const B = new Map(await Promise.all([...no].map(async (i) => [i, await g.parser.getDependency('material', i)]))); for (const o of L) { const peta = [], q = o.userData?.gltfExtensions?.KHR_materials_variants, asli = o.material; if (q) { for (const { material, variants } of q.mappings) { o.material = B.get(material); g.parser.assignFinalMaterial(o); for (const k of variants) peta[k] = o.material; } o.material = asli; M.kostum.push(peta); } else M.kostum.push(null); } }
   else if (T && !T.ssr) { M.nama = KOSTUM_BIASA; const G = new Map(); for (const o of L) { const peta = [o.material]; for (let k = 1; k < 6; k++) { const m = o.material; if (!BAJU.test(m.name)) { peta[k] = m; continue; } const id = m.uuid + k; if (!G.has(id)) { const q = m.clone(), h = {}, [a, sat, tr] = GESER[k]; m.color.getHSL(h); const gl = h.l; q.color.setHSL((a + (h.h - .5) * .06 + 1) % 1, Math.max(.18, Math.min(.9, sat * (.55 + h.s * .5))), Math.max(.06, Math.min(.86, gl + tr))); G.set(id, q); } peta[k] = G.get(id); } M.kostum.push(peta); } }
   for (const o of L) { const ms = new Set([o.material, ...(M.kostum[L.indexOf(o)] || [])].filter(Boolean)); for (const m of ms) if (!m._siap) { m._siap = true; if (m.isMeshStandardMaterial) { m.envMapIntensity = .85; if (/kulit|rambut|bulu_mata|mulut/.test(m.name)) m.envMapIntensity = .5; } } o.userData.garis = o.material.name === 'garis_tepi'; o.userData.efek = induk(o, /^efek/); }
-  return M;
+  if (PISAH[kunci]) pisahkan(M, ...PISAH[kunci]); return M;
+}
+// bagian jaring yang seluruhnya menempel pada satu tulang dipindah ke tulang anak yang baru
+function pisahkan(M, asal, baru, awalan) {
+  const b = M.scene.getObjectByName(asal), T = new THREE.Bone(), R = new Map(); T.name = baru; b.add(T);
+  for (const o of M.jaring) {
+    const i = o.isSkinnedMesh && o.name.startsWith(awalan) ? o.skeleton.bones.indexOf(b) : -1; if (i < 0) continue; if (!R.has(o.skeleton)) { const q = o.skeleton; R.set(q, new THREE.Skeleton([...q.bones, T], [...q.boneInverses, q.boneInverses[i].clone()])); }
+    const g = o.geometry, J = g.attributes.skinIndex, W = g.attributes.skinWeight, P = g.attributes.position, I = g.index, n = P.count, ind = Int32Array.from({ length: n }, (_, k) => k), cari = (x) => { while (ind[x] !== x) x = ind[x] = ind[ind[x]]; return x; }, peta = new Map(), lepas = new Uint8Array(n);
+    for (let q = 0; q < n; q++) { const k = `${P.getX(q)},${P.getY(q)},${P.getZ(q)}`; if (peta.has(k)) ind[cari(q)] = cari(peta.get(k)); else peta.set(k, q); } for (let t = 0; t < I.count; t += 3) { const x = cari(I.getX(t)); ind[cari(I.getX(t + 1))] = x; ind[cari(I.getX(t + 2))] = x; }
+    for (let q = 0; q < n; q++) { let w = 0; for (let c = 0; c < 4; c++) if (J.getComponent(q, c) === i) w += W.getComponent(q, c); if (w < .9) lepas[cari(q)] = 1; } const B = R.get(o.skeleton).bones.length - 1; for (let q = 0; q < n; q++) if (!lepas[cari(q)]) for (let c = 0; c < 4; c++) if (J.getComponent(q, c) === i) J.setComponent(q, c, B); J.needsUpdate = true;
+  }
+  for (const o of M.jaring) if (R.has(o.skeleton)) o.bind(R.get(o.skeleton), o.bindMatrix);
 }
 const induk = (o, r) => { for (let p = o; p; p = p.parent) if (r.test(p.name)) return true; return false; };
 export function ambilModel(k) { if (!SIMPAN.has(k)) SIMPAN.set(k, siapkan(k).then((M) => { M.n = 0; M.akhir = performance.now(); ADA.set(k, M); return M; }, (e) => { SIMPAN.delete(k); throw e; })); return SIMPAN.get(k); }
@@ -36,7 +47,7 @@ export class Aktor {
     m.traverse((o) => { if (/^efek/.test(o.name) && !(o.isSkinnedMesh)) this.efek.push(o); });
     this.jaring.forEach((o, i) => { const a = M.jaring[i]; o.frustumCulled = false; const ef = a.userData.efek, gr = a.userData.garis; o.castShadow = PENGATURAN.bayangan && !ef && !gr && this.o.bayangan !== false && !o.material.transparent; o.receiveShadow = !ef && !gr; if (o.morphTargetDictionary) this.wajah.push(o); if (gr && (!PENGATURAN.garis || this.o.garis === false)) o.userData.sembunyi = true; });
     if (this.o.warna) { const w = C(this.o.warna), G = new Map(); for (const o of this.jaring) { if (!G.has(o.material)) { const q = o.material.clone(); if (q.color) q.color.lerp(w, /mata|nyala|gigi|iris|pupil/.test(q.name) ? 0 : .38); if (q.emissive && !/nyala/.test(q.name)) { q.emissive.copy(w); q.emissiveIntensity = .22; } G.set(o.material, q); } o.material = G.get(o.material); } }
-    m.scale.setScalar(this.o.skala || 1); { m.updateMatrixWorld(true); const K = this.tulang.kepala, y = K ? K.getWorldPosition(new V3()).y : 0; this.tinggi = y > .2 ? y + .24 * (this.o.skala || 1) : 1.5 * (this.o.skala || 1); } this.pakai(this.kostum); if (this.minta) this.pegang(...this.minta); this.sl?.removeFromParent(); this.sl = null; this.grup.add(m); const k = this.antre || ['Diam', {}]; this.antre = null; this.main(k[0], k[1]); this.mixer.update(Math.random() * 1.5); this.#efekTampak(); return this;
+    m.scale.setScalar(this.o.skala || 1); { m.updateMatrixWorld(true); const K = this.tulang.kepala, y = K ? K.getWorldPosition(new V3()).y : 0; this.tinggi = y > .2 ? y + .24 * (this.o.skala || 1) : 1.5 * (this.o.skala || 1); } this.pakai(this.kostum); if (this.minta) this.pegang(...this.minta); this.#sarungkan(); this.sl?.removeFromParent(); this.sl = null; this.grup.add(m); const k = this.antre || ['Diam', {}]; this.antre = null; this.main(k[0], k[1]); this.mixer.update(Math.random() * 1.5); this.#efekTampak(); return this;
   }
   pakai(k) { this.kostum = k; if (!this.M?.kostum.length) return; k = Math.min(k, this.M.nama.length - 1); this.jaring.forEach((o, i) => { const p = this.M.kostum[i]; if (p && p[k]) { o.material = p[k]; o.userData.mati = p[k].name === 'tak_tampak'; } o.visible = !o.userData.mati && !o.userData.sembunyi; }); }
   // senjata yang dipasang. Tulang senjata di tangan berskala 0 selama senjata tersimpan, jadi senjata hanya tampak saat dicabut.
@@ -44,8 +55,13 @@ export class Aktor {
     this.minta = [id, r]; if (!this.mixer) return; const A = AYUN[this.kunci], b = tampakDiTangan(this.kunci, id) ? this.tulang[A.tulang] : null, kn = b ? id + r : ''; if ((this.alat?.kunci || '') === kn) return; this.#lepas(); if (!b) return;
     const g = new THREE.Group(), s = buatSenjata(id, r), y = new V3(...A.a).normalize(), z = new V3(...A.l).cross(y).normalize(), x = new V3().crossVectors(y, z); s.scale.setScalar(A.s); s.position.copy(y).multiplyScalar(A.g); s.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); g.visible = false; g.add(s); b.parent.add(g); this.alat = { kunci: kn, g, b, s: b.scale.clone(), senjata: s };
   }
+  // senjata yang tersimpan (di punggung, di sarung) tidak ditampilkan di dunia; yang selalu digenggam hanya tampak selama gerakan bertarung
+  #sarungkan() {
+    const D = TOKOH[this.kunci], T = this.tulang; if (!D?.ssr || this.o.pamer) return; const ada = (...n) => n.map((x) => T[x]).filter(Boolean), dalam = [...ada('tongkat_punggung'), ...(T.pedang_sarung ? ada('sarung') : [])], genggam = ada('busur', 'panah_tangan', 'tempat_panah', 'rapier_tangan'); if (!dalam.length && !genggam.length) return;
+    this.simpanan = { dalam, genggam: genggam.filter((b) => b.name !== 'panah_tangan'), k: 0, tarung: new Set([...D.serang.map((s) => s[0]), D.jurus[0], D.pamungkas[0], ...(D.siaga === 'Diam' ? [] : [D.siaga])]) };
+  }
   #lepas() { const L = this.alat; if (!L) return; L.b.scale.copy(L.s); L.g.removeFromParent(); L.g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); this.alat = null; }
-  #gerak(dt) { const L = this.alat; if (!L) return void this.mixer.update(dt); L.b.scale.copy(L.s); this.mixer.update(dt); L.s.copy(L.b.scale); const k = L.s.x; if (L.g.visible = k > .05) { L.g.position.copy(L.b.position); L.g.quaternion.copy(L.b.quaternion); L.g.scale.setScalar(k); L.senjata.tik(dt); } L.b.scale.setScalar(1e-4); }
+  #gerak(dt) { const L = this.alat, S = this.simpanan; if (L) L.b.scale.copy(L.s); this.mixer.update(dt); if (S) { const t = S.tarung.has(this.kini); S.k = Math.min(1, Math.max(0, S.k + (t ? dt * 9 : -dt * 6))); for (const b of S.dalam) b.scale.setScalar(1e-4); for (const b of S.genggam) b.scale.setScalar(Math.max(1e-4, S.k)); } if (!L) return; L.s.copy(L.b.scale); const k = L.s.x; if (L.g.visible = k > .05) { L.g.position.copy(L.b.position); L.g.quaternion.copy(L.b.quaternion); L.g.scale.setScalar(k); L.senjata.tik(dt); } L.b.scale.setScalar(1e-4); }
   punya(n) { return !!this.M?.klip[n]; }
   main(n, o = {}) {                                            // {sekali, laju, silang, ulang, dari}
     if (!this.mixer) { this.antre = [n, o]; return null; } if (!this.M.klip[n]) n = this.M.klip[n === 'Lompat' ? 'Lari' : 'Diam'] ? (n === 'Lompat' ? 'Lari' : 'Diam') : Object.keys(this.M.klip)[0]; if (this.kini === n && !o.ulang) { this.aksi[n].timeScale = o.laju || 1; return this.aksi[n]; }
