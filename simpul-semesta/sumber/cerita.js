@@ -11,6 +11,7 @@ export const AWAL = {
   puspa: 'Di puncak tarianku, semua mawar di taman istana mekar bersamaan, lalu membeku. Pedangku berhenti di udara, menyentuh sehelai benang.|Dari robekan itu terdengar orang meminta tolong. Penari tidak meninggalkan panggung yang terluka.',
   kaien: 'Gunung yang kujaga padam dalam satu tarikan napas. Laharnya tersedot ke dalam retakan hitam.|Pendekar tanpa gunung tetap pendekar. Aku akan mengambil apinya kembali.', mirei: 'Daun maple gugur ke atas. Aku berhenti menari dan melihat musim tertarik masuk ke langit.|Kalau musim gugur bisa dicuri, berarti ia juga bisa dijemput pulang.', lin: 'Rumpun bambuku berbisik satu kata yang sama sepanjang malam: robek.|Guruku bilang bambu tidak pernah bohong. Maka aku mengambil tongkat dan berjalan.', kaizen: 'Seratus musim aku memukul batu yang sama. Hari ini batu itu retak sebelum kusentuh.|Ada yang memukul dunia ini dari sisi lain. Aku ingin melihat wajahnya.',
   hiroto: 'Jembatan utama Voltara runtuh. Kutahan dengan dua tangan sampai orang terakhir menyeberang.|Baja yang kutahan bukan patah karena berat. Baja itu lupa cara menjadi baja.', sumire: 'Kebun atap sekolah layu dalam semenit, kecuali satu tunas yang tumbuh dari retakan udara.|Tunas itu menunjuk ke satu arah. Aku mengikutinya.', rei: 'Turbinku berputar mundur di langit Voltara, dan aku jatuh menembus awan yang bukan milik kota ini.|Untung aku pandai jatuh. Sekarang aku harus pandai mencari jalan.', ryuuto: 'Petir di darahku menjawab guntur yang datang dari luar dunia.|Selama ini aku menahan naga itu. Kali ini aku akan bertanya siapa yang memanggilnya.', chika: 'Konserku penuh, lalu semua suara hilang. Bukan sunyi. Suaranya dicabut seperti benang.|Panggung tanpa suara itu menyebalkan. Akan kurebut lagi, satu nada demi satu nada.', kenjiro: 'Bayanganku pergi lebih dulu sebelum aku melangkah. Ia masuk ke celah di dinding gang.|Orang boleh mencuri apa saja dariku, kecuali bayanganku.',
+  chiaki: 'Semua kamera Voltara mati selama satu detik. Bagi orang lain itu gangguan kecil. Bagiku, seseorang telah mencuri satu detik.|Jejaknya berakhir di langit yang retak. Tidak ada kata sandi di sana, jadi aku langsung masuk.',
   aurelia: 'Lonceng Kastil Argent berdentang tiga belas kali, dan Ratu tidak bangun lagi.|Aku bersumpah menjaga fajar kerajaan ini. Fajar itu kini tersangkut di langit yang retak.', talia: 'Perisaiku menahan sesuatu yang tidak terlihat semalaman. Paginya, ada goresan berbentuk benang.|Gerbang ini kutitipkan pada kawan. Aku harus menjaga gerbang yang lebih besar.', soraia: 'Aku menghitung bintang tiap malam. Semalam jumlahnya berkurang tujuh.|Tujuh bintang, tujuh dunia. Hitunganku tidak pernah kebetulan.', selene: 'Anak panahku terbang ke bulan dan tidak pernah turun.|Yang turun justru sehelai benang perak, dan di ujungnya ada nama yang belum kukenal.',
   rakael: 'Angin selalu memberi tahu jalan pulang. Pagi ini angin diam.|Pengembara tidak takut tersesat. Yang kutakuti adalah rumah yang ikut hilang.', taka: 'Elangku kembali membawa sehelai bulu burung yang tidak ada di dunia mana pun yang kukenal.|Ia terus menoleh ke langit yang robek. Baiklah, Sobat, kita berangkat.', wira: 'Aku sedang tidur siang di dahan paling enak ketika dahannya pindah ke dunia lain.|Mengganggu tidur macan itu ada harganya. Mari kita tagih.', yuna: 'Seribu lentera padam bersamaan, kecuali satu yang kupegang.|Setiap lentera adalah janji. Aku akan mengantarkan apinya ke semua janji yang gelap.', kunang: 'Kunang-kunang di telagaku berbaris membentuk panah. Mereka menunjuk retakan di atas air.|Topengku bergetar. Ia ingat tempat itu, walau aku tidak.', kazumi: 'Hujan turun ke samping. Payungku protes.|Penjaga hujan yang baik harus tahu ke mana hujannya pergi. Jadi kuikuti saja, sambil basah.'
 };
@@ -437,6 +438,26 @@ kenjiro: Setelah guruku tiada, aku bersumpah tidak menoleh lagi. Ternyata aku me
 kenjiro (Siaga_Golok): Pulanglah. Kita kenang dia bersama-sama.
 hiroto: Bayanganmu kembali. Kau tahu, hari ini kau tersenyum. Sedikit.
 kenjiro: Jangan bilang siapa-siapa. Ayo ke Simpul.`,
+  chiaki: `= Rekaman Tanpa Wajah | voltara
+> lab
+chiaki: Seluruh kamera kota merekam pencuri suara itu. Di setiap rekaman, wajahnya dihapus. Rapi sekali.
+! ambil 4 Pecahan Sandi
+chika: Tunggu, kode itu bisa dinyanyikan! Itu nada laguku yang hilang!
+chiaki: Kalau begitu sandinya terbuka. Yang menghapus rekaman itu masuk memakai namaku.
+= Paket untuk Siapa Pun | nusa
+> desa
+mbak_kilat (Antar_Paket): Paket untuk Kak Chiaki! Pengirimnya juga Kak Chiaki. Tanggalnya tujuh tahun lalu.
+chiaki: Aku tidak ingat pernah mengirimnya. Itu berarti aku sengaja membuatnya begitu.
+! teka
+chiaki: Sebuah kunci arsip, dan satu catatan: "Buka kalau kamu sudah lelah bersembunyi."
+mbak_kilat: Sudah lelah belum, Kak? Soalnya paket ini tidak bisa dikembalikan.
+= Arsip Terakhir | voltara
+> akademi
+chiaki: Isinya semua orang yang pernah kutolong. Namaku tidak ada. Dulu kuhapus sendiri supaya tidak ada yang mencariku.
+* duel chiaki bayang
+gadis: Kakak bermata ungu! Kakak yang menyalakan lampu lorong waktu aku tersesat, kan?
+chiaki (Satelit_Biru): Semua satelit, simpan satu nama lagi. Chiaki. Jangan dihapus.
+chiaki: Ada sinyal menjawab dari Simpul. Kali ini aku datang memakai nama sendiri.`,
   aurelia: `= Lonceng Ketiga Belas | argentia
 > kastil
 aurelia: Lonceng ini hanya punya dua belas dentang. Siapa yang memukul yang ketiga belas?

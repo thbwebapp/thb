@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## 1.1.0 (1 Januari 2027)
+- Karakter SSR baru: Chiaki, Agen Sandi dari Kota Voltara (unsur Petir). Jurus Bilah Hologram dan Satelit Biru, 5 kostum, dan 3 bab kisah yang bertemu Chika dan Mbak Kilat.
+- Sekarang 49 karakter (24 SSR, 25 biasa) dan 122 bab kisah karakter.
+
 ## 1.0.2 (1 Januari 2027)
 - Bos lebih ringan: nyawa dan serangannya dikurangi. Setiap kali regu kalah, musuh di bab itu sedikit melemah.
 
