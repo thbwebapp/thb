@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## 1.6.0 (2 Januari 2027)
+- Tiga karakter SSR baru, rancangan orisinal: Rei Nol, Perakit Mesin Uap dari Kerajaan Argentia (unsur Bara); Kaiya, Penjaga Pantai Siber dari Kota Voltara (unsur Tirta); dan Saburo, Pendekar Seribu Tambal dari Negeri Kagari (unsur Rimba).
+- Jurus Rei Nol: Tinju Uap dan Jam Nol. Jurus Kaiya: Kawanan Drone dan Ombak Malam. Jurus Saburo: Daun Gugur dan Seribu Tambal.
+- Masing-masing 5 kostum dan 3 bab kisah, bertemu Dokter Kabel, Aurelia, Nala, Chika, Suri, dan Mirei.
+- Pedang yang dipasang tampak di genggaman Saburo saat ia menyerang.
+- Angka serangan tidak lagi tertinggal di layar Karakter saat menu dibuka di tengah pertarungan.
+- Sekarang 54 karakter (29 SSR, 25 biasa) dan 137 bab kisah karakter.
+
 ## 1.5.1 (1 Januari 2027)
 - Layar Menu bisa digulir walau usapan dimulai di atas bilah Musik, Suara, atau Kecepatan dialog, dan nilainya tidak ikut berubah. Bilah juga bisa digeser dengan benar saat HP dipegang tegak.
 

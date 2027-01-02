@@ -17,7 +17,7 @@ h1, h2 { font-family: var(--judul); font-weight: 700; line-height: 1.1; text-wra
 .ik.uang { stroke: none; }
 /* angka serangan */
 .angka { position: absolute; left: 0; top: 0; font: 800 21px/1 var(--badan); color: #fff; text-shadow: 0 2px 0 rgba(21, 15, 51, .8), 0 0 6px rgba(21, 15, 51, .7); will-change: transform; }
-.angka.kritis { font-size: 31px; color: var(--emas2); } .angka.luka { color: #ff8a7a; font-size: 24px; } .angka.pulih { color: #8ff0b8; } .angka.kelit { color: #9fe8ff; font-size: 18px; }
+.angka.kritis { font-size: 31px; color: var(--emas2); } .angka.luka { color: #ff8a7a; font-size: 24px; } .angka.pulih { color: #8ff0b8; } .angka.kelit { color: #9fe8ff; font-size: 18px; } .panel .angka { visibility: hidden; }
 /* wajah, bintang, uang */
 .wajah { display: block; position: relative; overflow: hidden; border-radius: 50%; background: linear-gradient(160deg, color-mix(in srgb, var(--u) 55%, #fff), color-mix(in srgb, var(--u) 70%, #2a2048)); aspect-ratio: 1; }
 .wajah img { width: 100%; height: 100%; object-fit: cover; }
