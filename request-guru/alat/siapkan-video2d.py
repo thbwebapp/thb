@@ -1,0 +1,31 @@
+# siapkan-video2d.py - salinan mesin video 2D (skill educational-cartoon-explainer) yang bisa memakai adegan gambar sendiri.
+# Pakai:  python3 siapkan-video2d.py <folder skill educational-cartoon-explainer> <folder kerja>
+# Hasil:  <folder kerja>/mesin  ->  python3 mesin/buat_video.py render <format>/naskah.json
+# Tambahan dibanding mesin asli:
+#   1. adegan "kustom" boleh berisi banyak kalimat: {"jenis":"kustom","file":"../gambar.py","fungsi":"papan","latar":"polos:biru","kamera":"diam","langkah":[{"narasi":"...","jeda":0,"tahan":1}]}
+#      file itu memuat gambar_papan(kv, t, dur, W, H, s) dan, bila perlu, bunyi_papan(s). Waktu kalimat ke-i: s.q[i]["a"] sampai s.q[i]["b"].
+#   2. suara Supertonic dipasang per kalimat tanpa dicocokkan ulang: "rekaman": {"langsung": {"sid": 1, "laju": 0.84}}
+#      (unduh dulu model Supertonic seperti di skill cinematic-video bagian 1a). Klip disimpan di <folder naskah>/../suara_st.
+#   3. efek suara "lonceng" (bel sekolah) dan "lagu" (nada angklung); subtitle lebih suka dipotong setelah koma.
+# Contoh adegan: video2d-pancaindra.py
+import os, shutil, sys
+
+KUSTOM = 'class Kustom(Adegan):\n    """Adegan buatan sendiri: langkah:[{narasi, siapa?, jeda?, tahan?}] + bunyi(s) opsional di file."""\n    def _mod(s):\n        import runpy\n        if not hasattr(s, "_m"): s._m = runpy.run_path(s.V.alamat(s.j["file"]))\n        return s._m\n    def atur(s): s.awal, s.akhir = s.j.get("awal", s.awal), s.j.get("akhir", s.akhir)\n    def ucapan(s):\n        if not s.j.get("langkah"): return super().ucapan()\n        return [dict(t=l["narasi"], siapa=l.get("siapa"), n=i, jeda=l.get("jeda", 0), tahan=l.get("tahan", .15)) for i, l in enumerate(s.j["langkah"])]\n    def bunyi(s): f = s._mod().get("bunyi_" + s.j["fungsi"]); f and f(s)\n    def siap_khusus(s): s.fn = s._mod()["gambar_" + s.j["fungsi"]]\n    def isi(s, kv, t): s.fn(kv, t, s.dur, s.W, s.H, s)\n    def sub_y(s): return s.j.get("sub_y", super().sub_y())\n\n\n'
+SUARA = '# Suara Supertonic per kalimat, dipasang langsung (tanpa pencocokan) supaya kalimat pendek tidak tertukar.\nimport os, re, json, hashlib, numpy as np, soundfile as sf, suara as SU\n_t = None\ndef _tts():\n    global _t\n    if _t is None:\n        import sherpa_onnx as so; M = os.path.expanduser("~/.cache/cine-model/st/")\n        c = so.OfflineTtsSupertonicModelConfig(*[M + f for f in ("duration_predictor.int8.onnx", "text_encoder.int8.onnx", "vector_estimator.int8.onnx", "vocoder.int8.onnx", "tts.json", "unicode_indexer.bin", "voice.bin")])\n        _t = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=c, num_threads=2)))\n    return _t\ndef klip(teks, folder, sid=1, laju=.9, fps=30, ganti=None, coba=4):\n    import sherpa_onnx as so\n    os.makedirs(folder, exist_ok=True)\n    t = re.sub(r"\\d+", lambda m: SU._angka(int(m[0])), SU.ucapan(teks, ganti)); h = hashlib.md5(f"5|{t}|{sid}|{laju}".encode()).hexdigest()[:10]; w, j = f"{folder}/{h}.wav", f"{folder}/{h}.json"\n    if os.path.exists(j): return dict(json.load(open(j)), wav=w)\n    best = None\n    for k in range(coba):\n        g = so.GenerationConfig(); g.sid, g.speed, g.num_steps, g.extra = sid, laju * (1 - .02 * k), 24 + 2 * k, {"lang": "id"}; r = _tts().generate(t, g); x = np.array(r.samples, np.float64); sr = r.sample_rate\n        a = np.flatnonzero(np.abs(x) > .012); x = x[max(0, a[0] - int(.04 * sr)):a[-1] + int(.14 * sr)]; x = x * (.105 / np.sqrt(np.mean(x[np.abs(x) > .012] ** 2))); x = np.tanh(x * 1.05) * .95 if np.abs(x).max() > .95 else x\n        sf.write(w, x.astype(np.float32), sr); d = SU.asr(w); s = SU.mirip(t, d)\n        if best is None or s > best[0] + .01: best = (s, d, x, sr)\n        if s > .96: break\n    s, d, x, sr = best; sf.write(w, x.astype(np.float32), sr); R = dict(dur=len(x) / sr, mulut=SU._mulut_rms(x, sr, fps), skor=round(float(s), 3), dengar=d, teks=teks); json.dump(R, open(j, "w"), ensure_ascii=False); return dict(R, wav=w)\ndef ambil(V, o):\n    H = {}\n    for a in V.D:\n        for i, u in enumerate(a.ucapan()):\n            H[(a.no, i)] = r = klip(u["t"], os.path.join(V.dir, "..", "suara_st"), o.get("sid", 1), o.get("laju", .9), V.fps, V.ganti)\n            if r["skor"] < .8: print(f"  CEK: \\"{u[\'t\']}\\" terdengar \\"{r[\'dengar\']}\\" ({r[\'skor\']})")\n    return H\nKUNCI_TAMBAHAN = "durasi_jawab fungsi langsung"\n'
+EFEK = 'def lonceng(gain=.30):                      # bel sekolah: tiga pukulan lonceng\n    y = np.zeros(int(2.2*SR))\n    for i in range(4):\n        x = _nada(1180, 1.1, "bel", 1) + .5*_nada(1775, 1.1, "bel", 1); a = int(i*.27*SR); y[a:a + len(x)] += x[:len(y) - a]*(.9 if i % 2 else 1)\n    return reverb(_st(y, gain), 1.2, .15, 3)[:int(2.4*SR)]*1.0\ndef lagu(gain=.20):                         # nada pendek angklung untuk bagian telinga (tangga nada bebas)\n    y = np.zeros(int(2.4*SR))\n    for i, (n, o) in enumerate((("C", 5), ("E", 5), ("G", 5), ("E", 5), ("A", 5), ("G", 5))):\n        t = np.arange(int(.5*SR))/SR; x = _nada(hz(n, o), .5, "marimba", 1)*(.7 + .3*np.sign(np.sin(2*np.pi*11*t))); a = int(i*.24*SR); y[a:a + len(x)] += x\n    return _st(y, gain)\n'
+
+
+def ganti(f, *pasangan):
+    t = open(f, encoding="utf-8").read()
+    for a, b in pasangan:
+        if t.count(a) != 1: sys.exit(f"PERBAIKI: {os.path.basename(f)} sudah berubah, bagian ini tidak ditemukan: {a[:70]}")
+        t = t.replace(a, b)
+    open(f, "w", encoding="utf-8").write(t)
+
+
+if len(sys.argv) != 3: sys.exit("Pakai: python3 siapkan-video2d.py <folder skill educational-cartoon-explainer> <folder kerja>")
+S, M = os.path.join(sys.argv[1], "scripts"), os.path.join(sys.argv[2], "mesin")
+shutil.copytree(S, M, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+t = open(M + "/adegan.py", encoding="utf-8").read(); i, j = t.index("class Kustom(Adegan):"), t.index("JENIS = dict("); ganti(M + "/adegan.py", (t[i:j], KUSTOM))
+ganti(M + "/buat_video.py", ("    if not rk: return {}\n", "    if not rk: return {}\n    if isinstance(rk, dict) and rk.get(\"langsung\"): import suara_langsung; return suara_langsung.ambil(V, rk[\"langsung\"])\n"), ("c * .30 if", "c * .46 if"))
+open(M + "/suara_langsung.py", "w", encoding="utf-8").write(SUARA); open(M + "/audio.py", "a", encoding="utf-8").write("\n\n" + EFEK); print("SIAP:", M)
