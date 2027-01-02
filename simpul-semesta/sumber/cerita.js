@@ -14,6 +14,9 @@ export const AWAL = {
   chiaki: 'Semua kamera Voltara mati selama satu detik. Bagi orang lain itu gangguan kecil. Bagiku, seseorang telah mencuri satu detik.|Jejaknya berakhir di langit yang retak. Tidak ada kata sandi di sana, jadi aku langsung masuk.',
   ren: 'Ranselku mekar sendiri tengah malam, padahal kuncinya ada di sakuku. Ia menunjuk ke langit, lalu batuk asap.|Mesin yang baik tahu kapan dunia rusak. Aku cuma tukang yang ikut sambil membawa obeng.',
   kirara: 'Tiap fajar aku naik menembus awan untuk mendengar langit bernapas. Pagi ini langit menahan napasnya.|Ada robekan di tempat matahari seharusnya terbit. Kalau langit tidak berani bernyanyi, biar aku yang mulai.',
+  rei_nol: 'Tengah malam, semua jam di bengkelku berhenti bersamaan. Semenit kemudian semuanya berdentang, padahal pegasnya tidak ada yang kuputar.|Jam sakuku menunjuk angka yang tidak ada di muka jam: nol. Kukencangkan baut lenganku, lalu kuikuti arah jarumnya.',
+  kaiya: 'Ombak di Pantai Voltara surut dan tidak kembali. Yang tertinggal di pasir hanya pantulan langit, dan pantulan itu retak.|Penjaga pantai tidak menunggu laut pulang sendiri. Kusiapkan drone, lalu kujemput ombaknya.',
+  saburo: 'Aku sedang menumpang tidur di gudang jerami ketika daun di luar gugur ke atas. Kukira masih mimpi, sampai sandalku ikut naik.|Satu tambalan haoriku terbang ke langit yang robek. Itu kain pemberian nenek di desa pertama. Harus kuambil kembali.',
   aurelia: 'Lonceng Kastil Argent berdentang tiga belas kali, dan Ratu tidak bangun lagi.|Aku bersumpah menjaga fajar kerajaan ini. Fajar itu kini tersangkut di langit yang retak.', talia: 'Perisaiku menahan sesuatu yang tidak terlihat semalaman. Paginya, ada goresan berbentuk benang.|Gerbang ini kutitipkan pada kawan. Aku harus menjaga gerbang yang lebih besar.', soraia: 'Aku menghitung bintang tiap malam. Semalam jumlahnya berkurang tujuh.|Tujuh bintang, tujuh dunia. Hitunganku tidak pernah kebetulan.', selene: 'Anak panahku terbang ke bulan dan tidak pernah turun.|Yang turun justru sehelai benang perak, dan di ujungnya ada nama yang belum kukenal.',
   rakael: 'Angin selalu memberi tahu jalan pulang. Pagi ini angin diam.|Pengembara tidak takut tersesat. Yang kutakuti adalah rumah yang ikut hilang.', taka: 'Elangku kembali membawa sehelai bulu burung yang tidak ada di dunia mana pun yang kukenal.|Ia terus menoleh ke langit yang robek. Baiklah, Sobat, kita berangkat.', wira: 'Aku sedang tidur siang di dahan paling enak ketika dahannya pindah ke dunia lain.|Mengganggu tidur macan itu ada harganya. Mari kita tagih.', yuna: 'Seribu lentera padam bersamaan, kecuali satu yang kupegang.|Setiap lentera adalah janji. Aku akan mengantarkan apinya ke semua janji yang gelap.', kunang: 'Kunang-kunang di telagaku berbaris membentuk panah. Mereka menunjuk retakan di atas air.|Topengku bergetar. Ia ingat tempat itu, walau aku tidak.', kazumi: 'Hujan turun ke samping. Payungku protes.|Penjaga hujan yang baik harus tahu ke mana hujannya pergi. Jadi kuikuti saja, sambil basah.'
 };
@@ -328,6 +331,25 @@ kaizen: Aku pernah menolak seorang murid karena ia lemah. Besoknya desa itu dise
 kaizen (Hormat): Aku datang untuk meminta maaf kepada semua yang pernah kuremehkan.
 lin: Permintaan maaf diterima, Guru. Sekarang siapa yang menyapu dojo?
 kaizen: Aku. Setelah itu, kita ke Simpul.`,
+  saburo: `= Kain dari Sembilan Desa | kagari
+> desa
+saburo: Haoriku menyimpan satu kain dari tiap desa yang pernah memberiku makan. Yang jingga ini dari sini. Lobak rebusnya juga masih kuingat.
+! ambil 5 Potongan Kain
+saburo: Tambalannya lepas bersamaan. Kata orang tua, kain pemberian lepas kalau pemberinya mulai lupa.
+= Jarum dan Anyaman | nusa
+> desa
+suri (Menganyam): Jahitanmu miring semua. Kamu menambal kain ini atau menghukumnya?
+saburo: Pedangku lurus, Mbak. Jarumku yang suka jalan-jalan.
+! lawan tuyul 4
+suri: Satu helai mudah putus. Tiga helai yang saling menunggu, itu baru anyaman.
+saburo: Aku selalu pergi sebelum sarapan supaya tidak merepotkan. Jangan-jangan selama ini ada yang menunggu di meja.
+= Tambalan Terakhir | kagari
+> kuil
+saburo: Kakak pertama mewarisi dojo, kakak kedua mewarisi toko teh. Aku mewarisi jalan. Kupikir itu artinya tidak punya rumah.
+* duel saburo bayang
+mirei: Daun gugur tidak kehilangan pohonnya, Saburo. Ia hanya pulang lewat jalan yang lebih jauh.
+saburo (Seribu_Tambal): Semua desa yang pernah memberiku makan, pinjami aku warna kalian sekali lagi!
+saburo: Tambalan ini kujahit sendiri. Miring, tetapi kuat. Masih ada tempat untuk satu kain lagi, dari Simpul.`,
   hiroto: `= Baja yang Lupa | voltara
 > desa
 hiroto: Jembatan itu tidak patah. Ia lupa bahwa ia jembatan. Bagaimana cara mengingatkan baja?
@@ -460,6 +482,25 @@ chiaki: Isinya semua orang yang pernah kutolong. Namaku tidak ada. Dulu kuhapus 
 gadis: Kakak bermata ungu! Kakak yang menyalakan lampu lorong waktu aku tersesat, kan?
 chiaki (Satelit_Biru): Semua satelit, simpan satu nama lagi. Chiaki. Jangan dihapus.
 chiaki: Ada sinyal menjawab dari Simpul. Kali ini aku datang memakai nama sendiri.`,
+  kaiya: `= Drone Keempat | voltara
+> lab
+kaiya: Tiga droneku berpatroli setiap malam. Tadi malam, yang pulang ada empat.
+! ambil 4 Rekaman Ombak
+kaiya: Yang keempat ini berkarat, seperti sudah sepuluh tahun di laut. Nomor serinya milikku.
+= Cerita dari Paus | nusa
+> dermaga
+nala (Dengar_Paus): Ssst. Pausnya sedang bercerita. Katanya, ada lampu kecil yang menemaninya bertahun-tahun.
+kaiya: Itu drone pertamaku. Ia hilang di badai pertamaku berjaga. Kucoret namanya dari daftar malam itu juga.
+! lawan gulita 4
+nala: Ia tidak pernah berhenti berjaga. Ia hanya menunggu dipanggil.
+kaiya: Drone Satu, di sini Kaiya. Maaf, panggilannya terlambat sepuluh tahun.
+= Giliran Siapa Berjaga | voltara
+> panggung
+kaiya: Aku selalu menjaga pantai dari balik layar. Tidak ada yang kukenal, jadi tidak ada yang bisa hilang.
+* duel kaiya bayang
+chika: Kak Kaiya, lihat atap-atap itu! Warga menyalakan semua lampu. Kata mereka, malam ini giliran mereka menjaga Kakak.
+kaiya (Ombak_Malam): Kalau begitu, headset ini kulepas. Aku mau mendengar ombaknya langsung.
+kaiya: Empat drone, satu arah. Patroli malam ini sampai ke Simpul.`,
   aurelia: `= Lonceng Ketiga Belas | argentia
 > kastil
 aurelia: Lonceng ini hanya punya dua belas dentang. Siapa yang memukul yang ketiga belas?
@@ -497,6 +538,26 @@ talia: Ayahku berkata, perisai yang baik tidak pernah turun. Maka tidak ada yang
 aurelia: Aku menunggu di luar gerbangmu sejak lama, Talia. Bawa roti pula.
 talia (Tangkis): Untuk musuh, perisaiku tetap tegak. Untukmu, silakan masuk.
 talia: Ada gerbang yang lebih besar di Simpul. Kali ini aku tahu kapan harus membukanya.`,
+  rei_nol: `= Jarum yang Mundur | argentia
+> kincir
+rei_nol: Jam sakuku berhenti di angka nol. Padahal muka jam tidak punya angka nol.
+! ambil 4 Pegas Kuningan
+rei_nol: Semua pegas terpasang. Jarumnya maju sekali, lalu mundur. Ada yang menarik waktunya dari ujung lain.
+= Katup yang Terbalik | nusa
+> desa
+dokter_kabel: Uapmu terlalu sopan, Anak Muda! Penanak nasiku meledak tiga kali sehari, jadi aku selalu sarapan tepat waktu!
+rei_nol: Meledak bukan ukuran keberhasilan, Dok. Katupmu terpasang terbalik.
+! lawan tuyul 4
+dokter_kabel (Serang_Nasi): Nasinya matang tanpa ledakan! Sepi sekali. Aku sampai terharu!
+rei_nol: Lengan kuningan ini kurakit supaya bisa mengangkat mesin apa pun. Kukira orang kuat tidak perlu meminta bantuan.
+dokter_kabel: Omong kosong. Siapa yang akan memegangi senternya?
+= Dentang Peringatan | argentia
+> kastil
+rei_nol: Jam besar kastil ini buatan guruku. Aku yang terakhir memeriksanya. Waktu ia berdentang tiga belas kali, kukira akulah yang merusaknya.
+* duel rei_nol bayang
+aurelia: Merusaknya? Dentang ketiga belas itulah yang membangunkan kami semua sebelum retakan datang.
+rei_nol (Jam_Nol): Jadi ia tidak rusak. Ia memperingatkan. Semua jarum, kembali ke nol. Kita mulai lagi dari awal!
+rei_nol: Jamku berdetak lagi. Jarumnya tidak menunjuk angka, tetapi arah Simpul. Aurelia, tolong pegangi senternya.`,
   soraia: `= Tujuh Berkurang | nokturna
 > observatorium
 soraia: Tujuh bintang hilang. Aku menghitung ulang empat puluh kali, sebab angka lebih mudah daripada rasa cemas.
